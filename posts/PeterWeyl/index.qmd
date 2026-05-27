@@ -2,7 +2,7 @@
 title: "5: The Peter-Weyl Transform"
 author: "Tom Whitehead"
 date: "2026-04-14"
-categories: [ groups, gft, fields]
+categories: [ groups, gft, fields, representations]
 image: image.png
 title-block-banner: image.png
 title-block-banner-color: white

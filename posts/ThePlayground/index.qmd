@@ -2,7 +2,7 @@
 title: "1: The Playground"
 author: "Tom Whitehead"
 date: "2026-04-09"
-categories: [gft, groups]
+categories: [gft, groups, casimirs]
 image: image.png
 title-block-banner: image.png
 title-block-banner-color: white

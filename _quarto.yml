@@ -30,6 +30,7 @@ website:
       - section: "Building up our universe"
         contents:
           - posts/PeterWeyl/index.qmd
+          - posts/StartingTheAction/index.qmd
 format:
   html:
     theme: cosmo

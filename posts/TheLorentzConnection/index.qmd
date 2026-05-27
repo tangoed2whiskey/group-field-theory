@@ -2,7 +2,7 @@
 title: "3: The Lorentz Connection"
 author: "Tom Whitehead"
 date: "2026-04-12"
-categories: [ groups, gft]
+categories: [ groups, gft, casimirs]
 image: image.png
 title-block-banner: image.png
 title-block-banner-color: white

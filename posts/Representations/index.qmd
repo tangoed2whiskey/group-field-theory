@@ -2,7 +2,7 @@
 title: "2: Representations"
 author: "Tom Whitehead"
 date: "2026-04-10"
-categories: [ groups]
+categories: [ groups, casimirs, representations]
 image: image.png
 title-block-banner: image.png
 title-block-banner-color: white
