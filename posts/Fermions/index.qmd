@@ -1,0 +1,69 @@
+---
+title: "7: Where did the fermions go?"
+author: "Tom Whitehead"
+date: "2026-04-27"
+categories: [ groups, gft, fields]
+image: image.png
+title-block-banner: image.png
+title-block-banner-color: white
+---
+
+## Statistics of the field
+
+We discussed in the [last post](../StartingTheAction/index.qmd) how the field and action we are working with look at first glance to be purely bosonic in nature: no Grassmann variables anywhere in sight. But to reproduce anything like our universe the theory must contain fermions, so we need to understand where they are hiding in the theory.
+
+Recall that our [field](../StartingTheAction/index.qmd#eq-gaugeinvariantpw) is a function of four group elements. This means that the field is an element of a 'field configuration space' 
+
+$$
+\mathcal{F} = L^2(G^4, \mathbb{R})
+$$
+where $L^2$ is the space of square-integrable functions and $G=\mathrm{SO}(4,1)\times \mathrm{U}(1) \times \mathrm{SU}(2) \times \mathrm{SU}(3)$ is our group. Exchange statistics are determined by what happens when we travel a nontrivial path in $\mathcal{F}$ that involves looping two particles around each other. The mathematical tool we need to understand this is the 'fundamental group' of $\mathcal{F}$, which captures the nontrivial loops and homotopy of $\mathcal{F}$. 
+
+The fundamental group of the space of square-integrable functions is trivially 0 (all paths can be continuously deformed into a point), so it might look like we are heading in the wrong direction. However, our field has the extra property that it is [gauge-invariant](../Fields/index.qmd#eq-gaugeinvariance): $\phi(g_1, g_2, g_3, g_4) = \phi(g_1 h, g_2 h, g_3 h, g_4 h)$, so the physical configuration space is actually $\mathcal{F}_\mathrm{phys}=\mathcal{F}/G$. This means that paths in $\mathcal{F}_\mathrm{phys}$ are gauge orbits of paths in $\mathcal{F}$, and the topology of $G$ is controlling the homotopy of $\mathcal{F}_\mathrm{phys}$.
+
+The fundamental group of the physical configuration space is $\pi_1(\mathcal{F}_\mathrm{phys}) \cong \pi_0(G)$, so we need to work out the fundamental group of $G$. The group $G$ is a product of four groups, so we can use the fact that $\pi_0(G_1 \times G_2) = \pi_0(G_1) \times \pi_0(G_2)$ to break the problem down into four smaller problems. The groups $\mathrm{SU}(3)$ and $\mathrm{SU}(2)$ are both connected, so they contribute nothing to the fundamental group. The other two terms are more complicated: let's consider them in turn.
+
+### Fundamental group of $\mathrm{U}(1)$
+
+$\mathrm{U}(1)$ is the group of the unit circle, and we can classify loops around the circle by their winding number: how many times they wrap around the circle. This means that $\pi_0(\mathrm{U}(1)) = \mathbb{Z}$, the integers. There are a lot more integers than the two types of particle we are expecting (bosons and fermions), so we need to understand the physical effect of these different winding numbers. 
+
+For any exchange path, we need to go around the circle an integer number of times. In doing this we always come back to the same point in $\mathrm{U}(1)$ with trivial holonomy (no change in the field), so the winding number does not affect the exchange statistics.
+
+### Fundamental group of $\mathrm{SO}(4,1)$
+
+We've seen before how $\mathrm{SO}(4,1)$ can be split into $\mathrm{SO}(4) \ltimes \mathbb{R}^4$. The $\mathbb{R}^4$ part is contractible, so it contributes nothing to the fundamental group. The $\mathrm{SO}(4)$ part is more interesting: it is a double cover of $\mathrm{SO}(3) \times \mathrm{SO}(3)$, which means that $\pi_0(\mathrm{SO}(4)) \cong \mathbb{Z}_2$. This means that there are two types of exchange path in $\mathrm{SO}(4)$: those that can be continuously deformed into a point (which we will identify with bosons), and those that cannot (fermions).
+
+## Representation theory of the statistics
+
+Recall from previous posts that the Peter-Weyl decomposition of the field gives modes labelled by representations $\rho$ of $G$. To understand how these modes behave under exchange, we need to look at how each representation interacts with the nontrivial loop in $\pi_1(G) \cong \mathbb{Z}_2$ that lives inside the $\mathrm{SO}(4,1)$ factor.
+
+The key tool here is the 'universal cover' of $\mathrm{SO}(4,1)$, which we will call $\mathrm{Spin}(4,1)$. There is nothing special about $\mathrm{SO}(4,1)$ in this regard: every connected Lie group $H$ has a universal cover $\tilde{H}$, a simply connected group equipped with a projection $\tilde{H} \to H$ whose kernel is isomorphic to $\pi_1(H)$. When $H$ is already simply connected (as for $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$) the cover is just $H$ itself, but for groups with nontrivial fundamental group the cover is strictly larger.
+
+In our case $\pi_1(\mathrm{SO}(4,1)) \cong \mathbb{Z}_2$, so $\mathrm{Spin}(4,1)$ double-covers $\mathrm{SO}(4,1)$ via a projection $\pi: \mathrm{Spin}(4,1) \to \mathrm{SO}(4,1)$ whose kernel is exactly the $\mathbb{Z}_2$ generated by our nontrivial loop. Every representation of $\mathrm{SO}(4,1)$ pulls back to a representation of $\mathrm{Spin}(4,1)$, but the converse is not true: $\mathrm{Spin}(4,1)$ has more representations than $\mathrm{SO}(4,1)$, and the extra ones are precisely those that detect the nontrivial loop.
+
+Concretely, an irreducible representation $\tilde{\rho}$ of $\mathrm{Spin}(4,1)$ maps the nontrivial element of the kernel to either $+\mathbb{1}$ or $-\mathbb{1}$ (by Schur's lemma, since this element is central). This splits the representations of $G$ into two classes:
+
+\begin{itemize}
+\item **Representations that factor through $\mathrm{SO}(4,1)$**: these are the representations for which the nontrivial loop acts as $+\mathbb{1}$. Equivalently, $\tilde{\rho}$ descends to a genuine representation $\rho$ of $\mathrm{SO}(4,1)$ itself, so the field mode is unchanged by traversing the nontrivial exchange path. These are the bosonic modes, corresponding to integer-spin representations of $\mathrm{SO}(4)$.
+\item **Representations that do not factor through $\mathrm{SO}(4,1)$**: these are the genuinely "spinorial" representations of $\mathrm{Spin}(4,1)$, for which the nontrivial loop acts as $-\mathbb{1}$. The field mode picks up a sign when traversing the exchange path, which is exactly the behaviour we expect from fermions. These correspond to half-integer-spin representations of $\mathrm{SO}(4)$.
+\end{itemize}
+
+So the fermions were hiding in plain sight all along: they are the Peter-Weyl modes of the field that transform under representations of the double cover $\mathrm{Spin}(4,1)$ which do not descend to $\mathrm{SO}(4,1)$. The gauge invariance of the field, combined with the topology of $\mathrm{SO}(4)$, is doing all the work of producing the correct exchange statistics without ever needing to introduce Grassmann variables by hand.
+
+## The big caveat
+
+This is a very elegant story, but it is not the full story. We have been implicitly looking at just the *single-particle* sector of the theory, where we have single irreps labelling the modes. However, in the full theory we expect multiple particles, and the modes will be labelled by tensor products of irreps. The exchange statistics of a tensor product representation is not just the product of the statistics of the individual representations, so everything gets more complicated. In the box we cover how even in the multi-particle sector we do end up with the correct statistics.
+
+::: {.callout-note collapse="true"}
+## Multi-particle sector: braid groups and parastatistics
+
+For $N$ identical particles, the relevant object is $\pi_1$ of the configuration space $(\mathcal{F}_\mathrm{phys}^N / G)/S_N$ where $S_N$ accounts for permuations of labels. In $d \geq 3$ spatial dimensions this is the symmetric group $S_N$; in $d = 2$ it is Artin's braid group $B_N$, which admits the continuous family of anyonic representations responsible for fractional statistics.
+
+Even restricting to $S_N$, the door is not automatically closed: $S_N$ has irreducible representations of dimension $> 1$ (labelled by Young diagrams beyond the trivial and sign reps), and quantising on these higher-dimensional irreps gives **parastatistics** of order $p$. These sectors are kinematically allowed by the topology alone, and ruling them out requires extra input: historically the DHR analysis in algebraic QFT, or equivalently the observation that para-particles can be reformulated as ordinary bosons/fermions carrying a hidden internal (colour-like) quantum number.
+
+In our setting that extra input comes for free from the **colouring** of the GFT. The four arguments of $\phi(g_1, g_2, g_3, g_4)$ carry distinct labels $i = 1,\dots,4$, and the combinatorics of the action only glues legs of matching colour. Tensor products of $N$ field excitations therefore live in a colour-ordered configuration space rather than a fully symmetric one: the would-be parastatistical degrees of freedom are resolved into the colour index, and the residual exchange symmetry collapses back to the $\mathbb{Z}_2$ that distinguishes bosons from fermions. The single-particle analysis above is then genuinely the whole story.
+:::
+
+## Conclusions
+
+The field (and hence action) we have been working on automatically support spin-statistics: the fermions are hiding in the nontrivial topology of the gauge group, and the bosons are the modes that do not detect this topology. This is a very elegant result, and it is one of the main reasons why this particular GFT model is so interesting. Next time we will begin looking at the condensate phase of the theory, and begin heading towards familiar physical theories like GR and the Standard Model.
