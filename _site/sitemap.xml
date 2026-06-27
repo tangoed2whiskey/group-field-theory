@@ -1,39 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/ThePlayground/index.html</loc>
-    <lastmod>2026-04-16T09:49:33.234Z</lastmod>
-  </url>
-  <url>
-    <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/StartingTheAction/index.html</loc>
-    <lastmod>2026-04-27T20:26:20.994Z</lastmod>
-  </url>
-  <url>
-    <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/PeterWeyl/index.html</loc>
-    <lastmod>2026-04-16T09:50:59.174Z</lastmod>
-  </url>
-  <url>
-    <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/Fermions/index.html</loc>
-    <lastmod>2026-05-27T10:03:02.462Z</lastmod>
-  </url>
-  <url>
-    <loc>https://tangoed2whiskey.github.io/group-field-theory/about.html</loc>
-    <lastmod>2026-04-09T15:59:19.657Z</lastmod>
-  </url>
-  <url>
-    <loc>https://tangoed2whiskey.github.io/group-field-theory/index.html</loc>
-    <lastmod>2026-04-10T08:51:52.253Z</lastmod>
-  </url>
-  <url>
-    <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/Fields/index.html</loc>
-    <lastmod>2026-04-16T09:50:38.007Z</lastmod>
-  </url>
-  <url>
-    <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/Representations/index.html</loc>
-    <lastmod>2026-04-16T09:50:06.350Z</lastmod>
+    <loc>https://tangoed2whiskey.github.io/group-field-theory/sketch_of_story.html</loc>
+    <lastmod>2026-06-27T08:18:05.358Z</lastmod>
   </url>
   <url>
     <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/TheLorentzConnection/index.html</loc>
-    <lastmod>2026-04-16T09:49:49.892Z</lastmod>
+    <lastmod>2026-06-27T08:02:10.319Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/Representations/index.html</loc>
+    <lastmod>2026-06-27T08:02:10.281Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/Fields/index.html</loc>
+    <lastmod>2026-06-27T08:02:10.260Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/Condensate/index.html</loc>
+    <lastmod>2026-06-27T09:52:50.840Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tangoed2whiskey.github.io/group-field-theory/about.html</loc>
+    <lastmod>2026-06-27T08:02:10.209Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tangoed2whiskey.github.io/group-field-theory/index.html</loc>
+    <lastmod>2026-06-27T08:02:10.224Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/Fermions/index.html</loc>
+    <lastmod>2026-06-27T08:02:10.239Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/PeterWeyl/index.html</loc>
+    <lastmod>2026-06-27T08:02:10.270Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/StartingTheAction/index.html</loc>
+    <lastmod>2026-06-27T08:02:10.296Z</lastmod>
+  </url>
+  <url>
+    <loc>https://tangoed2whiskey.github.io/group-field-theory/posts/ThePlayground/index.html</loc>
+    <lastmod>2026-06-27T08:02:10.344Z</lastmod>
   </url>
 </urlset>
