@@ -35,6 +35,7 @@ website:
       - section: "The classical limit"
         contents:
           - posts/Condensate/index.qmd
+          - posts/Derivatives/index.qmd
 format:
   html:
     theme: cosmo
