@@ -2,6 +2,8 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/Derivatives/index.html",
+      "/posts/Condensate/index.html",
       "/posts/Fermions/index.html",
       "/posts/StartingTheAction/index.html",
       "/posts/Fields/index.html",

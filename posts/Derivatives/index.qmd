@@ -1,0 +1,215 @@
+---
+title: "9: The Appearance of Derivatives"
+author: "Tom Whitehead"
+date: "2026-07-03"
+categories: [ gft, fields, condensate, casimirs]
+image: image.png
+title-block-banner: image.png
+title-block-banner-color: white
+---
+
+## Casimirs in the condensate
+
+In the [last post](../Condensate/index.qmd) we built the condensate: a coherent state of arbitrarily many quantum tetrahedra, all occupying the same wavefunction $\sigma$. Demanding that this mean field vary slowly, we [parametrised it](../Condensate/index.qmd#eq-ansatz) by reference group elements $\tilde g_i(x)$ depending on an emergent label $x$, and found that the parameters of the slow variation are exactly the fields of physics: the tetrad, the spin connection, and the gauge fields of the Standard Model, all packaged into a single [Cartan connection](../Condensate/index.qmd#eq-cartan) $A_\mu = \tilde g^{-1} \partial_\mu \tilde g$.
+
+The dynamics of this mean field is governed by the [Casimir-built action](../StartingTheAction/index.qmd#eq-gaugeinvariantpw) we constructed in post 6. There we worked in the representation basis, where the Casimir invariants act in the simplest possible way: each one just multiplies a mode by its eigenvalue, $-\nu^2 - s(s+1) - \tfrac{9}{4}$ for the quadratic $\mathfrak{so}(4,1)$ Casimir, $j(j+1)$ for $\mathfrak{su}(2)$, $Y^2$ for $\mathfrak{u}(1)$, and so on. The Casimir eigenvalues play the role of the momenta of pre-spacetime.
+
+This post asks the complementary question: what do the Casimir operators do to the *slowly varying condensate*, expressed in terms of its parameter $x$? The answer, as the title gives away, is that they *differentiate*. The Casimirs, which have so far been purely algebraic objects, will turn out to act on the condensate as covariant differential operators on the emergent space: wave operators, dressed with curvature and gauge fields. This is the moment where the equations of physics, which are differential equations, first become visible inside the group field theory.
+
+But before we can differentiate with respect to $x$, we owe a debt from last post. We left one cliffhanger: nothing so far fixes how many dimensions $x$ has.
+
+## Why the tetrad carries the metric {#sec-whytetrad}
+
+The cliffhanger turns on the interplay of two kinds of index. The *frame* index $i$ labels the four de Sitter translation generators $P_i = M_{i4}/\ell$ [from post 3](../TheLorentzConnection/index.qmd): there are exactly four of them, and that number is fixed by the group. The *parameter* index $\mu$ labels the directions of the emergent label $x$, and its range, call it $d$, is so far completely free. The tetrad $e^i_\mu(x)$, the coefficient of $P_i$ in the Cartan connection, is the bridge between the two: it is a linear map that takes a direction $\partial/\partial x^\mu$ in parameter space and returns a frame vector. It is a $4 \times d$ matrix at each $x$.
+
+To settle $d$ we first need a notion of *length* on parameter space: a metric $g_{\mu\nu}$. Why should the tetrad supply it, rather than the spin connection or a gauge field? Because we are not free to declare a metric the way ordinary physics does. The only raw material is the condensate, and the only object we have built with a single $\mu$ index is its log-derivative $A_\mu$, with components $\omega^{ij}_\mu$, $e^i_\mu$, $B_\mu$, $W^a_\mu$ and $G^a_\mu$; the metric must be assembled from these. And since a metric is *physical*, independent of how we chose to describe the condensate, the real question is which of these components are mere convention and which carry information. The algebra decides, through the commutation relations we have carried [since post 1](../ThePlayground/index.qmd#eq-so41commutation).
+
+Sort the generators by how they compose. The Lorentz generators close, $[J, J] \sim J$, and the internal ones close within their own factors while commuting with the rest, so $\{J_{ij}, Q, J_a, T_a\}$ generates a *subgroup* $H$. The translations close on nothing of their own: $[P_i, P_j] = J_{ij}/\ell^2$ turns two translations into a rotation, so they form no subgroup, while $[J_{ij}, P_k] \sim P$ shows that $H$ merely rotates them among themselves. This is the algebra's own structure, not our labelling, and it splits $A_\mu$ cleanly into an $H$-part ($\omega$, $B$, $W$, $G$) and a translation part (the tetrad).
+
+That split is the split between convention and physics. Multiplying a reference element $\tilde g(x)$ on the right by some $\Lambda(x) \in H$ only re-chooses the frame and internal phases used to describe the configuration at $x$: pure convention, the same [gauge freedom](../Fields/index.qmd#sec-closure) for which we have been calling $\omega$, $B$, $W$, $G$ *gauge* fields. A connection records only the *relative* alignment between neighbouring $x$, so these components transform inhomogeneously and can be erased at any single point (the box confirms it mechanically); for the spin connection that erasability is the *equivalence principle*, a freely falling observer seeing no gravity at their own location, and for $B$, $W$, $G$ it is the unmeasurability of a potential. The translations admit no such erasure, for a simple reason: a redescription must itself compose into a redescription, that is, form a subgroup, and the translations form none. A step along a translation cannot be gauged away, so it is not a redescription at fixed $x$ at all. It is, by the [very definition of $x$](../Condensate/index.qmd#eq-ansatz) as the label distinguishing reference configurations, a step *in* $x$. The tetrad measures the one physical thing: how far the condensate actually moves per step of $x$.
+
+So the metric can be built from the tetrad and nothing else. (The gauge-covariant field strengths of $\omega$, $B$, $W$, $G$ are antisymmetric in their two indices, the wrong symmetry for a metric in any case; their turn comes when we unpack the action into Einstein-Hilbert and Yang-Mills terms.)
+
+::: {.callout-note collapse="true"}
+## Why only the tetrad transforms homogeneously
+
+Under $\tilde g(x) \to \tilde g(x)\Lambda(x)$ the Cartan connection transforms as
+
+$$
+A_\mu = \tilde g^{-1}\partial_\mu \tilde g \;\to\; (\tilde g \Lambda)^{-1}\partial_\mu (\tilde g \Lambda) = \Lambda^{-1} A_\mu \Lambda + \Lambda^{-1}\partial_\mu \Lambda.
+$$
+
+Split the algebra into the subalgebra $\mathfrak{h}$ generated by $\{J_{ij}, Q, J_a, T_a\}$ (Lorentz plus internal) and the coset directions $\mathfrak{p}$ spanned by the $P_i$, so that $\omega, B, W, G$ are the $\mathfrak{h}$-components of $A_\mu$ and the tetrad is the $\mathfrak{p}$-component. Then:
+
+- The inhomogeneous term $\Lambda^{-1}\partial_\mu \Lambda$ is the log-derivative of a curve in the subgroup generated by $\mathfrak{h}$, so it lies entirely in $\mathfrak{h}$: it shifts $\omega$, $B$, $W$ and $G$, and never the tetrad.
+- The conjugation term respects the split. Conjugating $\mathfrak{h}$ by its own subgroup stays in $\mathfrak{h}$. For the coset part, the [commutation relation from post 3](../TheLorentzConnection/index.qmd), $[J_{ij}, P_k] = \eta_{ik} P_j - \eta_{jk} P_i$, says that the Lorentz generators map translations to translations: the $P_i$ form the *vector representation* of the Lorentz subgroup. The internal generators commute with the $P_i$ outright, since the group is a direct product. So $\Lambda^{-1} (e^i_\mu P_i) \Lambda = (\Lambda^i{}_j e^j_\mu) P_i$: the tetrad only feels the Lorentz part of $\Lambda$, and only through a homogeneous rotation of its frame index.
+
+To gauge away, say, the spin connection at a point $x_0$: choose $\Lambda(x_0) = 1$ and $\partial_\mu \Lambda(x_0)$ equal to minus the $\mathfrak{h}$-valued connection there; the inhomogeneous term then cancels it exactly at $x_0$. No such move can touch the tetrad. $\blacksquare$
+:::
+
+One step remains: the two frame indices on $e^i_\mu e^j_\nu$ must be contracted away, and the contraction must itself be invariant under the frame rotations $\Lambda$. The group leaves no choice. The $P_i$ carry the vector representation of the Lorentz subgroup, which is irreducible, and an irreducible representation admits just *one* invariant symmetric pairing up to scale (the same Schur's-lemma fact behind [post 5's intertwiners](../PeterWeyl/index.qmd)). That pairing is $\eta_{ij}$, the Minkowski matrix sitting inside the [commutation relations since post 1](../ThePlayground/index.qmd#eq-so41commutation) and forming the translation part of [the quadratic Casimir's own contraction](../ThePlayground/index.qmd#eq-so41casimir2). So the metric is
+
+$$
+g_{\mu\nu}(x) = \eta_{ij}\, e^i_\mu(x)\, e^j_\nu(x),
+$$ {#eq-metric}
+
+the group's pairing of its translations, pulled back through the tetrad. None of it was a choice: gauge invariance ruled out every component but the tetrad, the symmetry of a metric ruled out the field strengths, and irreducibility fixed the contraction.
+
+## Four dimensions, twice {#sec-fourdimensions}
+
+With the metric identified, we can settle the dimension. For @eq-metric to be a *genuine* metric it must be non-degenerate: every direction in parameter space must have a nonzero length, so that the metric assigns meaningful distances and volumes, and (crucially for this post) possesses an inverse $g^{\mu\nu}$. Non-degeneracy is not a technicality. A degenerate metric has directions that no measurement of distance, angle or volume can detect, and a wave operator cannot even be written down, because writing one requires $g^{\mu\nu}$.
+
+Now time for counting. The matrix $g_{\mu\nu}$ is $d \times d$, but it is built from the $4 \times d$ tetrad, so its rank is at most the smaller of $d$ and $4$. Two failure modes present themselves:
+
+- If $d > 4$, the rank of $g_{\mu\nu}$ is at most $4 < d$, so the metric is degenerate no matter what the tetrad is. At least $d - 4$ directions in parameter space have identically zero length: they are geometrically invisible, and cannot be part of any emergent spacetime.
+- If $d < 4$, the tetrad cannot span the frame space: whole frame directions $P_i$ are never realised by any variation of the condensate. The four-dimensional volume element vanishes, and the condensate cannot express the four-dimensional geometric data that [its own quanta carry](../Fields/index.qmd#sec-whyr4): each tetrahedron is a three-dimensional boundary of a four-dimensional building block, and a condensate varying in fewer than four directions has nowhere to put that fourth dimension.
+
+The only way to avoid both failures is $d = 4$ exactly, with the square matrix $e^i_\mu$ invertible, $\det e \neq 0$. Then the metric @eq-metric is non-degenerate, its inverse is $g^{\mu\nu} = \eta^{ij} e^\mu_i e^\nu_j$, and the *inverse tetrad* $e^\mu_i$ exists, satisfying $e^\mu_i e^i_\nu = \delta^\mu_\nu$ and $e^\mu_i e^j_\mu = \delta^j_i$. The inverse tetrad will be the workhorse of everything below: it converts frame directions into parameter directions.
+
+So the dimension of the emergent space is four, and it is four for a reason worth savouring. This is the second time the group has forced the number four on us. In [post 4](../Fields/index.qmd#sec-whyr4) the maximal compact subgroup $\mathrm{SO}(4)$ told us that the atoms of geometry are tetrahedra with four faces, giving the field four arguments. Here the four coset generators $P_i$ fix the dimension of the frame, and demanding a non-degenerate emergent geometry transfers that four to the parameter space itself. We never chose a spacetime dimension: we chose a group, and the group chose the dimension.
+
+One caveat belongs in the story. Configurations with a degenerate tetrad are not *forbidden*: they are perfectly good states of the group field theory, just not ones that describe a macroscopic classical geometry. Non-degeneracy is the defining condition of the *geometric phase* that the slowly varying ansatz is designed to capture. In this sense the dimension of spacetime is not an axiom of the theory but a property of a phase, in the same way that a crystal lattice has a definite structure even though the underlying atoms could equally well form a gas.
+
+## Derivatives on the group {#sec-groupderivatives}
+
+With the geometry of the parameter space secured, we come to the heart of this post: how an abstract generator of the group becomes a derivative. This single idea powers everything that follows, so let us build it up slowly.
+
+*Step one: a generator points along the group.* The group $G$ is a manifold, and we can move around on it. Starting from an element $g$, the nearby elements are those of the form $g\, e^{tX}$ for small $t$, where $X$ is a generator; expanding the exponential, $g\, e^{tX} \approx g\,(1 + tX)$. This is nothing more than the statement, made [back in the first post](../ThePlayground/index.qmd#sec-thegroup), that group elements are exponentials of the algebra. But read it kinematically: the generator $X$ specifies a *direction of motion* through the group manifold, exactly as a vector specifies a direction through ordinary space, and $t$ measures how far along that direction we have travelled.
+
+*Step two: moving through the group differentiates functions on it.* Take any function $f$ on the group, such as our field. Compare its value at $g$ with its value at the nudged point $g\, e^{tX}$, and ask for the rate of change:
+
+$$
+\left(\mathcal{D}_X f\right)(g) = \left.\frac{\mathrm{d}}{\mathrm{d}t} f\!\left(g\, e^{tX}\right)\right|_{t=0}.
+$$ {#eq-groupderivative}
+
+This is a directional derivative on the group manifold, one for each generator $X$. Let's pause on what has just happened, because it is the key takeaway of this post. Until now the generators have been abstract objects: matrices satisfying commutation relations, labels on representations. @eq-groupderivative promotes each of them to a *differential operator acting on fields*. Derivatives have not appeared anywhere in this series before now; there was nothing to differentiate with respect to. The moment we have fields living on a group manifold, the generators of the group become the natural derivatives of the theory.
+
+*Step three: a sanity check on the simplest factor.* Take the $\mathrm{U}(1)$ factor, whose elements are phases $g = e^{i\theta Q}$, and whose modes ([from the Peter-Weyl expansion](../PeterWeyl/index.qmd#sec-modeexpansion)) are $f_Y(\theta) = e^{iY\theta}$ with charge $Y$. Nudging along the generator $Q$ sends $\theta \to \theta + t$, so the recipe @eq-groupderivative says that $Q$ acts on functions as the derivative $-i\,\mathrm{d}/\mathrm{d}\theta$ (the factor of $-i$ compensates the $i$ in the exponential, matching the physicist's convention that charges are real). The Casimir then acts as
+
+$$
+\mathcal{C}_2^{\mathfrak{u}(1)}\, f_Y = Q^2\, f_Y = -\frac{\mathrm{d}^2}{\mathrm{d}\theta^2}\, e^{iY\theta} = Y^2\, e^{iY\theta}.
+$$ {#eq-u1casimir}
+
+Multiplication by $Y^2$ in the representation basis; the second derivative $-\mathrm{d}^2/\mathrm{d}\theta^2$ in the group basis. This is exactly the Fourier duality we leaned on in [posts 4](../Fields/index.qmd#sec-simplicity) and [5](../PeterWeyl/index.qmd): momentum is multiplication by $k$ in momentum space and the operator $-i\,\mathrm{d}/\mathrm{d}x$ in position space, and these are the same operator written in two bases.
+
+The general statement follows the same pattern. Each quadratic Casimir is a sum of squares of generators, so via @eq-groupderivative it is a sum of second derivatives along the group manifold: it is the *Laplacian of the group manifold* (the technical name is the Laplace-Beltrami operator, the generalisation of $\nabla^2$ to a curved space). The Peter-Weyl modes are precisely its eigenfunctions, with the Casimir eigenvalues as eigenvalues. Nothing about the theory has changed: the action of post 6 is the same action, and we have simply learned how to read it in the group basis rather than the representation basis. In one basis the Casimirs multiply; in the other they differentiate.
+
+## The chain rule {#sec-chainrule}
+
+Now we act with these derivatives on the condensate, and here the slowly varying ansatz earns its keep. The mean field $\sigma_x$ depends on its group arguments only through the combinations $g_i\, \tilde g_i(x)^{-1}$: the ansatz compares each group element to the reference configuration $\tilde g_i(x)$. So nudging the argument $g_i$ along a generator is equivalent to nudging the reference element $\tilde g_i(x)$ the opposite way, and the reference elements change only through $x$. A derivative *along the group* is therefore convertible into a derivative *in the emergent parameter* $x$, by the chain rule. And the conversion factor between the two is exactly the object we met last post: the Cartan connection $A_\mu = \tilde g^{-1}\partial_\mu \tilde g$, which measures how the reference elements move through the group as $x$ varies.
+
+Carrying out the chain rule (the derivation is in the box below), a shift $\delta x^\mu$ in parameter space moves the reference elements along the algebra direction
+
+$$
+A_\mu\, \delta x^\mu = \left(\tfrac{1}{2}\,\omega^{ij}_\mu J_{ij} + e^i_\mu P_i + i B_\mu Q + i W^a_\mu J_a + i G^a_\mu T_a\right) \delta x^\mu,
+$$
+
+so the $x$-derivative of the condensate is a specific mixture of group derivatives, one along each generator, weighted by the components of the connection:
+
+$$
+\partial_\mu\, \sigma = -\left( \tfrac{1}{2}\,\omega^{ij}_\mu\, \mathcal{D}_{J_{ij}} + e^i_\mu\, \mathcal{D}_{P_i} + i B_\mu\, \mathcal{D}_Q + i W^a_\mu\, \mathcal{D}_{J_a} + i G^a_\mu\, \mathcal{D}_{T_a} \right) \sigma.
+$$ {#eq-chainrule}
+
+We want this the other way round: the Casimirs are built from group derivatives, and we want to know what those look like in terms of $x$. @eq-chainrule is four equations (one per value of $\mu$, and there are four by @sec-fourdimensions) for the four unknowns $\mathcal{D}_{P_i}\sigma$, and it can be solved for them precisely because the tetrad is invertible:
+
+$$
+\mathcal{D}_{P_i}\, \sigma = -\, e^\mu_i \left( \partial_\mu + \tfrac{1}{2}\,\omega^{jk}_\mu\, \mathcal{D}_{J_{jk}} + i B_\mu\, \mathcal{D}_Q + i W^a_\mu\, \mathcal{D}_{J_a} + i G^a_\mu\, \mathcal{D}_{T_a} \right) \sigma \;=\; -\, e^\mu_i\, D_\mu\, \sigma.
+$$ {#eq-covariantderivative}
+
+Look closely at the object in brackets. It is the partial derivative $\partial_\mu$, *plus* the spin connection acting on the Lorentz indices of the field, *plus* each gauge field acting on the corresponding internal indices. That is the *covariant derivative* $D_\mu$ of gauge theory and general relativity, assembled for us by the chain rule. In conventional physics the covariant derivative is postulated: one decrees that $\partial_\mu$ shall be replaced by $\partial_\mu + iYB_\mu + \ldots$ (the rule of 'minimal coupling'), and the decree works but has always seemed slightly suspect. Here it is automatic. The tetrad and the gauge fields sit inside one and the same Cartan connection, so converting a group derivative into an $x$-derivative necessarily drags *all* of them in together. A field moving through the condensate cannot feel the geometry without also feeling the gauge fields, because both are components of a single object: the log-derivative of the mean field.
+
+Note also where @sec-fourdimensions earned its keep: the inverse tetrad $e^\mu_i$ in @eq-covariantderivative is the whole conversion. If the parameter space did not have exactly four dimensions, with $\det e \neq 0$, the group derivatives could not be traded for spacetime derivatives at all, and no differential equation on the emergent space could ever be extracted from the theory.
+
+::: {.callout-note collapse="true"}
+## Deriving the chain rule @eq-chainrule
+
+The [condensate ansatz](../Condensate/index.qmd#eq-ansatz) makes $\sigma$ depend on $g_i$ and $x$ only through the single combination $y_i = h\, g_i\, \tilde g_i(x)^{-1}$. So a nudge of either kind acts on $\sigma$ *only through how it moves $y_i$*, and both kinds turn out to move it by multiplication on the right. Comparing those right-multiplications is the whole derivation.
+
+A group nudge $g_i \to g_i e^{tX}$ inserts a factor into the middle of $y_i$; slipping in $\tilde g_i^{-1}\tilde g_i = 1$ moves it to the right,
+
+$$
+h\, g_i\, e^{tX} \tilde g_i^{-1} = \left(h\, g_i\, \tilde g_i^{-1}\right) \left(\tilde g_i\, e^{tX} \tilde g_i^{-1}\right) = y_i\, \left(1 + t\, \tilde g_i X \tilde g_i^{-1}\right) + O(t^2).
+$$
+
+An $x$ nudge $x \to x + \delta x$ moves the reference element instead. Differentiating $\tilde g_i^{-1}\tilde g_i = 1$ gives $\partial_\mu \tilde g_i^{-1} = -A_\mu \tilde g_i^{-1}$ (using $A_\mu = \tilde g^{-1}\partial_\mu \tilde g$), so the same $\tilde g_i^{-1}\tilde g_i = 1$ trick gives
+
+$$
+h\, g_i\, \tilde g_i(x+\delta x)^{-1} \approx h\, g_i\left(\tilde g_i^{-1} - \delta x^\mu A_\mu \tilde g_i^{-1}\right) = y_i\left(1 - \delta x^\mu\, \tilde g_i A_\mu \tilde g_i^{-1}\right).
+$$
+
+Now read off the two right-multipliers. A step $tX$ along a generator multiplies $y_i$ by $1 + t\,(\tilde g_i X \tilde g_i^{-1})$; a step $\delta x^\mu$ multiplies it by $1 - \delta x^\mu (\tilde g_i A_\mu \tilde g_i^{-1})$. The conjugation by $\tilde g_i$ is identical in both, a common relabelling of the generators that cancels from the comparison, so the $x$-step is exactly minus the combination of generator-steps whose coefficients are the components of $A_\mu$. That is @eq-chainrule. (The conjugation's own variation, from $\tilde g_i$ changing with $x$, is one order higher in the slow-variation expansion and joins the curvature terms of the next section.) $\blacksquare$
+:::
+
+Everything in this section is the leading term of a *gradient expansion*: an expansion in how slowly $\tilde g(x)$ varies compared to the Planck-scale width of the peaked function $f$. The corrections are systematically suppressed by that ratio, which is exactly the statement that the condensate is close to a classical geometry.
+
+## The wave operator emerges {#sec-waveoperator}
+
+We can now compute what the Casimirs do to the condensate, starting with the quadratic Casimir of $\mathfrak{so}(4,1)$. Recall its splitting [from post 3](../TheLorentzConnection/index.qmd):
+
+$$
+\mathcal{C}_2^{\mathfrak{so}(4,1)} = \mathcal{C}_2^{\mathrm{Lorentz}} + \ell^2\, \eta^{ij} P_i P_j.
+$$
+
+Act on the condensate and use @eq-covariantderivative for each factor of $P_i$. The translation part gives
+
+$$
+\ell^2\, \eta^{ij}\, \mathcal{D}_{P_i} \mathcal{D}_{P_j}\, \sigma \;\approx\; \ell^2\, \eta^{ij}\, e^\mu_i\, e^\nu_j\, D_\mu D_\nu\, \sigma \;=\; \ell^2\, g^{\mu\nu} D_\mu D_\nu\, \sigma,
+$$ {#eq-dalembertian}
+
+where in the middle step the derivative also acts on the inverse tetrad, producing exactly the connection terms that make the double derivative covariant. Look at what has assembled itself: the *inverse metric* $g^{\mu\nu} = \eta^{ij} e^\mu_i e^\nu_j$ of @eq-metric, contracted into two covariant derivatives. This is the covariant d'Alembertian $\Box = g^{\mu\nu} D_\mu D_\nu$, the wave operator of curved spacetime. And it confirms @sec-whytetrad from the other side: there we found @eq-metric was the only metric the symmetries *allowed*; here the dynamics builds that very object unprompted, because the Casimir pairs its translations with $\eta^{ij}$ and the inverse tetrad pulls that pairing back into $x$. Kinematics permitted exactly one metric; dynamics uses exactly that one. (On units: $P_i = M_{i4}/\ell$ carries a $1/\ell$, so it is $\ell\, e^i_\mu$ that acts as the physical tetrad and gives $x$ its dimensions of length; we absorb this factor from here on.)
+
+Two further terms accompany @eq-dalembertian, and both are curvature. Products of covariant derivatives do not commute: their antisymmetric part $[D_\mu, D_\nu]$ is the field strength of the full Cartan connection, whose Lorentz part is the Riemann curvature of the emergent geometry. Contracting the pieces (sketched in the box below) gives, on the slowly varying condensate,
+
+$$
+\mathcal{C}_2^{\mathfrak{so}(4,1)}\, \sigma \;\approx\; \left( -\Box \;-\; \frac{R}{4} \;-\; \frac{1}{\ell^2}\left(R - 4\Lambda\right) \right) \sigma, \qquad \Lambda = \frac{3}{\ell^2},
+$$ {#eq-c2spacetime}
+
+with signs fixed by our conventions. Reading the three terms:
+
+- $-\Box$ is the covariant wave operator of @eq-dalembertian: the kinetic term of a field propagating on curved spacetime, with the metric built from the tetrad.
+- $-R/4$ couples the field to the scalar curvature $R$ of the emergent geometry. It arises from the commutators $[D_\mu, D_\nu]$ acting on the field's Lorentz indices: the price of squaring first-order operators on a curved background. (Couplings of exactly this shape are familiar from quantum field theory in curved spacetime, where they go by the name of Lichnerowicz terms.)
+- $-\tfrac{1}{\ell^2}(R - 4\Lambda)$ is the payoff of a thread we have carried since [post 3](../TheLorentzConnection/index.qmd). There we found that the de Sitter translations do not commute, $[P_i, P_j] = J_{ij}/\ell^2$: the group has curvature built in. That non-commutativity cannot help but feed into the Casimir, since the Casimir is a product of translations, and on the condensate it surfaces as a constant shift proportional to $\Lambda = 3/\ell^2$. This is the *cosmological constant*, and it is structural: it is there because we chose $\mathrm{SO}(4,1)$ rather than the Poincaré group, and it vanishes only in the flat limit $\ell \to \infty$. Next post we will watch this same term take its familiar place in the gravitational action.
+
+::: {.callout-note collapse="true"}
+## Where the curvature terms come from
+
+Write the quadratic Casimir as $\mathcal{C}_2 = \tfrac{1}{2}\eta^{ik}\eta^{jl} J_{ij}J_{kl} + \ell^2 \eta^{ij} P_i P_j$ and act with @eq-covariantderivative twice. Three kinds of term appear.
+
+*Symmetric products of derivatives.* The part of $\mathcal{D}_{P_i}\mathcal{D}_{P_j}$ symmetric in $(\mu\nu)$ contracts with $g^{\mu\nu}$ to give the covariant d'Alembertian, including the terms where one derivative acts on the inverse tetrad of the other (these supply the Christoffel-type connection pieces of $\Box$).
+
+*Antisymmetric products: commutators.* The antisymmetric part is $\tfrac{1}{2}[D_\mu, D_\nu]$, the field strength of the Cartan connection. Its Lorentz component is $R_{\mu\nu}{}^{ij} J_{ij}$, the Riemann tensor contracted into the Lorentz generators acting on the field's indices; performing the contractions with the generators already present in the Casimir yields the scalar curvature coupling $R/4$.
+
+*The de Sitter commutator.* Because $[P_i, P_j] = J_{ij}/\ell^2$, reordering the translation generators inside the Casimir produces Lorentz generators suppressed by $1/\ell^2$. On the emergent geometry these contract into the combination $R - 4\Lambda$ with $\Lambda = 3/\ell^2$: the same bookkeeping that, in the MacDowell-Mansouri construction of gravity, splits the $\mathrm{SO}(4,1)$ field strength into the Riemann tensor plus a cosmological piece. The counting of the constant is quick: $J_{ij}/\ell^2$ carries a pair of frame indices, and tracing over the four frame directions with $\eta^{ij}$ leaves the numerical factor $3$ (four directions, minus one for antisymmetry) over $\ell^2$. $\blacksquare$
+:::
+
+## The other Casimirs
+
+The remaining Casimirs follow the same recipe, and we can move through them quickly.
+
+*The quartic Casimir.* In [post 3](../TheLorentzConnection/index.qmd) we found that $\mathcal{C}_4^{\mathfrak{so}(4,1)}$ is built from the Pauli-Lubanski vector $W^\mu = \tfrac{1}{8}\epsilon^{\mu\nu\rho\sigma} J_{\nu\rho} P_\sigma$, the operator that measures spin. Converting its translation generator through @eq-covariantderivative turns it into a covariant Pauli-Lubanski operator on the emergent spacetime, and the quartic Casimir becomes $W^\mu W_\mu$ plus terms coupling the field's spin to the Riemann curvature. Spinning fields do not follow quite the same paths through curved spacetime as spinless ones (their spin feels the tides of the geometry), and it is the quartic Casimir that encodes this. After the [simplicity constraint](../Fields/index.qmd#sec-simplicity), recall, this same operator carries the area spectrum of the quantum geometry; we will return to it when we extract the gravitational dynamics.
+
+*The internal Casimirs.* The Casimirs of $\mathfrak{u}(1)$, $\mathfrak{su}(2)$ and $\mathfrak{su}(3)$ act on the internal factors of the group elements, and the chain rule converts them exactly as before, with the internal components of the Cartan connection ($B_\mu$, $W^a_\mu$, $G^a_\mu$) as conversion factors. Each becomes the gauge-covariant Laplacian of its own factor:
+
+$$
+\mathcal{C}_2^{\mathfrak{u}(1)}\, \sigma \approx -g^{\mu\nu}\!\left(\partial_\mu + iYB_\mu\right)\!\left(\partial_\nu + iYB_\nu\right)\sigma,
+$$ {#eq-u1laplacian}
+
+and likewise for $\mathfrak{su}(2)$ and $\mathfrak{su}(3)$ with $iW^a_\mu J_a$ and $iG^a_\mu T_a$ in place of $iYB_\mu$. These are the kinetic operators of Yang-Mills theory: a charged field propagating while minimally coupled to its gauge field. The minimal coupling did not have to be imposed, for the reason we saw in @sec-chainrule: the gauge fields live in the same Cartan connection as the tetrad, so they ride into every derivative automatically.
+
+It is worth collecting the full dictionary in one place. Each row is a single operator, written in the two bases:
+
+| Casimir | Representation basis ([post 6](../StartingTheAction/index.qmd)) | On the slowly varying condensate |
+|---|---|---|
+| $\mathcal{C}_2^{\mathfrak{so}(4,1)}$ | $-\nu^2 - s(s+1) - \tfrac{9}{4}$ | $-\Box - \tfrac{R}{4} - \tfrac{1}{\ell^2}(R - 4\Lambda)$ |
+| $\mathcal{C}_4^{\mathfrak{so}(4,1)}$ | $-s(s+1)\left(\nu^2 + \tfrac{1}{4}\right)$ | $-W^\mu W_\mu\; +$ spin-curvature couplings |
+| $\mathcal{C}_2^{\mathfrak{su}(2)}$ | $j(j+1)$ | $-g^{\mu\nu} D^W_\mu D^W_\nu$ |
+| $\mathcal{C}_2^{\mathfrak{u}(1)}$ | $Y^2$ | $-g^{\mu\nu}\left(\partial_\mu + iYB_\mu\right)\left(\partial_\nu + iYB_\nu\right)$ |
+| $\mathcal{C}_2^{\mathfrak{su}(3)}$ | $\tfrac{1}{3}(p^2 + q^2 + pq + 3p + 3q)$ | $-g^{\mu\nu} D^G_\mu D^G_\nu$ |
+
+On the left, the pure numbers that label the modes of pre-spacetime. On the right, the covariant differential operators of physics on the emergent spacetime. Same operators, two bases: the entire difference is whether we look at the theory through its representations or through its slowly varying condensate.
+
+## Where we are, and what comes next
+
+The step at the heart of this post is a simple one to state. Generators of a group act on functions on the group as directional derivatives (@eq-groupderivative), the moment derivatives first appear in this series; and on a slowly varying condensate the chain rule turns those group derivatives into derivatives in the emergent label $x$, with the Cartan connection as conversion factor and the inverse tetrad doing the inverting. Everything else followed: the covariant derivative of gauge theory and gravity assembled itself, the metric appeared as the Casimir's own contraction of its generators, and the Casimirs of the action became the wave operators of physics, curvature couplings and cosmological constant included.
+
+The action of post 6 has two ingredients: the Casimir operators sandwiched between fields, and the integral over the group with its Haar measure. This post has translated the first ingredient into spacetime language. Next time we translate the second: we will show that on the slowly varying condensate the Haar measure on $G^4$ becomes the spacetime volume element $\sqrt{g}\, \mathrm{d}^4x$, with the Jacobian of the change of variables being none other than $\det e^i_\mu$ (nonzero, thanks to this post's non-degeneracy). With both ingredients in spacetime form, the condensate action can finally be unpacked, and out of it will drop the Einstein-Hilbert action with cosmological constant, the Yang-Mills actions of the Standard Model, and the Dirac equation.

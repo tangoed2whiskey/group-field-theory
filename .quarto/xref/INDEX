@@ -34,5 +34,14 @@
   },
   "posts/Fermions/index.qmd": {
     "index.html": "c2bf2ad8"
+  },
+  "posts/Condensate/index.qmd": {
+    "index.html": "674a97e5"
+  },
+  "sketch_of_story.md": {
+    "sketch_of_story.html": "b93eb02a"
+  },
+  "posts/Derivatives/index.qmd": {
+    "index.html": "37f20c0a"
   }
 }

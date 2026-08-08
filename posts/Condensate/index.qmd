@@ -1,0 +1,161 @@
+---
+title: "8: The Condensate"
+author: "Tom Whitehead"
+date: "2026-06-27"
+categories: [ gft, fields, condensate]
+image: image.png
+title-block-banner: image.png
+title-block-banner-color: white
+---
+
+## A universe is not one tetrahedron
+
+In the [last post](../Fermions/index.qmd) we found that the field and action we had built (apparently bosonic, with no Grassmann variables anywhere) secretly contain fermions, hiding in the topology of the gauge group. That completed the construction phase of our story. We have a group, a field on that group describing a single quantum tetrahedron, and a [Casimir-built action](../StartingTheAction/index.qmd#eq-gaugeinvariantpw) that was the point of maximum complexity of the theory. From here on we will be simplifying, descending back down towards physics we recognise: general relativity, and the gauge fields of the Standard Model.
+
+There is an obvious problem to confront first. The field $\phi(g_1, g_2, g_3, g_4)$ describes *one* tetrahedron: a single atom of geometry. But the universe we live in is not a tetrahedron. It is a smooth, vast, four-dimensional spacetime that looks continuous at every scale we can probe. If our fundamental objects are discrete quanta of geometry, then a macroscopic spacetime must be built from an enormous number of them, all acting together. So before we can recover any familiar physics, we need to graduate from a theory of one tetrahedron to a theory of arbitrarily many. This post sets up that many-tetrahedron theory, and then identifies the special state of it (the 'condensate') whose collective behaviour will turn out to be classical geometry.
+
+## From one tetrahedron to many
+
+Up to this point $\phi$ has been a wavefunction: it assigns a complex amplitude to each configuration of a single tetrahedron, exactly as a single-particle wavefunction $\psi(x)$ assigns an amplitude to each position of one particle. The space of these wavefunctions is the one-particle Hilbert space
+
+$$
+\mathcal{H} = L^2_{\mathrm{closure}}(G^4),
+$$ {#eq-oneparticle}
+
+the square-integrable functions on four copies of the group, restricted to the gauge-invariant (closed) sector picked out by the [closure constraint](../Fields/index.qmd#sec-closure).
+
+To describe many tetrahedra we do exactly what quantum field theory does to go from one particle to many: we build a Fock space. We allow states with no tetrahedra, one tetrahedron, two, and so on, symmetrising over the indistinguishable quanta:
+
+$$
+\mathcal{F} = \bigoplus_{N=0}^{\infty} \left( \mathcal{H}^{\otimes N} \right)_{\mathrm{sym}}.
+$$ {#eq-fock}
+
+The bottom rung of this ladder, $N=0$, is the state $\ket{0}$ with no tetrahedra at all. It is worth pausing on what this vacuum means: it is not empty space, because there is no space yet. It is the total absence of geometry: no faces, no volumes, nothing. Spacetime will be something we build on top of it.
+
+To move between the rungs we introduce field operators $\hat{\phi}(g_1, g_2, g_3, g_4)$ and $\hat{\phi}^\dagger(g_1, g_2, g_3, g_4)$, which annihilate and create a single quantum tetrahedron in the configuration $(g_1, g_2, g_3, g_4)$. They satisfy the canonical commutation relation
+
+$$
+\left[\hat{\phi}(g_1,\ldots,g_4),\, \hat{\phi}^\dagger(g_1',\ldots,g_4')\right] = \mathbb{P}_{\mathrm{closure}} \prod_{i=1}^4 \delta_G(g_i, g_i'),
+$$ {#eq-ccr}
+
+where $\delta_G$ is the delta function with respect to the [Haar measure](../PeterWeyl/index.qmd#sec-peterweyl) and $\mathbb{P}_{\mathrm{closure}}$ projects onto the gauge-invariant subspace, so that the operators only ever create properly closed tetrahedra. A general state of the universe is then built by acting on $\ket{0}$ with strings of creation operators: each one adding another atom of geometry.
+
+This procedure is sometimes called *third* quantisation. Ordinary quantum mechanics is the first quantisation of a particle; quantum field theory is the second quantisation, turning the wavefunction into an operator; here we are quantising a field that already lives on the group manifold rather than on spacetime, so the field of geometry itself becomes an operator.
+
+Notice that @eq-fock made a choice: we symmetrised. This is where the [spin–statistics result](../Fermions/index.qmd) from last post earns its keep. The Peter-Weyl modes of $\hat\phi$ that transform under representations descending from $\mathrm{SO}(4,1)$ are genuinely bosonic and belong in the symmetric Fock space; the spinorial modes, which pick up a sign under exchange, are assembled antisymmetrically instead. The single Fock construction @eq-fock therefore quietly contains both the bosonic and fermionic quanta of the theory, with the topology of the gauge group sorting them into the correct statistics for us.
+
+## The condensate state
+
+We now have a theory of arbitrarily many tetrahedra. Which of its states looks like a smooth spacetime?
+
+The key physical idea is borrowed from condensed matter. A Bose–Einstein condensate is a state in which a macroscopic number of bosons all occupy the *same* single-particle quantum state; the result behaves collectively, as a single coherent classical field, even though it is made of a huge number of individual particles. A smooth, homogeneous patch of spacetime is the geometric analogue: an enormous number of quantum tetrahedra, all in the same microscopic configuration, behaving collectively as one classical geometry. This is the central idea of the GFT condensate: classical geometry is not fundamental, but is the average behaviour of a condensate of geometric quanta.
+
+The state that realises this is a 'coherent state'. We pick a single one-particle wavefunction $\sigma(g_1, g_2, g_3, g_4) \in \mathcal{H}$ (the state that all the tetrahedra will occupy) and build
+
+$$
+\ket{\sigma} = \mathcal{N}\, \exp\left( \int_{G^4} \prod_{i=1}^4 \mathrm{d}g_i\; \sigma(g_1, g_2, g_3, g_4)\, \hat{\phi}^\dagger(g_1, g_2, g_3, g_4) \right) \ket{0},
+$$ {#eq-coherent}
+
+where $\mathcal{N}$ is a normalisation constant. Expanding the exponential, $\ket{\sigma}$ is a superposition of states with $0, 1, 2, \ldots$ tetrahedra, every one of them placed in the same wavefunction $\sigma$. It is a state with an *indefinite* number of geometric quanta: we have traded a definite count for a sharply defined collective field, exactly as a laser has an indefinite number of photons but a sharp classical electromagnetic field.
+
+The function $\sigma$ is called the 'mean field', and it is the central object of everything that follows, because it is the expectation value of the field operator in the condensate:
+
+$$
+\bra{\sigma} \hat{\phi}(g_1, g_2, g_3, g_4) \ket{\sigma} = \sigma(g_1, g_2, g_3, g_4).
+$$ {#eq-meanfield}
+
+::: {.callout-note collapse="true"}
+## Why the mean field is $\sigma$
+
+The coherent state @eq-coherent is an eigenstate of the annihilation operator. To see this, abbreviate the smeared creation operator as $\hat{\Sigma}^\dagger = \int \sigma\, \hat{\phi}^\dagger$, so that $\ket{\sigma} = \mathcal{N} e^{\hat{\Sigma}^\dagger}\ket{0}$. Using the commutator @eq-ccr, the annihilation operator fails to commute with $\hat\Sigma^\dagger$ by exactly $\sigma$:
+
+$$
+\left[\hat{\phi}(g),\, \hat{\Sigma}^\dagger\right] = \int_{G^4}\prod_i \mathrm{d}g_i'\; \sigma(g')\,\left[\hat{\phi}(g), \hat{\phi}^\dagger(g')\right] = \sigma(g),
+$$
+
+where we have written $g=(g_1,\ldots,g_4)$ and dropped the closure projector for brevity (the mean field already lives in the closed sector). Because this commutator is a number rather than an operator, it commutes with $\hat\Sigma^\dagger$, and the standard identity $[\hat\phi, e^{\hat\Sigma^\dagger}] = [\hat\phi, \hat\Sigma^\dagger]\, e^{\hat\Sigma^\dagger}$ gives
+
+$$
+\hat{\phi}(g)\, e^{\hat{\Sigma}^\dagger}\ket{0} = \left( e^{\hat{\Sigma}^\dagger}\hat{\phi}(g) + \sigma(g)\, e^{\hat{\Sigma}^\dagger}\right)\ket{0} = \sigma(g)\, e^{\hat{\Sigma}^\dagger}\ket{0},
+$$
+
+since $\hat{\phi}(g)\ket{0} = 0$. Therefore $\hat{\phi}(g)\ket{\sigma} = \sigma(g)\ket{\sigma}$: the condensate is an eigenstate of $\hat\phi$ with eigenvalue $\sigma$. Sandwiching between $\bra{\sigma}$ and $\ket{\sigma}$ and using normalisation gives @eq-meanfield. $\blacksquare$
+:::
+
+So the condensate hands us back a classical field $\sigma$ on $G^4$. The quantum, operator-valued theory of @eq-ccr has collapsed, in this special state, to a single complex function: and it is this function whose shape will encode the geometry of the emergent universe.
+
+## The condensate effective action
+
+What dynamics does the mean field obey? The action of the full quantum theory is the [Casimir action](../StartingTheAction/index.qmd#eq-gaugeinvariantpw) from a couple of posts back, now promoted to an operator $\hat{S}_{\mathrm{GFT}}[\hat\phi, \hat\phi^\dagger]$ by replacing the classical fields with the operators of @eq-ccr. To find the dynamics of the condensate we evaluate this in the coherent state, defining the *condensate effective action*
+
+$$
+S_{\mathrm{eff}}[\sigma] = \bra{\sigma}\, \hat{S}_{\mathrm{GFT}}\, \ket{\sigma}.
+$$ {#eq-effactiondef}
+
+Because $\ket{\sigma}$ is an eigenstate of $\hat\phi$ with eigenvalue $\sigma$ (and of $\hat\phi^\dagger$ with eigenvalue $\bar\sigma$), and the action is built from normal-ordered products of the field operators, every operator in $\hat{S}_{\mathrm{GFT}}$ is simply replaced by its mean-field value. To leading order in the mean-field approximation we therefore get the remarkably clean result
+
+$$
+S_{\mathrm{eff}}[\sigma] = S_{\mathrm{GFT}}[\sigma].
+$$ {#eq-effaction}
+
+The effective action governing the classical condensate is *the very same action we already built*, now read as a functional of the classical mean field $\sigma$ rather than as an operator on Fock space. Nothing about the action has changed: only its interpretation. The quadratic Casimir term and the simplicial quintic vertex are exactly as before; what is new is that $\sigma$ is now a candidate classical geometry, and extremising $S_{\mathrm{GFT}}[\sigma]$ is the equation of motion for that geometry. The whole problem of recovering classical physics has become the problem of understanding what this action says about a slowly varying mean field.
+
+A word of caution about that phrase "to leading order". The coherent state is not an eigenstate of the *interacting* dynamics, so replacing each operator by its mean-field value discards the fluctuations of $\hat\phi$ about $\sigma$. Restoring them means expanding $\hat\phi = \sigma + \delta\hat\phi$ in $\hat{S}_{\mathrm{GFT}}$. The linear term vanishes when $\sigma$ extremises $S_{\mathrm{GFT}}$, which is just the equation of motion we are about to derive, so the first correction is quadratic in $\delta\hat\phi$: a one-loop determinant of fluctuations around the condensate, with higher orders encoding the scattering and depletion of quanta. These corrections stay subleading only when the condensate is densely populated, so that $\sigma$ is large and the fluctuations relatively suppressed. The clean identity $S_{\mathrm{eff}}[\sigma] = S_{\mathrm{GFT}}[\sigma]$ is thus the first term of a controlled expansion, and the right place to start.
+
+## Geometry from a slowly varying condensate
+
+A completely general $\sigma$ describes some arbitrary, possibly wildly fluctuating, configuration of geometric quanta. To describe the universe we actually see (smooth, and close to flat on everyday scales) we need a $\sigma$ that varies *slowly* across the group manifold: the configurations of neighbouring tetrahedra should change only gently, on scales much larger than the Planck scale at which the individual quanta live. This *slowly varying ansatz* is the condition that turns a generic condensate into a near-classical geometry.
+
+We parametrise such a mean field as
+
+$$
+\sigma_x(g_1, g_2, g_3, g_4) = \bar\sigma \int_G \mathrm{d}h \;\prod_{i=1}^4 f\!\left(h\, g_i\, \tilde{g}_i(x)^{-1}\right),
+$$ {#eq-ansatz}
+
+which looks intimidating but is built from four simple ideas:
+
+- $f$ is a function on $G$ that is *sharply peaked* around the identity. It enforces that each tetrahedron sits very close to a definite classical configuration: the narrower $f$, the more classical the geometry.
+- $\tilde{g}_i(x)$ are slowly varying group elements that carry the actual classical data of the geometry. The peak of $f$ for the $i$-th face sits where $g_i \approx \tilde g_i(x)$, so these are the reference configurations the condensate is built around.
+- $x$ is a new label that the $\tilde g_i$ depend on, which is why we write the mean field as $\sigma_x$: the $x$-dependence enters entirely through the reference configurations $\tilde g_i(x)$, so if the $\tilde g_i$ are constant then $\sigma_x$ does not in fact depend on $x$ at all and the geometry is homogeneous. It is not a coordinate we have put in by hand on any pre-existing spacetime; there is no spacetime yet. It is simply a parameter distinguishing different slowly varying configurations of the condensate, and it is this emergent label that will *become* a spacetime coordinate.
+- $\bar\sigma$ is the condensate density: how many tetrahedra, on average, make up the geometry. It will control the strength of the emergent interactions, including, as we will see in a later post, the strength of gravity itself.
+- The integral over $h \in G$ averages over the diagonal group action, which is precisely the [gauge invariance / closure](../Fields/index.qmd#sec-closure) we require of any physical field. It guarantees that $\sigma_x$ remains a properly closed tetrahedron wavefunction no matter what the $\tilde g_i(x)$ are.
+
+All of the physics now sits in the slowly varying group elements $\tilde g_i(x)$. Because $G$ is a Lie group, each $\tilde g_i(x)$ can be written as the exponential of a Lie algebra element, and the Lie algebra is the [direct sum](../ThePlayground/index.qmd#eq-thealgebra) of the algebras of our four factors. Expanding in the generators of each factor:
+
+$$
+\tilde g(x) = \exp\!\left( \tfrac{1}{2}\,\omega^{ij}(x)\, J_{ij} \;+\; e^{i}(x)\, P_i \;+\; i\,B(x)\, Q \;+\; i\,W^{a}(x)\, J_a \;+\; i\,G^{a}(x)\, T_a \right),
+$$ {#eq-gtilde}
+
+where the generators are exactly those we have carried since [the first post](../ThePlayground/index.qmd#sec-thegroup): $J_{ij}=M_{ij}$ are the [Lorentz generators](../TheLorentzConnection/index.qmd) and $P_i = M_{i4}/\ell$ the de Sitter "translations" inside $\mathfrak{so}(4,1)$, $Q$ generates $\mathfrak{u}(1)$, $J_a$ generates $\mathfrak{su}(2)$, and $T_a$ generates $\mathfrak{su}(3)$. (Here $i,j$ are frame indices running over $0,1,2,3$, while $a$ is an internal index, running over the three $\mathfrak{su}(2)$ generators on $J_a$ and the eight $\mathfrak{su}(3)$ generators on $T_a$.)
+
+Now look at what the expansion coefficients are. Each one is a field on the emergent label $x$, and each one is a familiar object of physics:
+
+- $\omega^{ij}(x)$: the **spin connection**, the $\mathfrak{so}(3,1)$ Lorentz part of the geometry.
+- $e^{i}(x)$: the **tetrad** (or vierbein), the coefficient of the de Sitter coset generators $P_i$. This is the gravitational field. It is what will give us a metric, $g_{\mu\nu} = \eta_{ij}\, e^i_\mu e^j_\nu$, and hence distances, angles, and volumes.
+- $B(x)$: the $\mathrm{U}(1)$ **hypercharge** gauge field, the precursor of electromagnetism.
+- $W^{a}(x)$: the $\mathrm{SU}(2)$ **weak** gauge fields.
+- $G^{a}(x)$: the $\mathrm{SU}(3)$ **gluon** fields of the strong force.
+
+None of these were assumed. We did not write down a metric, or postulate gauge fields, or choose a connection one-form. We wrote down a condensate of quantum tetrahedra, demanded that it vary slowly, and the parameters describing that slow variation *are* the gravitational and gauge fields of physics.
+
+## The connection as the log-derivative of the condensate
+
+There is one more step that makes the geometric content unmistakable. The fields in @eq-gtilde are values of $\tilde g(x)$ at each $x$; the object that actually controls the dynamics is how $\tilde g(x)$ *changes* as we move in $x$. We therefore differentiate with respect to $x$, writing $\partial_\mu \equiv \partial/\partial x^\mu$ for the derivative along the $\mu$-th direction of the parameter $x$. It bears repeating that $x$ is not spacetime: it is the emergent label of @eq-ansatz, just a parameter distinguishing different configurations of the condensate, and $\partial_\mu$ is differentiation in that parameter, not in any pre-existing space. Forming the logarithmic derivative, the Maurer–Cartan form of the group element, gives
+
+$$
+A_\mu(x) = \tilde g(x)^{-1}\, \partial_\mu \tilde g(x) = \tfrac{1}{2}\,\omega^{ij}_\mu(x)\, J_{ij} + e^{i}_\mu(x)\, P_i + B_\mu(x)\, Q + W^{a}_\mu(x)\, J_a + G^{a}_\mu(x)\, T_a.
+$$ {#eq-cartan}
+
+This $A_\mu(x)$ is a Lie-algebra-valued one-form on the space of parameters $x$: it is precisely a **connection** in the sense of gauge theory and general relativity. And it has emerged as nothing more than the log-derivative, with respect to that parameter, of the condensate mean field. The connection that physicists usually postulate as fundamental (the object that tells you how to parallel-transport vectors and spinors, that carries the forces of nature) is here a *derived* quantity, the gradient of a smoothly varying condensate of geometric quanta.
+
+One thing we have quietly left open: how many directions $\mu$ runs over, that is, the dimension of the parameter space $x$. Nothing so far fixes it. We have not yet shown that $x$ is four-dimensional, only that the frame index $i$ is, inherited from the four de Sitter translations $P_i$. The two will be tied together in the next post, when requiring the tetrad $e^i_\mu$ to be a non-degenerate map (so that it defines a genuine metric) forces $\mu$ to range over the same four values as $i$. Until then, $\mu$ is best read as labelling directions in an emergent parameter space of as-yet-unspecified dimension.
+
+This is where the pun in the title of [post 3](../TheLorentzConnection/index.qmd) finally pays off. There we wrote $\mathfrak{so}(4,1) = \mathfrak{so}(3,1) + \mathfrak{p}$, splitting the algebra into the Lorentz part and the de Sitter translations $P_i$, but we built no actual connection. Now we have one. Its Lorentz part is the spin connection $\omega$, its coset part is the tetrad $e$, and the two of them are simply different components of a *single* $\mathrm{SO}(4,1)$ Cartan connection: gravity unified into one geometric object, sitting alongside the internal $B$, $W$, $G$ that carry the other forces. The non-commutativity $[P_i, P_j] = J_{ij}/\ell^2$ we [first met in post 3](../TheLorentzConnection/index.qmd), the built-in curvature of de Sitter space, is encoded in this connection too, and it will reappear, in the next post, as a cosmological constant.
+
+## Where we are, and what comes next
+
+Let us take stock. We began with a field describing a single quantum tetrahedron and promoted it, through third quantisation, to an operator on a Fock space of arbitrarily many geometric quanta. We identified the condensate (a coherent state in which a macroscopic number of tetrahedra share one wavefunction) as the GFT analogue of a Bose–Einstein condensate, and found that its mean field $\sigma$ obeys the same action we built in post 6. Demanding that this mean field vary slowly, we found that its parameters are exactly the tetrad, spin connection, and the $\mathrm{U}(1)\times\mathrm{SU}(2)\times\mathrm{SU}(3)$ gauge fields, all packaged into a single Cartan connection that is the log-derivative of the condensate.
+
+What we have so far are the *fields* of gravity and the Standard Model, but not yet their *dynamics*. We have a metric, but no Einstein equations; gauge fields, but no Yang–Mills; a spinor structure, but no Dirac equation. All of that is encoded in the action @eq-effaction, waiting to be unpacked.
+
+That unpacking is the subject of the next post. The Casimir operators that build the action are, when acting on functions on the group, Laplace–Beltrami operators. We will see that on the slowly varying condensate they turn into *covariant differential operators* on the emergent space (the quadratic $\mathfrak{so}(4,1)$ Casimir becoming a covariant d'Alembertian dressed with curvature, the internal Casimirs becoming Yang–Mills Laplacians) while the Haar measure on $G^4$ becomes the spacetime volume element $\sqrt{g}\,\mathrm{d}^4 x$. Out of this will drop the Einstein–Hilbert action with a cosmological constant, the Yang–Mills actions of the Standard Model, and the Dirac equation, all from the single Casimir structure we have carried since the very first post.

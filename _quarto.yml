@@ -32,6 +32,10 @@ website:
           - posts/PeterWeyl/index.qmd
           - posts/StartingTheAction/index.qmd
           - posts/Fermions/index.qmd
+      - section: "The classical limit"
+        contents:
+          - posts/Condensate/index.qmd
+          - posts/Derivatives/index.qmd
 format:
   html:
     theme: cosmo
