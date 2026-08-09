@@ -36,6 +36,7 @@ website:
         contents:
           - posts/Condensate/index.qmd
           - posts/Derivatives/index.qmd
+          - posts/VolumeForm/index.qmd
 format:
   html:
     theme: cosmo

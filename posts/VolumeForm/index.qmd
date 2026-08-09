@@ -1,0 +1,153 @@
+---
+title: "10: From Haar Measure to Spacetime Volume"
+author: "Tom Whitehead"
+date: "2026-08-09"
+categories: [ gft, condensate, geometry, measure]
+image: image.png
+title-block-banner: image.png
+title-block-banner-color: white
+---
+
+## The other half of the action
+
+In the [last post](../Derivatives/index.qmd) we translated one half of the condensate action into spacetime language. On a slowly varying condensate, the Casimir operators became the covariant differential operators of physics. One part of the action was left untouched: every operator still sits inside an integral over $G^4$, taken with the Haar measure $\text{d}g_1\text{d}g_2\text{d}g_3\text{d}g_4$.
+
+This post deals with that remaining ingredient. We will see how the Haar measure gives the familiar invariant volume element
+
+$$
+\sqrt{|g|}\,\text{d}^4x = |\det e^i_\mu|\,\text{d}^4x.
+$$ {#eq-answer}
+
+Of course, the enormous space $G^4$ cannot literally be replaced by four coordinates. Instead, the slowly varying condensate picks out a four-dimensional family of configurations within it. Restricting the Haar measure to that family, then integrating across the narrow profile around it, gives @eq-answer.
+
+## What is being integrated out
+
+Recall the [slowly varying ansatz](../Condensate/index.qmd#eq-ansatz):
+
+$$
+\sigma_x(g_1,g_2,g_3,g_4)
+ = \bar\sigma\int_G \text{d}h\,\prod_{a=1}^4
+ f\!\left(hg_a\tilde g_a(x)^{-1}\right).
+$$ {#eq-ansatz}
+
+The fixed function $f$ is sharply peaked at the identity. For each value of $x$, the condensate is therefore concentrated near the four reference elements $\tilde g_a(x)$, up to the common transformation $h$ required by closure. As $x$ varies, those peaks trace a four-dimensional surface through the much larger configuration space $G^4$. The coordinates $x^\mu$ label motion *along* that surface. The remaining variables describe motion away from the peaks, or along gauge-equivalent directions.
+
+Locally, we can picture the group variables schematically as $(x^\mu,\xi,h)$. Here $\xi$ collects fluctuations transverse to the condensate surface, while $h$ runs along the diagonal gauge fibre. To reach the effective theory we integrate over $\xi$ and remove the redundant $h$ direction, leaving the collective coordinates $x^\mu$. This is a localisation around the geometric condensate, not a global identification $G^4\cong\mathbb{R}^4$.
+
+Why do the eliminated directions contribute only a constant? Consider one peak. Right-invariance of the Haar measure gives
+
+$$
+\int_G \text{d}g\,\left|f\!\left(g\tilde g(x)^{-1}\right)\right|^2
+ = \int_G \text{d}u\,|f(u)|^2,
+\qquad u=g\tilde g(x)^{-1}.
+$$ {#eq-profileconstant}
+
+Changing $\tilde g(x)$ moves the centre of the peak, but Haar invariance says that it cannot change the peak's volume. The integral depends on the chosen shape and width of $f$, not on $x$. When the ansatz is inserted into the action, the same change of variables can be made for each of the four group arguments.
+
+Take the simplest piece of the action, the mass term $\tfrac12\mu^2\int_{G^4}\prod_a\text{d}g_a\,|\sigma|^2$. After fixing the diagonal gauge, define $u_a=g_a\tilde g_a(x)^{-1}$. Near the condensate surface this term separates as
+
+$$
+S_{\mathrm{mass}}
+ \simeq \frac{\mu^2}{2}\int \text{d}\mu_{\parallel}(x)\,
+ |\bar\sigma(x)|^2
+ \underbrace{\int_{G^4}\prod_{a=1}^4\text{d}u_a\,
+ |f(u_a)|^2}_{N_0}
+ \underbrace{\left(
+ \frac{1}{\operatorname{Vol}(G_{\mathrm{diag}})}
+ \int_{G_{\mathrm{diag}}}\text{d}h\right)}_{1}.
+$$ {#eq-transverseintegrals}
+
+The symbol $\text{d}\mu_{\parallel}(x)$ denotes the measure along the condensate surface. We have not yet calculated it; that is the task of the next two sections. The first bracket contains the concrete transverse variables $u_a$. Since $f$ has a fixed shape, it is just its norm on each of the four legs, giving the number $N_0$. The second bracket is the closure direction $h$. It runs over copies of the same gauge-equivalent configuration, so we divide by the same group volume, or fix the gauge, and the bracket becomes one. For a non-compact group both volumes are formally infinite, but gauge fixing keeps everything finitie.
+
+The Casimir terms work in much the same way. For example, the previous post found
+
+$$
+\mathcal C_2^{\mathfrak{so}(4,1)}\sigma
+ \simeq \left(-\Box-\frac{R}{4}
+ -\frac{1}{\ell^2}(R-4\Lambda)\right)\sigma.
+$$
+
+Here the expression in parentheses depends on $x$ and remains in the effective action. The group derivatives also act on the fixed functions $f(u_a)$, whose integrals give fixed moments such as $\int\text{d}u\,\bar f\,\mathcal D^2 f$. Those numbers may differ from $N_0$, but they are still independent of $x$ and can be absorbed into the coefficients $\alpha$, $\beta$ and so on. Thus the transverse integrals leave numerical coefficients, while the gauge integral removes overcounting. Neither produces the spacetime Jacobian.
+
+This is just translation invariance on the group. Sliding a bell-shaped curve along an ordinary line does not change the area beneath it. In the same way, sliding $f$ across the group does not change its Haar norm or any of its fixed derivative moments. This relies on the ansatz keeping the shape and width of the profile fixed. If either varied with $x$, it would become another collective field and would have to remain in the effective theory.
+
+We should not confuse these integration variables with the fields $\omega_\mu$, $B_\mu$, $W_\mu$ and $G_\mu$. Those fields are **not** being discarded. They remain in the effective action through covariant derivatives and field strengths. They simply do not determine the four-dimensional volume.
+
+## Why the Cartan connection is the Jacobian
+
+We now need the measure *along* the four-dimensional surface. The relevant Jacobian answers a simple question: when $x^\mu$ changes by $\text{d}x^\mu$, how far does the reference configuration $\tilde g(x)$ move through the group?
+
+For an ordinary map into a vector space we would use its derivatives $\partial_\mu\tilde g$. A group is not a vector space, however, and subtracting group elements depends on an arbitrary choice of coordinates. The group supplies its own invariant replacement: translate the change back to the identity and express it in the Lie algebra. This is the pullback of the Maurer–Cartan form,
+
+$$
+A = \tilde g^{-1}\text{d}\tilde g
+  = A_\mu\,\text{d}x^\mu
+  = \left(\tfrac12\omega^{ij}_\mu J_{ij}
+      +e^i_\mu P_i+B_\mu Q+W^a_\mu J_a+G^a_\mu T_a\right)\text{d}x^\mu.
+$$ {#eq-jacobianconnection}
+
+This is precisely the [Cartan connection](../Condensate/index.qmd#eq-cartan) obtained earlier as the log-derivative of the condensate and used for the chain rule last time. We are not assuming a connection in order to manufacture a measure. We already have the map $x\mapsto\tilde g(x)$; @eq-jacobianconnection is its derivative, or Jacobian data, written in the group's invariant frame. Starting here keeps the answer independent of any arbitrary coordinates on $G$.
+
+Which components of this derivative measure physical displacement? We answered that in [Why the tetrad carries the metric](../Derivatives/index.qmd#sec-whytetrad). The Lorentz and internal generators form a subgroup $H$. Motion along it changes the local frame or internal gauge convention, and its connection components can be removed at a point. The de Sitter translations $P_i$, by contrast, are coset directions and cannot be gauged away. Their coefficients $e^i_\mu$ measure how far the condensate physically moves per step in $x$.
+
+The physical, or horizontal, part of @eq-jacobianconnection is therefore the coframe
+
+$$
+\theta^i=e^i_\mu\,\text{d}x^\mu.
+$$ {#eq-coframe}
+
+The other connection components still affect fields as they move, but they do not supply extra physical directions over which spacetime volume is measured.
+
+## The determinant appears
+
+There are four independent coframe one-forms, one for each de Sitter translation. Their invariant oriented volume is their wedge product:
+
+$$
+\theta^0\wedge\theta^1\wedge\theta^2\wedge\theta^3
+ = \det(e^i_\mu)\,
+   \text{d}x^0\wedge\text{d}x^1\wedge\text{d}x^2\wedge\text{d}x^3.
+$$ {#eq-wedgevolume}
+
+This is the Jacobian. The tetrad converts coordinate steps $\text{d}x^\mu$ into invariant physical steps $\theta^i$, so its determinant converts coordinate volume into physical volume.
+
+Last time we found that the same tetrad gives the metric,
+
+$$
+g_{\mu\nu}=\eta_{ij}e^i_\mu e^j_\nu.
+$$
+
+Taking determinants gives $\det g=(\det\eta)(\det e)^2$. In Lorentzian signature this means
+
+$$
+|\det e^i_\mu|=\sqrt{|g|},
+$$ {#eq-determinants}
+
+or $\sqrt{-g}$ in the usual mostly-plus convention. Once an orientation has been chosen, we may take $\det e>0$ locally. The condition $\det e\neq0$ from the previous post now has an immediate meaning: without it, the emergent four-volume vanishes.
+
+## The induced spacetime measure
+
+We can now put the two parts together. The effective reduction has the form
+
+$$
+\int_{G^4}\prod_{a=1}^4\text{d}g_a\;
+  (\text{peaked condensate integrand})
+\;\simeq\;
+\int \text{d}^4x\,\sqrt{|g|}\;
+  (\text{renormalised effective integrand}),
+$$ {#eq-effectivemeasure}
+
+Here the fixed profile moments have been absorbed into the condensate density and the coefficients of the effective operators. Corrections from the finite width of the peaks and higher gradients of the slowly varying fields have been omitted.
+
+The full Haar measure on $G^4$ has not somehow lost all but four of its dimensions. Rather, the geometric condensate has selected a four-dimensional surface of collective coordinates, on which the induced Haar measure is $\sqrt{|g|}\,\text{d}^4x$. The tetrad supplies the Jacobian because it is the physical part of the invariant derivative of the condensate.
+
+That completes the translation. The [Casimirs became covariant operators](../Derivatives/index.qmd#sec-waveoperator), while the Haar integral has become the invariant spacetime integral. The condensate action can now be read schematically as
+
+$$
+S_{\mathrm{eff}}\simeq
+\frac12\int\text{d}^4x\,\sqrt{|g|}\;
+\bar\sigma\,K_{\mathrm{eff}}\sigma+V_{\mathrm{eff}}.
+$$
+
+The measure required by curved spacetime was not added at the end. It was present all along as the Haar measure. The geometric condensate tells us what that measure has become.
+
+Next time we will see how fluctuations of the condensate give rise to the familiar gauge and matter fields of physics, and how they couple to the emergent geometry.
