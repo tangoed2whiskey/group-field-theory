@@ -1,0 +1,69 @@
+---
+title: "11: Background and Fluctuations"
+author: "Tom Whitehead"
+date: "2026-08-10"
+categories: [ gft, condensate, gravity, matter]
+image: image.png
+title-block-banner: image.png
+title-block-banner-color: white
+---
+
+## One field, two jobs
+
+Over the [last](../Derivatives/index.qmd) [two](../VolumeForm/index.qmd) posts we finished translating the condensate action into the language of spacetime. The Casimirs became covariant differential operators, the Haar measure became the invariant volume element, and the whole thing collapsed to the compact form
+
+$$
+S_{\mathrm{eff}} \simeq \frac12 \int \mathrm{d}^4x\,\sqrt{|g|}\;
+\bar\sigma\,K_{\mathrm{eff}}\,\sigma \;+\; V_{\mathrm{eff}},
+$$ {#eq-seff}
+
+with $K_{\mathrm{eff}}$ the covariant wave operator [we assembled in post 9](../Derivatives/index.qmd#sec-waveoperator), dressed with curvature, a cosmological term and the gauge fields. This is real progress: an action on the group manifold has become an action on an emergent curved spacetime.
+
+But it is doing two jobs at once, and they are tangled together. The single mean field $\sigma$ is being asked both to *be* the geometry, through the tetrad and connection buried inside it, and to describe whatever *lives on* that geometry. Everything we recognise as physics, gravity on one side and matter on the other, is still folded into one object. This post is the short step that separates the two.
+
+## Splitting the condensate {#sec-splitting}
+
+The separation is the obvious one. We write the mean field as a slowly varying background plus a small fluctuation on top:
+
+$$
+\sigma(x) = \sigma_0(x) + \delta\sigma(x).
+$$ {#eq-split}
+
+The background $\sigma_0$ is the piece we have been building all along: a smooth condensate carrying the [tetrad, spin connection and gauge fields](../Condensate/index.qmd#eq-gtilde) $e$, $\omega$, $B$, $W$, $G$. The shape of the condensate will end up being classical spacetime. The fluctuation $\delta\sigma$ is everything else: a disturbance riding on the background, small enough that we can keep track of it order by order.
+
+The reason this is a useful split, and not just a change of notation, is that the cross term between the two pieces drops out. Substitute @eq-split into @eq-seff and expand. The part with no $\delta\sigma$ is the background action; the part quadratic in $\delta\sigma$ is the fluctuation action; and in between sits a term linear in $\delta\sigma$. That linear term is exactly the first variation of $S_{\mathrm{eff}}$ about $\sigma_0$, so it vanishes precisely when $\sigma_0$ solves its own equation of motion. Choosing the background to be a solution, as any sensible background should be, removes it. We already met this argument in miniature at the [end of post 8](../Condensate/index.qmd), where the linear term in the operator fluctuation vanished for the same reason. What is left is a clean sum:
+
+$$
+S_{\mathrm{eff}} = S_{\mathrm{background}}[\sigma_0]
+\;+\; S_{\mathrm{fluct}}[\delta\sigma;\,e,\omega,B,W,G]
+\;+\; \dots,
+$$ {#eq-splitaction}
+
+with the dots standing for the cubic and higher terms in $\delta\sigma$, which we set aside for now. The potential $V_{\mathrm{eff}}$ splits across both pieces, supplying $\sigma_0$ with a potential, adding to the fluctuation mass, and giving the fluctuations their self-interactions. Two actions, one for each job.
+
+## The background is geometry {#sec-background}
+
+Look at what $S_{\mathrm{background}}[\sigma_0]$ depends on. Once we fix the overall density $\bar\sigma$, the background action is a functional of the fields hidden in $\sigma_0$, and those fields are $e$, $\omega$, $B$, $W$ and $G$: the tetrad, the spin connection and the gauge potentials. In other words, $S_{\mathrm{background}}$ is a functional of the geometry and nothing else.
+
+That is exactly what an action for gravity and gauge fields should be. When we unpack it, the curvature terms sitting inside $K_{\mathrm{eff}}$ will reorganise themselves into the Einstein-Hilbert action with a cosmological constant, and the internal Casimirs will give the Yang-Mills actions of the Standard Model forces. The background condensate does not sit *in* spacetime; its shape *is* the spacetime, and $S_{\mathrm{background}}$ controls how that shape bends.
+
+## The fluctuations are matter {#sec-fluctuations}
+
+Now the fluctuation. The fluctuation action is quadratic in $\delta\sigma$,
+
+$$
+S_{\mathrm{fluct}}[\delta\sigma] \simeq \frac12 \int \mathrm{d}^4x\,\sqrt{|g|}\;
+\overline{\delta\sigma}\,K_{\mathrm{eff}}\,\delta\sigma,
+$$ {#eq-sfluct}
+
+and it is the same $K_{\mathrm{eff}}$ as before, but now the geometry inside it is *frozen*: the tetrad, connection and gauge fields are those of the fixed background $\sigma_0$. Read @eq-sfluct with that in mind and it is completely familiar. It is a field $\delta\sigma$ propagating through a covariant wave operator on a curved spacetime, with a mass set by the $\mu^2$ term and the background value of $V_{\mathrm{eff}}$, and minimal coupling to every gauge field, exactly the coupling the chain rule [handed us for free in post 9](../Derivatives/index.qmd#sec-chainrule). This is the action of a matter field on a fixed geometry.
+
+And we already know these fluctuations come in the right kinds. The [spinorial modes we tracked down in post 7](../Fermions/index.qmd), the ones hiding in the topology of the gauge group, are precisely the fermionic excitations of the condensate. The background fixes the geometry, and the fluctuations are what propagates on it.
+
+So the tangle of @eq-seff comes apart into the two pieces that physics keeps firmly separate. Geometry is the condensate itself, the collective shape of countless quanta; matter is the fluctuations upon it. They are made of the very same stuff, quantum tetrahedra, and differ only in whether we are looking at the mean value or the disturbance about it, which is a rather satisfying reason for gravity and matter to feel each other at all.
+
+## Where we are, and what comes next
+
+The message of this post is a single line: split $\sigma = \sigma_0 + \delta\sigma$, and the effective action splits with it into a background piece that carries the geometry and a fluctuation piece that carries matter propagating on that geometry.
+
+That sets up everything that follows. Next we take $S_{\mathrm{background}}$ apart and watch the Einstein-Hilbert action fall out of the quadratic Casimir, cosmological constant included, with Newton's constant fixed by the density of the condensate. After that come the Yang-Mills actions from the internal Casimirs, and finally the Dirac equation for the fermionic fluctuations, from the same Casimir that gave us gravity. The single Casimir structure we have carried since the first post is about to yield the whole of known physics, one term at a time.

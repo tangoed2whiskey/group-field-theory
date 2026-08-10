@@ -37,6 +37,7 @@ website:
           - posts/Condensate/index.qmd
           - posts/Derivatives/index.qmd
           - posts/VolumeForm/index.qmd
+          - posts/Fluctuations/index.qmd
 format:
   html:
     theme: cosmo

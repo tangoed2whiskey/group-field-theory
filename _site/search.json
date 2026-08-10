@@ -294,7 +294,7 @@
     "href": "index.html",
     "title": "Beginner’s Guide to Group Field Theory",
     "section": "",
-    "text": "Welcome to this set of posts discussing group field theory! This is a topic in theoretical physics that aims to build a picture of the universe starting from fundamental symmetries and interactions. The idea is to use mathematical structures called groups to describe the symmetries of physical systems, and then to build up to a realistic picture of our universe from there.\nThis is a beginner’s guide, both through aiming to be accessible to those without a full background in the topic, and through this being a relatively new area for me! I am keen to extend my understanding of the topic, and to share that understanding with others.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n10: From Haar Measure to Spacetime Volume\n\n\n\ngft\n\ncondensate\n\ngeometry\n\nmeasure\n\n\n\n\n\n\n\n\n\nAug 9, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n9: The Appearance of Derivatives\n\n\n\ngft\n\nfields\n\ncondensate\n\ncasimirs\n\n\n\n\n\n\n\n\n\nJul 3, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n8: The Condensate\n\n\n\ngft\n\nfields\n\ncondensate\n\n\n\n\n\n\n\n\n\nJun 27, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n7: Where did the fermions go?\n\n\n\ngroups\n\ngft\n\nfields\n\n\n\n\n\n\n\n\n\nMay 27, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n6: Starting the Action\n\n\n\ngroups\n\ngft\n\nfields\n\ncasimirs\n\nrepresentations\n\n\n\n\n\n\n\n\n\nApr 27, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n4: Fields on the Group\n\n\n\ngroups\n\ngft\n\nfields\n\nrepresentations\n\n\n\n\n\n\n\n\n\nApr 14, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n5: The Peter-Weyl Transform\n\n\n\ngroups\n\ngft\n\nfields\n\nrepresentations\n\n\n\n\n\n\n\n\n\nApr 14, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n3: The Lorentz Connection\n\n\n\ngroups\n\ngft\n\ncasimirs\n\n\n\n\n\n\n\n\n\nApr 12, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n2: Representations\n\n\n\ngroups\n\ncasimirs\n\nrepresentations\n\n\n\n\n\n\n\n\n\nApr 10, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n1: The Playground\n\n\n\ngft\n\ngroups\n\ncasimirs\n\n\n\n\n\n\n\n\n\nApr 9, 2026\n\n\nTom Whitehead\n\n\n\n\n\nNo matching items"
+    "text": "Welcome to this set of posts discussing group field theory! This is a topic in theoretical physics that aims to build a picture of the universe starting from fundamental symmetries and interactions. The idea is to use mathematical structures called groups to describe the symmetries of physical systems, and then to build up to a realistic picture of our universe from there.\nThis is a beginner’s guide, both through aiming to be accessible to those without a full background in the topic, and through this being a relatively new area for me! I am keen to extend my understanding of the topic, and to share that understanding with others.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n11: Background and Fluctuations\n\n\n\ngft\n\ncondensate\n\ngravity\n\nmatter\n\n\n\n\n\n\n\n\n\nAug 10, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n10: From Haar Measure to Spacetime Volume\n\n\n\ngft\n\ncondensate\n\ngeometry\n\nmeasure\n\n\n\n\n\n\n\n\n\nAug 9, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n9: The Appearance of Derivatives\n\n\n\ngft\n\nfields\n\ncondensate\n\ncasimirs\n\n\n\n\n\n\n\n\n\nJul 3, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n8: The Condensate\n\n\n\ngft\n\nfields\n\ncondensate\n\n\n\n\n\n\n\n\n\nJun 27, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n7: Where did the fermions go?\n\n\n\ngroups\n\ngft\n\nfields\n\n\n\n\n\n\n\n\n\nMay 27, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n6: Starting the Action\n\n\n\ngroups\n\ngft\n\nfields\n\ncasimirs\n\nrepresentations\n\n\n\n\n\n\n\n\n\nApr 27, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n4: Fields on the Group\n\n\n\ngroups\n\ngft\n\nfields\n\nrepresentations\n\n\n\n\n\n\n\n\n\nApr 14, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n5: The Peter-Weyl Transform\n\n\n\ngroups\n\ngft\n\nfields\n\nrepresentations\n\n\n\n\n\n\n\n\n\nApr 14, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n3: The Lorentz Connection\n\n\n\ngroups\n\ngft\n\ncasimirs\n\n\n\n\n\n\n\n\n\nApr 12, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n2: Representations\n\n\n\ngroups\n\ncasimirs\n\nrepresentations\n\n\n\n\n\n\n\n\n\nApr 10, 2026\n\n\nTom Whitehead\n\n\n\n\n\n\n\n\n\n\n\n\n1: The Playground\n\n\n\ngft\n\ngroups\n\ncasimirs\n\n\n\n\n\n\n\n\n\nApr 9, 2026\n\n\nTom Whitehead\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/Derivatives/index.html",
@@ -606,6 +606,78 @@
       "About",
       "The classical limit",
       "10: From Haar Measure to Spacetime Volume"
+    ]
+  },
+  {
+    "objectID": "posts/Fluctuations/index.html",
+    "href": "posts/Fluctuations/index.html",
+    "title": "11: Background and Fluctuations",
+    "section": "",
+    "text": "Over the last two posts we finished translating the condensate action into the language of spacetime. The Casimirs became covariant differential operators, the Haar measure became the invariant volume element, and the whole thing collapsed to the compact form\n\nS_{\\mathrm{eff}} \\simeq \\frac12 \\int \\mathrm{d}^4x\\,\\sqrt{|g|}\\;\n\\bar\\sigma\\,K_{\\mathrm{eff}}\\,\\sigma \\;+\\; V_{\\mathrm{eff}},\n\\tag{1}\nwith K_{\\mathrm{eff}} the covariant wave operator we assembled in post 9, dressed with curvature, a cosmological term and the gauge fields. This is real progress: an action on the group manifold has become an action on an emergent curved spacetime.\nBut it is doing two jobs at once, and they are tangled together. The single mean field \\sigma is being asked both to be the geometry, through the tetrad and connection buried inside it, and to describe whatever lives on that geometry. Everything we recognise as physics, gravity on one side and matter on the other, is still folded into one object. This post is the short step that separates the two.",
+    "crumbs": [
+      "About",
+      "The classical limit",
+      "11: Background and Fluctuations"
+    ]
+  },
+  {
+    "objectID": "posts/Fluctuations/index.html#one-field-two-jobs",
+    "href": "posts/Fluctuations/index.html#one-field-two-jobs",
+    "title": "11: Background and Fluctuations",
+    "section": "",
+    "text": "Over the last two posts we finished translating the condensate action into the language of spacetime. The Casimirs became covariant differential operators, the Haar measure became the invariant volume element, and the whole thing collapsed to the compact form\n\nS_{\\mathrm{eff}} \\simeq \\frac12 \\int \\mathrm{d}^4x\\,\\sqrt{|g|}\\;\n\\bar\\sigma\\,K_{\\mathrm{eff}}\\,\\sigma \\;+\\; V_{\\mathrm{eff}},\n\\tag{1}\nwith K_{\\mathrm{eff}} the covariant wave operator we assembled in post 9, dressed with curvature, a cosmological term and the gauge fields. This is real progress: an action on the group manifold has become an action on an emergent curved spacetime.\nBut it is doing two jobs at once, and they are tangled together. The single mean field \\sigma is being asked both to be the geometry, through the tetrad and connection buried inside it, and to describe whatever lives on that geometry. Everything we recognise as physics, gravity on one side and matter on the other, is still folded into one object. This post is the short step that separates the two.",
+    "crumbs": [
+      "About",
+      "The classical limit",
+      "11: Background and Fluctuations"
+    ]
+  },
+  {
+    "objectID": "posts/Fluctuations/index.html#sec-splitting",
+    "href": "posts/Fluctuations/index.html#sec-splitting",
+    "title": "11: Background and Fluctuations",
+    "section": "2 Splitting the condensate",
+    "text": "2 Splitting the condensate\nThe separation is the obvious one. We write the mean field as a slowly varying background plus a small fluctuation on top:\n\n\\sigma(x) = \\sigma_0(x) + \\delta\\sigma(x).\n\\tag{2}\nThe background \\sigma_0 is the piece we have been building all along: a smooth condensate carrying the tetrad, spin connection and gauge fields e, \\omega, B, W, G. The shape of the condensate will end up being classical spacetime. The fluctuation \\delta\\sigma is everything else: a disturbance riding on the background, small enough that we can keep track of it order by order.\nThe reason this is a useful split, and not just a change of notation, is that the cross term between the two pieces drops out. Substitute Equation 2 into Equation 1 and expand. The part with no \\delta\\sigma is the background action; the part quadratic in \\delta\\sigma is the fluctuation action; and in between sits a term linear in \\delta\\sigma. That linear term is exactly the first variation of S_{\\mathrm{eff}} about \\sigma_0, so it vanishes precisely when \\sigma_0 solves its own equation of motion. Choosing the background to be a solution, as any sensible background should be, removes it. We already met this argument in miniature at the end of post 8, where the linear term in the operator fluctuation vanished for the same reason. What is left is a clean sum:\n\nS_{\\mathrm{eff}} = S_{\\mathrm{background}}[\\sigma_0]\n\\;+\\; S_{\\mathrm{fluct}}[\\delta\\sigma;\\,e,\\omega,B,W,G]\n\\;+\\; \\dots,\n\\tag{3}\nwith the dots standing for the cubic and higher terms in \\delta\\sigma, which we set aside for now. The potential V_{\\mathrm{eff}} splits across both pieces, supplying \\sigma_0 with a potential, adding to the fluctuation mass, and giving the fluctuations their self-interactions. Two actions, one for each job.",
+    "crumbs": [
+      "About",
+      "The classical limit",
+      "11: Background and Fluctuations"
+    ]
+  },
+  {
+    "objectID": "posts/Fluctuations/index.html#sec-background",
+    "href": "posts/Fluctuations/index.html#sec-background",
+    "title": "11: Background and Fluctuations",
+    "section": "3 The background is geometry",
+    "text": "3 The background is geometry\nLook at what S_{\\mathrm{background}}[\\sigma_0] depends on. Once we fix the overall density \\bar\\sigma, the background action is a functional of the fields hidden in \\sigma_0, and those fields are e, \\omega, B, W and G: the tetrad, the spin connection and the gauge potentials. In other words, S_{\\mathrm{background}} is a functional of the geometry and nothing else.\nThat is exactly what an action for gravity and gauge fields should be. When we unpack it, the curvature terms sitting inside K_{\\mathrm{eff}} will reorganise themselves into the Einstein-Hilbert action with a cosmological constant, and the internal Casimirs will give the Yang-Mills actions of the Standard Model forces. The background condensate does not sit in spacetime; its shape is the spacetime, and S_{\\mathrm{background}} controls how that shape bends.",
+    "crumbs": [
+      "About",
+      "The classical limit",
+      "11: Background and Fluctuations"
+    ]
+  },
+  {
+    "objectID": "posts/Fluctuations/index.html#sec-fluctuations",
+    "href": "posts/Fluctuations/index.html#sec-fluctuations",
+    "title": "11: Background and Fluctuations",
+    "section": "4 The fluctuations are matter",
+    "text": "4 The fluctuations are matter\nNow the fluctuation. The fluctuation action is quadratic in \\delta\\sigma,\n\nS_{\\mathrm{fluct}}[\\delta\\sigma] \\simeq \\frac12 \\int \\mathrm{d}^4x\\,\\sqrt{|g|}\\;\n\\overline{\\delta\\sigma}\\,K_{\\mathrm{eff}}\\,\\delta\\sigma,\n\\tag{4}\nand it is the same K_{\\mathrm{eff}} as before, but now the geometry inside it is frozen: the tetrad, connection and gauge fields are those of the fixed background \\sigma_0. Read Equation 4 with that in mind and it is completely familiar. It is a field \\delta\\sigma propagating through a covariant wave operator on a curved spacetime, with a mass set by the \\mu^2 term and the background value of V_{\\mathrm{eff}}, and minimal coupling to every gauge field, exactly the coupling the chain rule handed us for free in post 9. This is the action of a matter field on a fixed geometry.\nAnd we already know these fluctuations come in the right kinds. The spinorial modes we tracked down in post 7, the ones hiding in the topology of the gauge group, are precisely the fermionic excitations of the condensate. The background fixes the geometry, and the fluctuations are what propagates on it.\nSo the tangle of Equation 1 comes apart into the two pieces that physics keeps firmly separate. Geometry is the condensate itself, the collective shape of countless quanta; matter is the fluctuations upon it. They are made of the very same stuff, quantum tetrahedra, and differ only in whether we are looking at the mean value or the disturbance about it, which is a rather satisfying reason for gravity and matter to feel each other at all.",
+    "crumbs": [
+      "About",
+      "The classical limit",
+      "11: Background and Fluctuations"
+    ]
+  },
+  {
+    "objectID": "posts/Fluctuations/index.html#where-we-are-and-what-comes-next",
+    "href": "posts/Fluctuations/index.html#where-we-are-and-what-comes-next",
+    "title": "11: Background and Fluctuations",
+    "section": "5 Where we are, and what comes next",
+    "text": "5 Where we are, and what comes next\nThe message of this post is a single line: split \\sigma = \\sigma_0 + \\delta\\sigma, and the effective action splits with it into a background piece that carries the geometry and a fluctuation piece that carries matter propagating on that geometry.\nThat sets up everything that follows. Next we take S_{\\mathrm{background}} apart and watch the Einstein-Hilbert action fall out of the quadratic Casimir, cosmological constant included, with Newton’s constant fixed by the density of the condensate. After that come the Yang-Mills actions from the internal Casimirs, and finally the Dirac equation for the fermionic fluctuations, from the same Casimir that gave us gravity. The single Casimir structure we have carried since the first post is about to yield the whole of known physics, one term at a time.",
+    "crumbs": [
+      "About",
+      "The classical limit",
+      "11: Background and Fluctuations"
     ]
   }
 ]
