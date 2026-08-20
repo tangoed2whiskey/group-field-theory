@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Tom Whitehead">
+<meta name="dcterms.date" content="2026-08-19">
+
+<title>12: The Einstein-Hilbert Action – Beginner’s Guide to Group Field Theory</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../favicon.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ff0631ae66c640f7beec88805fcb678e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: white;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: white;
+background-image: url(image.png);
+background-size: cover;
+      }
+</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Beginner’s Guide to Group Field Theory</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://www.linkedin.com/in/tom-whitehead-33a319131/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text">LinkedIn</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/intellegenstom"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text">Work Github</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/tangoed2whiskey"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text">Personal Github</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../posts/Condensate/index.html">The classical limit</a></li><li class="breadcrumb-item"><a href="../../posts/EinsteinHilbert/index.html">12: The Einstein-Hilbert Action</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../posts/Condensate/index.html">The classical limit</a></li><li class="breadcrumb-item"><a href="../../posts/EinsteinHilbert/index.html">12: The Einstein-Hilbert Action</a></li></ol></nav>
+      <h1 class="title">12: The Einstein-Hilbert Action</h1>
+                                <div class="quarto-categories">
+                <div class="quarto-category">gft</div>
+                <div class="quarto-category">condensate</div>
+                <div class="quarto-category">gravity</div>
+                <div class="quarto-category">casimirs</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Tom Whitehead </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">August 19, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/ThePlayground/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1: The Playground</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Representations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2: Representations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/TheLorentzConnection/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3: The Lorentz Connection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Fields/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4: Fields on the Group</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Building up our universe</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/PeterWeyl/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5: The Peter-Weyl Transform</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/StartingTheAction/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6: Starting the Action</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Fermions/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7: Where did the fermions go?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">The classical limit</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Condensate/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8: The Condensate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Derivatives/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9: The Appearance of Derivatives</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/VolumeForm/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10: From Haar Measure to Spacetime Volume</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Fluctuations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11: Background and Fluctuations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/EinsteinHilbert/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">12: The Einstein-Hilbert Action</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#where-we-left-off" id="toc-where-we-left-off" class="nav-link active" data-scroll-target="#where-we-left-off"><span class="header-section-number">1</span> Where we left off</a></li>
+  <li><a href="#sec-curvature" id="toc-sec-curvature" class="nav-link" data-scroll-target="#sec-curvature"><span class="header-section-number">2</span> The background action is built from curvature</a></li>
+  <li><a href="#sec-rest" id="toc-sec-rest" class="nav-link" data-scroll-target="#sec-rest"><span class="header-section-number">3</span> The other two couplings</a></li>
+  <li><a href="#sec-dscurvature" id="toc-sec-dscurvature" class="nav-link" data-scroll-target="#sec-dscurvature"><span class="header-section-number">4</span> The de Sitter curvature</a></li>
+  <li><a href="#sec-mm" id="toc-sec-mm" class="nav-link" data-scroll-target="#sec-mm"><span class="header-section-number">5</span> Assembling the de Sitter invariant</a></li>
+  <li><a href="#sec-readoff" id="toc-sec-readoff" class="nav-link" data-scroll-target="#sec-readoff"><span class="header-section-number">6</span> Reading off gravity</a></li>
+  <li><a href="#observations" id="toc-observations" class="nav-link" data-scroll-target="#observations"><span class="header-section-number">7</span> Observations</a></li>
+  <li><a href="#what-comes-next" id="toc-what-comes-next" class="nav-link" data-scroll-target="#what-comes-next"><span class="header-section-number">8</span> What comes next</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<section id="where-we-left-off" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="where-we-left-off"><span class="header-section-number">1</span> Where we left off</h2>
+<p>The <a href="../../posts/Fluctuations/index.html">last post</a> split the condensate into a background and a fluctuation, and made a clean division of labour. The <a href="../../posts/Fluctuations/index.html#sec-background">background action</a> <span class="math inline">S_{\mathrm{background}}[\sigma_0]</span> turned out to depend only on the geometry: the tetrad, the spin connection and the gauge fields buried inside the mean field, and nothing else. That is exactly the shape an action for gravity should have. This post makes good on the promise at the end of that post and takes <span class="math inline">S_{\mathrm{background}}</span> apart, to watch the Einstein-Hilbert action of general relativity, cosmological constant included, fall out of it.</p>
+<p>Everything we need is already on the table. In <a href="../../posts/Derivatives/index.html#eq-c2spacetime">post 9</a> we found what the quadratic Casimir of <span class="math inline">\mathfrak{so}(4,1)</span> does to the slowly varying condensate:</p>
+<p><span id="eq-casimir"><span class="math display">
+\mathcal{C}_2^{\mathfrak{so}(4,1)}\, \sigma \;\approx\; \left( -\Box \;-\; \frac{R}{4} \;-\; \frac{1}{\ell^2}\left(R - 4\Lambda\right) \right) \sigma, \qquad \Lambda = \frac{3}{\ell^2}.
+\tag{1}</span></span></p>
+<p>The <span class="math inline">-\Box</span> is the covariant wave operator, <span class="math inline">R</span> is the scalar curvature of the emergent metric <span class="math inline">g_{\mu\nu} = \eta_{ij}\,e^i_\mu e^j_\nu</span> <a href="../../posts/Derivatives/index.html#eq-metric">that we built from the tetrad</a>, and the <span class="math inline">1/\ell^2</span> piece is the fingerprint of the de Sitter commutator <span class="math inline">[P_i, P_j] = J_{ij}/\ell^2</span> <a href="../../posts/TheLorentzConnection/index.html">we have carried since post 3</a>. Our task is to feed <a href="#eq-casimir" class="quarto-xref">Equation&nbsp;1</a> into the background action and assemble the gravitational action it contains.</p>
+</section>
+<section id="sec-curvature" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-curvature"><span class="header-section-number">2</span> The background action is built from curvature</h2>
+<p>The <a href="../../posts/StartingTheAction/index.html#eq-couplings">Casimir-built action of post 6</a> sandwiches the operators between two copies of the field, each weighted by its own coupling <span class="math inline">\lambda</span>. Take the piece weighted by <span class="math inline">\lambda_2 \equiv \lambda_2^{\mathfrak{so}(4,1)}</span>, the quadratic de Sitter Casimir, and evaluate it on the background <span class="math inline">\sigma_0</span>:</p>
+<p><span id="eq-s2"><span class="math display">
+S_2 = \frac{\lambda_2}{2} \int \mathrm{d}^4x\,\sqrt{|g|}\; \bar\sigma_0 \left( -\Box - \frac{R}{4} - \frac{1}{\ell^2}\left(R - 4\Lambda\right) \right) \sigma_0.
+\tag{2}</span></span></p>
+<p>To evaluate it we need to know what those three operators do to the background field, and <a href="../../posts/Derivatives/index.html#sec-waveoperator">post 9</a> already did the work: it acted with the quadratic Casimir on the slowly varying condensate and read off <a href="#eq-casimir" class="quarto-xref">Equation&nbsp;1</a>. What that calculation left general was the kind of field being differentiated, and that is exactly what we can now pin down. The condensate carries content in every representation of the frame group: a frame-singlet scalar part, and parts wearing frame indices, the spinorial and tensor modes. Only the scalar part can furnish the background, for two reasons we have already met. The spinorial modes are <a href="../../posts/Fermions/index.html">fermionic</a>: they sit in the antisymmetric Fock space, and <a href="../../posts/Condensate/index.html">a condensate is a macroscopic occupation of a single bosonic state</a>, so they cannot condense at all. And any bosonic component carrying a free frame index would point in a definite direction at every point, breaking the isotropy of the <a href="../../posts/Condensate/index.html#eq-ansatz">homogeneous background</a>; its mean value has to vanish. What is left is the frame singlet, the <a href="../../posts/Fields/index.html">complex, Lorentz-scalar field of post 4</a>, so that is the whole of <span class="math inline">\sigma_0</span>. The frame-carrying components are not lost: they are exactly the <a href="../../posts/Fluctuations/index.html#sec-fluctuations">fluctuations we set aside last post</a>, the matter riding on the geometry. Treating the background as a Lorentz scalar is therefore no approximation but a condition for having a homogeneous background. Running post 9’s derivation again with that fact in hand, one term at a time, and the gravitational action drops out.</p>
+<p><em>The wave operator.</em> The covariant derivative that <a href="../../posts/Derivatives/index.html#eq-covariantderivative">the chain rule assembled</a> is <span class="math inline">D_\mu = \partial_\mu + \tfrac12\,\omega^{ij}_\mu J_{ij} + \dots</span>: the ordinary derivative <span class="math inline">\partial_\mu</span> plus the spin connection <span class="math inline">\omega</span> times the Lorentz generator <span class="math inline">J_{ij}</span>. That generator acts on the field’s frame indices, and <span class="math inline">\sigma_0</span> has none, so <span class="math inline">J_{ij}\sigma_0 = 0</span> and the covariant derivative on the background is just <span class="math inline">\partial_\mu\sigma_0</span>. The wave term is then the ordinary Laplacian, and under the integral it parts into a gradient, <span class="math inline">\int\sqrt{|g|}\,\bar\sigma_0(-\Box)\sigma_0 = \int\sqrt{|g|}\,|\nabla\sigma_0|^2</span>. On the scales where the geometry bends the background is essentially constant, so this vanishes: it is the kinetic energy of <span class="math inline">\sigma_0</span> itself, the <a href="../../posts/Fluctuations/index.html#sec-fluctuations">matter piece we set aside last post</a>, and it carries none of the geometry.</p>
+<p><em>The Lichnerowicz term.</em> The <span class="math inline">-R/4</span> appeared in post 9 from the <a href="../../posts/Derivatives/index.html#sec-waveoperator">commutator of two covariant derivatives</a>: squaring first-order operators on a curved background leaves the Lorentz curvature <span class="math inline">R_{\mu\nu}{}^{ij}</span> contracted into the generator <span class="math inline">J_{ij}</span>, and that generator, once again, acts on the frame indices of the field. Our background has no frame index for it to act on, <span class="math inline">J_{ij}\sigma_0 = 0</span>, so on the scalar condensate this term is never generated. It returns in a later post, once the field carries a spinor index and becomes matter.</p>
+<p><em>The de Sitter term.</em> The final term produces a Lorentz generator too, but this one never reaches the field. It comes from the <a href="../../posts/TheLorentzConnection/index.html">de Sitter commutator</a> <span class="math inline">[P_i, P_j] = J_{ij}/\ell^2</span>: reordering the two translations inside the Casimir leaves a <span class="math inline">J_{ij}</span> behind, weighted by <span class="math inline">1/\ell^2</span>. That leftover is spent on the emergent geometry, where <a href="../../posts/Derivatives/index.html#sec-waveoperator">post 9 contracted it</a> into the plain number <span class="math inline">R - 4\Lambda</span>, with <span class="math inline">\Lambda = 3/\ell^2</span> counted from the four frame directions, instead of onto any index of the field. A number multiplying the field does not care what indices the field carries, so this term stands whether the field is a scalar or not.</p>
+<p>Of the three, only the de Sitter term is left standing on the background, and it is suppressed by <span class="math inline">1/\ell^2</span>:</p>
+<p><span id="eq-s2background"><span class="math display">
+S_2 \;\longrightarrow\; -\frac{\lambda_2\,|\sigma_0|^2}{2\ell^2} \int \mathrm{d}^4x\,\sqrt{|g|}\,\left( R - 4\Lambda \right), \qquad \Lambda = \frac{3}{\ell^2}.
+\tag{3}</span></span></p>
+<p>This is already a gravitational action. A term proportional to the scalar curvature <span class="math inline">R</span> is the Einstein-Hilbert action of general relativity, and the constant <span class="math inline">-4\Lambda</span> beside it is a cosmological term; both have fallen straight out of the quadratic Casimir on the background, with the density <span class="math inline">|\sigma_0|^2</span> setting the overall scale. But the quadratic Casimir was only one of the de Sitter couplings. Before reading off any constants, we should gather the other two, since they land on the same geometry and, as we will see, complete the picture.</p>
+</section>
+<section id="sec-rest" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="sec-rest"><span class="header-section-number">3</span> The other two couplings</h2>
+<p>Recall <a href="../../posts/Derivatives/index.html">from post 9</a> that the quartic Casimir <span class="math inline">\mathcal{C}_4</span>, built from the <a href="../../posts/ThePlayground/index.html#eq-so41casimir4">Pauli-Lubanski vector</a>, acts on the condensate as an operator quadratic in the curvature. On the background its parity-even invariant is the curvature-squared combination <span class="math inline">\varepsilon_{ijkl}\,R^{ij}\wedge R^{kl}</span>, two powers of the Riemann curvature two-form, weighted by the coupling <span class="math inline">\lambda_4 \equiv \lambda_4^{\mathfrak{so}(4,1)}</span>. And the <a href="../../posts/VolumeForm/index.html">mass term <span class="math inline">\mu^2</span></a>, the one zero-derivative term in the action, multiplies <span class="math inline">|\sigma_0|^2</span> by the bare volume element, the four-tetrad invariant <span class="math inline">\varepsilon_{ijkl}\,e^i\wedge e^j\wedge e^k\wedge e^l</span>.</p>
+<p>So the de Sitter sector lays three invariants on the background, each with its own coupling: the Einstein-Hilbert-plus-cosmological piece <span class="math inline">\int\sqrt{|g|}\,(R - 4\Lambda)</span> from <span class="math inline">\lambda_2\,\mathcal{C}_2</span>, the curvature-squared <span class="math inline">\varepsilon_{ijkl}\,R^{ij}\wedge R^{kl}</span> from <span class="math inline">\lambda_4\,\mathcal{C}_4</span>, and the four-volume <span class="math inline">\varepsilon_{ijkl}\,e^i\wedge e^j\wedge e^k\wedge e^l</span> from <span class="math inline">\mu^2</span>. Three separate-looking invariants, built from the Riemann curvature and the tetrad. They are not separate at all: they are the three terms of a single square, and to see it we need the curvature of the whole de Sitter connection.</p>
+</section>
+<section id="sec-dscurvature" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="sec-dscurvature"><span class="header-section-number">4</span> The de Sitter curvature</h2>
+<p>Recall the split we <a href="../../posts/Derivatives/index.html#sec-whytetrad">worked out in post 9</a>. The Cartan connection <span class="math inline">A_\mu = \tilde g^{-1}\partial_\mu \tilde g</span> divides into a Lorentz part, the spin connection <span class="math inline">\omega^{ij}_\mu</span>, and a coset part, the tetrad <span class="math inline">e^i_\mu</span>. These are the components of a single <span class="math inline">\mathfrak{so}(4,1)</span> connection, and a connection has a curvature: its field strength <span class="math inline">F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]</span>. Because the connection mixes <span class="math inline">\omega</span> and <span class="math inline">e</span>, so does its curvature.</p>
+<p>Let’s work out the Lorentz part of that field strength. The commutator <span class="math inline">[A_\mu, A_\nu]</span> contains a piece where two tetrads meet, <span class="math inline">e^i_\mu e^j_\nu [P_i, P_j]</span>, and this is precisely where the de Sitter commutator earns its keep: <span class="math inline">[P_i, P_j] = J_{ij}/\ell^2</span> turns that piece into a Lorentz generator, suppressed by <span class="math inline">1/\ell^2</span>. Collecting the Lorentz-valued part of <span class="math inline">F_{\mu\nu}</span> gives, as a two-form,</p>
+<p><span id="eq-dscurvature"><span class="math display">
+F^{ij} \;=\; R^{ij} \;-\; \frac{1}{\ell^2}\, e^i \wedge e^j,
+\tag{4}</span></span></p>
+<p>where <span class="math inline">R^{ij} = \mathrm{d}\omega^{ij} + \omega^i{}_k \wedge \omega^{kj}</span> is the ordinary Riemann curvature of the spin connection, the curvature two-form of general relativity, and <span class="math inline">e^i \wedge e^j</span> is built from two tetrads. The single de Sitter curvature is the Riemann curvature minus a tetrad term scaled by <span class="math inline">1/\ell^2</span>. This is not a definition we impose; it is what the field strength of the <span class="math inline">\mathfrak{so}(4,1)</span> connection generates, once the <a href="../../posts/TheLorentzConnection/index.html">algebra of post 3</a> is used to evaluate the commutator. The same non-commutativity that put the cosmological term into <a href="#eq-casimir" class="quarto-xref">Equation&nbsp;1</a> puts the <span class="math inline">e \wedge e</span> term into <a href="#eq-dscurvature" class="quarto-xref">Equation&nbsp;4</a>.</p>
+<p>Two limits are worth noting. As <span class="math inline">\ell \to \infty</span> the tetrad term switches off and <span class="math inline">F^{ij} \to R^{ij}</span>: the de Sitter curvature becomes the plain Riemann curvature, exactly as the algebra becomes Poincaré in the same limit. And <span class="math inline">F^{ij}</span> vanishes not for flat space, <span class="math inline">R^{ij} = 0</span>, but when <span class="math inline">R^{ij} = \tfrac{1}{\ell^2} e^i \wedge e^j</span>, which is the curvature of a maximally symmetric spacetime of radius <span class="math inline">\ell</span>: de Sitter space itself. The connection’s natural “flat” configuration is a curved universe. This is the built-in curvature we first met, on the sphere analogy, <a href="../../posts/TheLorentzConnection/index.html">back in post 3</a>.</p>
+</section>
+<section id="sec-mm" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="sec-mm"><span class="header-section-number">5</span> Assembling the de Sitter invariant</h2>
+<p>Look again at the background action <a href="#eq-s2background" class="quarto-xref">Equation&nbsp;3</a> with the de Sitter curvature in hand. Its content is the combination <span class="math inline">R - 4\Lambda</span>, and that is exactly what <span class="math inline">F^{ij}</span> gives when wedged with two tetrads. Using the Palatini identity worked out in the box below,</p>
+<p><span id="eq-fee"><span class="math display">
+\int \varepsilon_{ijkl}\, F^{ij} \wedge e^k \wedge e^l = 2\int \mathrm{d}^4x\,\sqrt{|g|}\,\left( R - 4\Lambda \right),
+\tag{5}</span></span></p>
+<p>so, up to a constant factor, the <span class="math inline">\lambda_2</span> term <em>is</em> the integral of <span class="math inline">\varepsilon_{ijkl}\,F^{ij}\wedge e^k \wedge e^l</span>: the de Sitter curvature contracted with two tetrads. This is the first-order (Palatini) form of the Einstein-Hilbert action with a cosmological term, and the quadratic Casimir handed it to us directly, with no choice on our part.</p>
+<p>With the <span class="math inline">\lambda_2</span> term now wearing <span class="math inline">F</span>, the three invariants we gathered line up as pieces of one object: <span class="math inline">\varepsilon_{ijkl}\,F^{ij}\wedge e^k\wedge e^l</span> from <span class="math inline">\lambda_2\,\mathcal{C}_2</span>, the curvature-squared <span class="math inline">\varepsilon_{ijkl}\,R^{ij}\wedge R^{kl}</span> from <span class="math inline">\lambda_4\,\mathcal{C}_4</span>, and the four-volume <span class="math inline">\varepsilon_{ijkl}\,e^i\wedge e^j\wedge e^k\wedge e^l</span> from <span class="math inline">\mu^2</span>. Collecting them, the background action reads</p>
+<p><span id="eq-assembled"><span class="math display">
+S_{\mathrm{grav}} = \int \left( \lambda_4\,\varepsilon_{ijkl}\,R^{ij}\wedge R^{kl} \;-\; \frac{2\kappa}{\ell^2}\,\varepsilon_{ijkl}\,F^{ij}\wedge e^k\wedge e^l \;-\; \kappa_\mu\,\varepsilon_{ijkl}\,e^i\wedge e^j\wedge e^k\wedge e^l \right),
+\tag{6}</span></span></p>
+<p>with <span class="math inline">\kappa \propto \lambda_2\,|\sigma_0|^2</span> fixing the first-order piece and <span class="math inline">\kappa_\mu \propto \mu^2\,|\sigma_0|^2</span> the four-volume. These are exactly the three terms of a single frame-covariant object, the square of the de Sitter curvature,</p>
+<p><span id="eq-mm"><span class="math display">
+\varepsilon_{ijkl}\, F^{ij}\wedge F^{kl} = \varepsilon_{ijkl}\,R^{ij}\wedge R^{kl} \;-\; \frac{2}{\ell^2}\,\varepsilon_{ijkl}\,F^{ij}\wedge e^k\wedge e^l \;-\; \frac{1}{\ell^4}\,\varepsilon_{ijkl}\,e^i\wedge e^j\wedge e^k\wedge e^l,
+\tag{7}</span></span></p>
+<p>so when the weights coincide, <span class="math inline">\lambda_4 = \kappa</span> and <span class="math inline">\kappa_\mu = \kappa/\ell^4</span>, the whole of <a href="#eq-assembled" class="quarto-xref">Equation&nbsp;6</a> collapses to the single MacDowell-Mansouri invariant <span class="math inline">S_{\mathrm{grav}} = \kappa\int\varepsilon_{ijkl}\,F^{ij}\wedge F^{kl}</span>. We did not have to assume that action: the pregeometric couplings of the de Sitter sector built it piece by piece, <span class="math inline">\lambda_2</span> supplying the Einstein-Hilbert-plus-cosmological part, <span class="math inline">\lambda_4</span> the curvature-squared part, and <span class="math inline">\mu^2</span> the four-volume. Written through <span class="math inline">F</span> the geometry is manifest, since <span class="math inline">R</span> appears only ever as part of the whole connection’s curvature. To read the physics off, take the three terms of <a href="#eq-assembled" class="quarto-xref">Equation&nbsp;6</a> in turn; evaluated in the box below, each is a familiar object.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Evaluating the three terms
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Two standard identities do all the work. Writing the volume element as <span class="math inline">\sqrt{|g|}\,\mathrm{d}^4x</span> and using <span class="math inline">e^i \wedge e^j \wedge e^k \wedge e^l = \varepsilon^{ijkl}\sqrt{|g|}\,\mathrm{d}^4x</span>:</p>
+<p><em>The cosmological term.</em> Contracting the two Levi-Civita symbols, <span class="math inline">\varepsilon_{ijkl}\varepsilon^{ijkl} = 4! = 24</span>, so</p>
+<p><span class="math display">
+\varepsilon_{ijkl}\, e^i \wedge e^j \wedge e^k \wedge e^l = 24\,\sqrt{|g|}\,\mathrm{d}^4x,
+</span></p>
+<p>which is just the four-volume: the number of independent ways to lay four tetrads down, times the volume element.</p>
+<p><em>The Einstein-Hilbert term.</em> Expand the curvature two-form in the frame, <span class="math inline">R^{kl} = \tfrac12 R^{kl}{}_{mn}\,e^m \wedge e^n</span>. Then</p>
+<p><span class="math display">
+\varepsilon_{ijkl}\, R^{ij} \wedge e^k \wedge e^l
+= \tfrac12 R^{ij}{}_{mn}\,\varepsilon_{ijkl}\,\varepsilon^{mnkl}\,\sqrt{|g|}\,\mathrm{d}^4x
+= R^{ij}{}_{mn}\left(\delta^m_i \delta^n_j - \delta^n_i \delta^m_j\right)\sqrt{|g|}\,\mathrm{d}^4x = 2R\,\sqrt{|g|}\,\mathrm{d}^4x,
+</span></p>
+<p>using <span class="math inline">\varepsilon_{ijkl}\varepsilon^{mnkl} = 2(\delta^m_i\delta^n_j - \delta^n_i\delta^m_j)</span> and the definition of the scalar curvature <span class="math inline">R = R^{ij}{}_{ij}</span>. This is the Palatini identity: the <span class="math inline">\varepsilon\,R\,e\,e</span> combination is nothing but the Ricci scalar times the volume element.</p>
+<p><em>The first-order action.</em> Combining these two, <span class="math inline">\varepsilon_{ijkl}\,F^{ij}\wedge e^k\wedge e^l = \varepsilon_{ijkl}\,R^{ij}\wedge e^k\wedge e^l - \tfrac{1}{\ell^2}\,\varepsilon_{ijkl}\,e^i\wedge e^j\wedge e^k\wedge e^l = \left(2R - \tfrac{24}{\ell^2}\right)\sqrt{|g|}\,\mathrm{d}^4x = 2\left(R - 4\Lambda\right)\sqrt{|g|}\,\mathrm{d}^4x</span>, with <span class="math inline">\Lambda = 3/\ell^2</span>: this is <a href="#eq-fee" class="quarto-xref">Equation&nbsp;5</a>.</p>
+<p><em>The Gauss-Bonnet term.</em> The remaining <span class="math inline">\varepsilon_{ijkl}\,R^{ij}\wedge R^{kl}</span> is the four-dimensional Euler density. Its integral over the spacetime is <span class="math inline">32\pi^2</span> times the Euler characteristic, a topological number fixed by the shape of the manifold and blind to the metric on it. Varying it with respect to the tetrad or connection therefore gives identically zero: it contributes nothing to the equations of motion. <span class="math inline">\blacksquare</span></p>
+</div>
+</div>
+</div>
+<p>Reading the box back into <a href="#eq-assembled" class="quarto-xref">Equation&nbsp;6</a>, the three pieces are:</p>
+<ul>
+<li>the <strong>Gauss-Bonnet</strong> term <span class="math inline">\lambda_4\,\varepsilon RR</span>, a pure topological invariant; whatever the value of <span class="math inline">\lambda_4</span>, it varies to zero and does not affect the dynamics at all;</li>
+<li>the <strong>Einstein-Hilbert</strong> term, the <span class="math inline">R</span> part of <span class="math inline">-\tfrac{2\kappa}{\ell^2}\varepsilon F e e</span>, equal to <span class="math inline">-\tfrac{4\kappa}{\ell^2}\,R\,\sqrt{|g|}\,\mathrm{d}^4x</span>;</li>
+<li>the <strong>cosmological</strong> term, the constants left once <span class="math inline">\varepsilon Fee</span> and the <span class="math inline">\mu^2</span> four-volume are collected, equal to <span class="math inline">\left(\tfrac{48\kappa}{\ell^4} - 24\,\kappa_\mu\right)\sqrt{|g|}\,\mathrm{d}^4x</span>.</li>
+</ul>
+</section>
+<section id="sec-readoff" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="sec-readoff"><span class="header-section-number">6</span> Reading off gravity</h2>
+<p>Now the pieces sort themselves by size. The Gauss-Bonnet term <span class="math inline">\lambda_4\,\varepsilon RR</span> is topological, and it drops out of the equations of motion entirely, whatever the value of <span class="math inline">\lambda_4</span>. That is why <span class="math inline">\lambda_4</span> never reaches the physics, and why the curvature of the full connection had to be kept together: the unsuppressed, order-<span class="math inline">\ell^0</span> curvature term carries no dynamics at all, and only its covariant packaging makes that visible. What actually governs the dynamics is the rest. Dropping the topological piece and collecting the two constants against the curvature,</p>
+<p><span id="eq-collected"><span class="math display">
+S_{\mathrm{grav}} = \int \mathrm{d}^4x\,\sqrt{|g|}\left( -\frac{4\kappa}{\ell^2}\,R + \frac{48\kappa}{\ell^4} - 24\,\kappa_\mu \right)
+= -\frac{4\kappa}{\ell^2} \int \mathrm{d}^4x\,\sqrt{|g|}\left( R - 2\Lambda \right), \qquad \Lambda = \frac{6}{\ell^2} - \frac{3\,\kappa_\mu\,\ell^2}{\kappa}.
+\tag{8}</span></span></p>
+<p>Two contributions feed the cosmological constant. The de Sitter Casimir alone, through the <span class="math inline">-4\Lambda</span> already sitting inside <span class="math inline">\varepsilon Fee</span>, would give <span class="math inline">\Lambda = 6/\ell^2</span>; the <span class="math inline">\mu^2</span> four-volume then shifts it by <span class="math inline">-3\kappa_\mu\ell^2/\kappa</span>. Its scale is structural, fixed by the de Sitter radius that has sat inside the Casimir <a href="#eq-casimir" class="quarto-xref">Equation&nbsp;1</a> since post 9, but its precise value is not settled by geometry alone: the mass term moves it. At the covariant point <span class="math inline">\kappa_\mu = \kappa/\ell^4</span>, where the four-volume completes the square <a href="#eq-mm" class="quarto-xref">Equation&nbsp;7</a>, the two combine to the clean de Sitter value <span class="math inline">\Lambda = 3/\ell^2</span>. Identifying the prefactor with Newton’s constant, <span class="math inline">\tfrac{1}{16\pi G} = -4\kappa/\ell^2</span>, gives the result this whole series of posts has been building towards:</p>
+<p><span id="eq-einsteinhilbert"><span class="math display">
+\boxed{\;S_{\mathrm{grav}} \;=\; \frac{1}{16\pi G} \int \mathrm{d}^4x\,\sqrt{|g|}\;\left( R - 2\Lambda \right), \qquad \Lambda = \frac{6}{\ell^2} - \frac{3\,\kappa_\mu\,\ell^2}{\kappa}.\;}
+\tag{9}</span></span></p>
+<p>This is the Einstein-Hilbert action of general relativity with a cosmological constant, its scale <span class="math inline">1/\ell^2</span> fixed by the algebra and its precise value set by the mass term, reaching the clean de Sitter value <span class="math inline">\Lambda = 3/\ell^2</span> at the covariant point <span class="math inline">\kappa_\mu = \kappa/\ell^4</span>. It has emerged from a coherent state of quantum tetrahedra, with no spacetime, no metric and no notion of curvature put in at the start. Varying it with respect to the tetrad, which we will do in a later post, produces Einstein’s field equations; for now the arrival of the action itself is the milestone.</p>
+</section>
+<section id="observations" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="observations"><span class="header-section-number">7</span> Observations</h2>
+<p><strong>Newton’s constant is the density of the condensate.</strong> Tracing the prefactor back, <span class="math inline">\kappa</span> is set by the coupling <span class="math inline">\lambda_2</span> and the background density <span class="math inline">|\sigma_0|^2</span>, so up to a numerical constant</p>
+<p><span class="math display">
+\frac{1}{16\pi G} \sim \frac{\lambda_2\,|\sigma_0|^2}{\ell^2}, \qquad\text{that is}\qquad G \sim \frac{\ell^2}{\lambda_2\,|\sigma_0|^2}.
+</span></p>
+<p>Newton’s constant is not a fundamental constant of the pregeometric theory. It is fixed by the amplitude of the geometric condensate: a denser condensate, more quantum tetrahedra packed into the same state, means a smaller <span class="math inline">G</span> and stronger gravity. The strength of gravity is a property of how much geometry there is, not a number written into the laws.</p>
+<p><strong>The cosmological constant’s scale is structural.</strong> The de Sitter part of <span class="math inline">\Lambda</span>, the <span class="math inline">6/\ell^2</span> in <a href="#eq-collected" class="quarto-xref">Equation&nbsp;8</a>, was no free choice. It traces directly to the de Sitter commutator <span class="math inline">[P_i, P_j] = J_{ij}/\ell^2</span>, the single line of algebra that distinguishes <span class="math inline">\mathrm{SO}(4,1)</span> from the Poincaré group of flat spacetime. That commutator put the <span class="math inline">e \wedge e</span> term into the curvature <a href="#eq-dscurvature" class="quarto-xref">Equation&nbsp;4</a>, and so a cosmological term into the action. A universe built from <span class="math inline">\mathrm{SO}(4,1)</span> comes with a cosmological constant for free, at the de Sitter scale <span class="math inline">1/\ell^2</span>; it would vanish only in the flat limit <span class="math inline">\ell \to \infty</span>, where the group contracts to Poincaré and the built-in curvature is switched off. The mass term <span class="math inline">\mu^2</span> then shifts the precise value through the four-volume it supplied, <span class="math inline">\Lambda = 6/\ell^2 - 3\kappa_\mu\ell^2/\kappa</span>, settling to <span class="math inline">3/\ell^2</span> at the covariant point where it completes the de Sitter square. What the algebra fixes is the scale, not the number.</p>
+<p><strong>This is why gravity is weak.</strong> The Einstein-Hilbert term is not the leading term in <a href="#eq-mm" class="quarto-xref">Equation&nbsp;7</a>; it is the <em>sub-leading</em> one, appearing at order <span class="math inline">1/\ell^2</span> while the leading order-<span class="math inline">\ell^0</span> term is the topological Gauss-Bonnet piece <span class="math inline">\lambda_4\,\varepsilon RR</span> that carries no dynamics whatever the value of <span class="math inline">\lambda_4</span>. Gravity is feeble precisely because the genuine gravitational term is the <span class="math inline">1/\ell^2</span> slice of a single de Sitter invariant, suppressed by the vast de Sitter radius. The weakness of gravity, in this picture, is the largeness of the universe.</p>
+</section>
+<section id="what-comes-next" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="what-comes-next"><span class="header-section-number">8</span> What comes next</h2>
+<p>The step of this post was to feed the background condensate into the de Sitter Casimirs and watch a gravitational action assemble itself. The quadratic Casimir gave the Einstein-Hilbert action with a cosmological term, the quartic Casimir a topological Gauss-Bonnet term, and the mass term the four-volume, and together they assemble <a href="#eq-assembled" class="quarto-xref">Equation&nbsp;6</a>, whose three terms are those of the single MacDowell-Mansouri square <a href="#eq-mm" class="quarto-xref">Equation&nbsp;7</a>. Reading them off gave the Einstein-Hilbert action, a cosmological constant, and the topological Gauss-Bonnet piece that drops for any <span class="math inline">\lambda_4</span>. Newton’s constant came out fixed by the condensate density, and the cosmological constant at the de Sitter scale <span class="math inline">1/\ell^2</span> set by the algebra, with the mass term <span class="math inline">\mu^2</span> fixing where in that scale it sits.</p>
+<p>That accounts for the <span class="math inline">\lambda_2^{\mathfrak{so}(4,1)}</span> and <span class="math inline">\lambda_4^{\mathfrak{so}(4,1)}</span> couplings, the de Sitter sector of the theory. Three couplings remain in the <a href="../../posts/StartingTheAction/index.html#eq-couplings">background action</a>, <span class="math inline">\lambda_2^{\mathfrak{su}(3)}</span>, <span class="math inline">\lambda_2^{\mathfrak{su}(2)}</span> and <span class="math inline">\lambda_2^{\mathfrak{u}(1)}</span>, weighting the internal Casimirs of <span class="math inline">\mathrm{SU}(3)</span>, <span class="math inline">\mathrm{SU}(2)</span> and <span class="math inline">\mathrm{U}(1)</span>. Next we give those the same treatment, and the Yang-Mills actions of the Standard Model forces will drop out by the same mechanism, with their coupling constants, like <span class="math inline">G</span>, set by the condensate. After that we return to the fluctuations, and the Dirac equation, from the same quadratic Casimir that has just given us gravity.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/tangoed2whiskey\.github\.io\/group-field-theory\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

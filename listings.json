@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/EinsteinHilbert/index.html",
       "/posts/Fluctuations/index.html",
       "/posts/VolumeForm/index.html",
       "/posts/Derivatives/index.html",
