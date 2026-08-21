@@ -43,10 +43,10 @@ The part of the action above corresponding to the invariant $\mathcal{C}_2^{\mat
 This is a fundamental problem with the group field theory framework: the construction of the action is not determined by the framework itself, but requires input from physics. For now we will note that the part of the action second-order in the fields can be written as 
 
 $$
-\sum_{\{J_i\},\iota}\sum_{\{m_i\}} \left( \lambda_0 + \lambda_2^{\mathfrak{so}(4,1)} \mathcal{c}_2^{\mathfrak{so}(4,1)} + \lambda_4^{\mathfrak{so}(4,1)} \mathcal{c}_4^{\mathfrak{so}(4,1)} + \lambda_2^{\mathfrak{su}(3)} \mathcal{c}_2^{\mathfrak{su}(3)} + \ldots \right) \left| \phi^{J_1 J_2 J_3 J_4}_{\iota,\, m_1 m_2 m_3 m_4} \right|^2
-$$
+\sum_{\{J_i\},\iota}\sum_{\{m_i\}} \left( \mu^2 + \lambda_2^{\mathfrak{so}(4,1)} \mathcal{c}_2^{\mathfrak{so}(4,1)} + \lambda_4^{\mathfrak{so}(4,1)} \mathcal{c}_4^{\mathfrak{so}(4,1)} + \lambda_2^{\mathfrak{su}(3)} \mathcal{c}_2^{\mathfrak{su}(3)} + \ldots \right) \left| \phi^{J_1 J_2 J_3 J_4}_{\iota,\, m_1 m_2 m_3 m_4} \right|^2
+$$ {#eq-couplings}
 
-where $\lambda_2^{\mathfrak{so}(4,1)}$, $\lambda_4^{\mathfrak{so}(4,1)}$, $\lambda_2^{\mathfrak{su}(3)}$, etc are the free parameters corresponding to the different Casimir invariants, and $\lambda_0$ is a weight corresponding to the trivial identity invariant. The $\mathcal{c}_2^{\mathfrak{so}(4,1)}$, $\mathcal{c}_4^{\mathfrak{so}(4,1)}$, $\mathcal{c}_2^{\mathfrak{su}(3)}$, etc are the eigenvalues of the corresponding Casimir invariants in the representation $J$.
+where $\lambda_2^{\mathfrak{so}(4,1)}$, $\lambda_4^{\mathfrak{so}(4,1)}$, $\lambda_2^{\mathfrak{su}(3)}$, etc are the free parameters corresponding to the different Casimir invariants, and $\mu^2$ is a weight corresponding to the trivial identity invariant, the mass term. The $\mathcal{c}_2^{\mathfrak{so}(4,1)}$, $\mathcal{c}_4^{\mathfrak{so}(4,1)}$, $\mathcal{c}_2^{\mathfrak{su}(3)}$, etc are the eigenvalues of the corresponding Casimir invariants in the representation $J$.
 
 ### Shape of the action
 
@@ -66,7 +66,7 @@ To summarise, the action of our universe is built from pairings of the faces of 
 
 $$
 \begin{align*}
-S = &\sum_{\{J_i\},\iota}\sum_{\{m_i\}} \left( \lambda_0 + \lambda_2^{\mathfrak{so}(4,1)} \mathcal{c}_2^{\mathfrak{so}(4,1)} + \lambda_4^{\mathfrak{so}(4,1)} \mathcal{c}_4^{\mathfrak{so}(4,1)} + \lambda_2^{\mathfrak{su}(3)} \mathcal{c}_2^{\mathfrak{su}(3)} + \ldots \right) \left| \phi^{J_1 J_2 J_3 J_4}_{\iota,\, m_1 m_2 m_3 m_4} \right|^2 \\
+S = &\sum_{\{J_i\},\iota}\sum_{\{m_i\}} \left( \mu^2 + \lambda_2^{\mathfrak{so}(4,1)} \mathcal{c}_2^{\mathfrak{so}(4,1)} + \lambda_4^{\mathfrak{so}(4,1)} \mathcal{c}_4^{\mathfrak{so}(4,1)} + \lambda_2^{\mathfrak{su}(3)} \mathcal{c}_2^{\mathfrak{su}(3)} + \ldots \right) \left| \phi^{J_1 J_2 J_3 J_4}_{\iota,\, m_1 m_2 m_3 m_4} \right|^2 \\
 &+\sum_{\{J_{ab}\}_{a<b}}\left(\prod_{a<b}\frac{1}{d_{J_{ab}}}\right)\sum_{\{\iota_a\}_{a=1}^5}\{15j\}\left(\left\{J_{ab}\right\}; \left\{\iota_a\right\}\right)\sum_{\{m_{ab}\}_{a<b}} \prod_{a=1}^5 \phi^{\{J_{ab}\}_{b\neq a}}_{\iota_a,\, \{m_{ab}\}_{b\neq a}}
 \end{align*}
 $$

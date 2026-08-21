@@ -1,0 +1,160 @@
+---
+title: "12: The Einstein-Hilbert Action"
+author: "Tom Whitehead"
+date: "2026-08-19"
+categories: [ gft, condensate, gravity, casimirs]
+image: image.png
+title-block-banner: image.png
+title-block-banner-color: white
+---
+
+## Where we left off
+
+The [last post](../Fluctuations/index.qmd) split the condensate into a background and a fluctuation, and made a clean division of labour. The [background action](../Fluctuations/index.qmd#sec-background) $S_{\mathrm{background}}[\sigma_0]$ turned out to depend only on the geometry: the tetrad, the spin connection and the gauge fields buried inside the mean field, and nothing else. That is exactly the shape an action for gravity should have. This post makes good on the promise at the end of that post and takes $S_{\mathrm{background}}$ apart, to watch the Einstein-Hilbert action of general relativity, cosmological constant included, fall out of it.
+
+Everything we need is already on the table. In [post 9](../Derivatives/index.qmd#eq-c2spacetime) we found what the quadratic Casimir of $\mathfrak{so}(4,1)$ does to the slowly varying condensate:
+
+$$
+\mathcal{C}_2^{\mathfrak{so}(4,1)}\, \sigma \;\approx\; \left( -\Box \;-\; \frac{R}{4} \;-\; \frac{1}{\ell^2}\left(R - 4\Lambda\right) \right) \sigma, \qquad \Lambda = \frac{3}{\ell^2}.
+$$ {#eq-casimir}
+
+The $-\Box$ is the covariant wave operator, $R$ is the scalar curvature of the emergent metric $g_{\mu\nu} = \eta_{ij}\,e^i_\mu e^j_\nu$ [that we built from the tetrad](../Derivatives/index.qmd#eq-metric), and the $1/\ell^2$ piece is the fingerprint of the de Sitter commutator $[P_i, P_j] = J_{ij}/\ell^2$ [we have carried since post 3](../TheLorentzConnection/index.qmd). Our task is to feed @eq-casimir into the background action and assemble the gravitational action it contains.
+
+## The background action is built from curvature {#sec-curvature}
+
+The [Casimir-built action of post 6](../StartingTheAction/index.qmd#eq-couplings) sandwiches the operators between two copies of the field, each weighted by its own coupling $\lambda$. Take the piece weighted by $\lambda_2 \equiv \lambda_2^{\mathfrak{so}(4,1)}$, the quadratic de Sitter Casimir, and evaluate it on the background $\sigma_0$:
+
+$$
+S_2 = \frac{\lambda_2}{2} \int \mathrm{d}^4x\,\sqrt{|g|}\; \bar\sigma_0 \left( -\Box - \frac{R}{4} - \frac{1}{\ell^2}\left(R - 4\Lambda\right) \right) \sigma_0.
+$$ {#eq-s2}
+
+To evaluate it we need to know what those three operators do to the background field, and [post 9](../Derivatives/index.qmd#sec-waveoperator) already did the work: it acted with the quadratic Casimir on the slowly varying condensate and read off @eq-casimir. What that calculation left general was the kind of field being differentiated, and that is exactly what we can now pin down. The condensate carries content in every representation of the frame group: a frame-singlet scalar part, and parts wearing frame indices, the spinorial and tensor modes. Only the scalar part can furnish the background, for two reasons we have already met. The spinorial modes are [fermionic](../Fermions/index.qmd): they sit in the antisymmetric Fock space, and [a condensate is a macroscopic occupation of a single bosonic state](../Condensate/index.qmd), so they cannot condense at all. And any bosonic component carrying a free frame index would point in a definite direction at every point, breaking the isotropy of the [homogeneous background](../Condensate/index.qmd#eq-ansatz); its mean value has to vanish. What is left is the frame singlet, the [complex, Lorentz-scalar field of post 4](../Fields/index.qmd), so that is the whole of $\sigma_0$. The frame-carrying components are not lost: they are exactly the [fluctuations we set aside last post](../Fluctuations/index.qmd#sec-fluctuations), the matter riding on the geometry. Treating the background as a Lorentz scalar is therefore no approximation but a condition for having a homogeneous background. Running post 9's derivation again with that fact in hand, one term at a time, and the gravitational action drops out.
+
+*The wave operator.* The covariant derivative that [the chain rule assembled](../Derivatives/index.qmd#eq-covariantderivative) is $D_\mu = \partial_\mu + \tfrac12\,\omega^{ij}_\mu J_{ij} + \dots$: the ordinary derivative $\partial_\mu$ plus the spin connection $\omega$ times the Lorentz generator $J_{ij}$. That generator acts on the field's frame indices, and $\sigma_0$ has none, so $J_{ij}\sigma_0 = 0$ and the covariant derivative on the background is just $\partial_\mu\sigma_0$. The wave term is then the ordinary Laplacian, and under the integral it parts into a gradient, $\int\sqrt{|g|}\,\bar\sigma_0(-\Box)\sigma_0 = \int\sqrt{|g|}\,|\nabla\sigma_0|^2$. On the scales where the geometry bends the background is essentially constant, so this vanishes: it is the kinetic energy of $\sigma_0$ itself, the [matter piece we set aside last post](../Fluctuations/index.qmd#sec-fluctuations), and it carries none of the geometry.
+
+*The Lichnerowicz term.* The $-R/4$ appeared in post 9 from the [commutator of two covariant derivatives](../Derivatives/index.qmd#sec-waveoperator): squaring first-order operators on a curved background leaves the Lorentz curvature $R_{\mu\nu}{}^{ij}$ contracted into the generator $J_{ij}$, and that generator, once again, acts on the frame indices of the field. Our background has no frame index for it to act on, $J_{ij}\sigma_0 = 0$, so on the scalar condensate this term is never generated. It returns in a later post, once the field carries a spinor index and becomes matter.
+
+*The de Sitter term.* The final term produces a Lorentz generator too, but this one never reaches the field. It comes from the [de Sitter commutator](../TheLorentzConnection/index.qmd) $[P_i, P_j] = J_{ij}/\ell^2$: reordering the two translations inside the Casimir leaves a $J_{ij}$ behind, weighted by $1/\ell^2$. That leftover is spent on the emergent geometry, where [post 9 contracted it](../Derivatives/index.qmd#sec-waveoperator) into the plain number $R - 4\Lambda$, with $\Lambda = 3/\ell^2$ counted from the four frame directions, instead of onto any index of the field. A number multiplying the field does not care what indices the field carries, so this term stands whether the field is a scalar or not.
+
+Of the three, only the de Sitter term is left standing on the background, and it is suppressed by $1/\ell^2$:
+
+$$
+S_2 \;\longrightarrow\; -\frac{\lambda_2\,|\sigma_0|^2}{2\ell^2} \int \mathrm{d}^4x\,\sqrt{|g|}\,\left( R - 4\Lambda \right), \qquad \Lambda = \frac{3}{\ell^2}.
+$$ {#eq-s2background}
+
+This is already a gravitational action. A term proportional to the scalar curvature $R$ is the Einstein-Hilbert action of general relativity, and the constant $-4\Lambda$ beside it is a cosmological term; both have fallen straight out of the quadratic Casimir on the background, with the density $|\sigma_0|^2$ setting the overall scale. But the quadratic Casimir was only one of the de Sitter couplings. Before reading off any constants, we should gather the other two, since they land on the same geometry and, as we will see, complete the picture.
+
+## The other two couplings {#sec-rest}
+
+Recall [from post 9](../Derivatives/index.qmd) that the quartic Casimir $\mathcal{C}_4$, built from the [Pauli-Lubanski vector](../ThePlayground/index.qmd#eq-so41casimir4), acts on the condensate as an operator quadratic in the curvature. On the background its parity-even invariant is the curvature-squared combination $\varepsilon_{ijkl}\,R^{ij}\wedge R^{kl}$, two powers of the Riemann curvature two-form, weighted by the coupling $\lambda_4 \equiv \lambda_4^{\mathfrak{so}(4,1)}$. And the [mass term $\mu^2$](../VolumeForm/index.qmd), the one zero-derivative term in the action, multiplies $|\sigma_0|^2$ by the bare volume element, the four-tetrad invariant $\varepsilon_{ijkl}\,e^i\wedge e^j\wedge e^k\wedge e^l$.
+
+So the de Sitter sector lays three invariants on the background, each with its own coupling: the Einstein-Hilbert-plus-cosmological piece $\int\sqrt{|g|}\,(R - 4\Lambda)$ from $\lambda_2\,\mathcal{C}_2$, the curvature-squared $\varepsilon_{ijkl}\,R^{ij}\wedge R^{kl}$ from $\lambda_4\,\mathcal{C}_4$, and the four-volume $\varepsilon_{ijkl}\,e^i\wedge e^j\wedge e^k\wedge e^l$ from $\mu^2$. Three separate-looking invariants, built from the Riemann curvature and the tetrad. They are not separate at all: they are the three terms of a single square, and to see it we need the curvature of the whole de Sitter connection.
+
+## The de Sitter curvature {#sec-dscurvature}
+
+Recall the split we [worked out in post 9](../Derivatives/index.qmd#sec-whytetrad). The Cartan connection $A_\mu = \tilde g^{-1}\partial_\mu \tilde g$ divides into a Lorentz part, the spin connection $\omega^{ij}_\mu$, and a coset part, the tetrad $e^i_\mu$. These are the components of a single $\mathfrak{so}(4,1)$ connection, and a connection has a curvature: its field strength $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$. Because the connection mixes $\omega$ and $e$, so does its curvature.
+
+Let's work out the Lorentz part of that field strength. The commutator $[A_\mu, A_\nu]$ contains a piece where two tetrads meet, $e^i_\mu e^j_\nu [P_i, P_j]$, and this is precisely where the de Sitter commutator earns its keep: $[P_i, P_j] = J_{ij}/\ell^2$ turns that piece into a Lorentz generator, suppressed by $1/\ell^2$. Collecting the Lorentz-valued part of $F_{\mu\nu}$ gives, as a two-form,
+
+$$
+F^{ij} \;=\; R^{ij} \;-\; \frac{1}{\ell^2}\, e^i \wedge e^j,
+$$ {#eq-dscurvature}
+
+where $R^{ij} = \mathrm{d}\omega^{ij} + \omega^i{}_k \wedge \omega^{kj}$ is the ordinary Riemann curvature of the spin connection, the curvature two-form of general relativity, and $e^i \wedge e^j$ is built from two tetrads. The single de Sitter curvature is the Riemann curvature minus a tetrad term scaled by $1/\ell^2$. This is not a definition we impose; it is what the field strength of the $\mathfrak{so}(4,1)$ connection generates, once the [algebra of post 3](../TheLorentzConnection/index.qmd) is used to evaluate the commutator. The same non-commutativity that put the cosmological term into @eq-casimir puts the $e \wedge e$ term into @eq-dscurvature.
+
+Two limits are worth noting. As $\ell \to \infty$ the tetrad term switches off and $F^{ij} \to R^{ij}$: the de Sitter curvature becomes the plain Riemann curvature, exactly as the algebra becomes Poincaré in the same limit. And $F^{ij}$ vanishes not for flat space, $R^{ij} = 0$, but when $R^{ij} = \tfrac{1}{\ell^2} e^i \wedge e^j$, which is the curvature of a maximally symmetric spacetime of radius $\ell$: de Sitter space itself. The connection's natural "flat" configuration is a curved universe. This is the built-in curvature we first met, on the sphere analogy, [back in post 3](../TheLorentzConnection/index.qmd).
+
+## Assembling the de Sitter invariant {#sec-mm}
+
+Look again at the background action @eq-s2background with the de Sitter curvature in hand. Its content is the combination $R - 4\Lambda$, and that is exactly what $F^{ij}$ gives when wedged with two tetrads. Using the Palatini identity worked out in the box below,
+
+$$
+\int \varepsilon_{ijkl}\, F^{ij} \wedge e^k \wedge e^l = 2\int \mathrm{d}^4x\,\sqrt{|g|}\,\left( R - 4\Lambda \right),
+$$ {#eq-fee}
+
+so, up to a constant factor, the $\lambda_2$ term *is* the integral of $\varepsilon_{ijkl}\,F^{ij}\wedge e^k \wedge e^l$: the de Sitter curvature contracted with two tetrads. This is the first-order (Palatini) form of the Einstein-Hilbert action with a cosmological term, and the quadratic Casimir handed it to us directly, with no choice on our part.
+
+With the $\lambda_2$ term now wearing $F$, the three invariants we gathered line up as pieces of one object: $\varepsilon_{ijkl}\,F^{ij}\wedge e^k\wedge e^l$ from $\lambda_2\,\mathcal{C}_2$, the curvature-squared $\varepsilon_{ijkl}\,R^{ij}\wedge R^{kl}$ from $\lambda_4\,\mathcal{C}_4$, and the four-volume $\varepsilon_{ijkl}\,e^i\wedge e^j\wedge e^k\wedge e^l$ from $\mu^2$. Collecting them, the background action reads
+
+$$
+S_{\mathrm{grav}} = \int \left( \lambda_4\,\varepsilon_{ijkl}\,R^{ij}\wedge R^{kl} \;-\; \frac{2\kappa}{\ell^2}\,\varepsilon_{ijkl}\,F^{ij}\wedge e^k\wedge e^l \;-\; \kappa_\mu\,\varepsilon_{ijkl}\,e^i\wedge e^j\wedge e^k\wedge e^l \right),
+$$ {#eq-assembled}
+
+with $\kappa \propto \lambda_2\,|\sigma_0|^2$ fixing the first-order piece and $\kappa_\mu \propto \mu^2\,|\sigma_0|^2$ the four-volume. These are exactly the three terms of a single frame-covariant object, the square of the de Sitter curvature,
+
+$$
+\varepsilon_{ijkl}\, F^{ij}\wedge F^{kl} = \varepsilon_{ijkl}\,R^{ij}\wedge R^{kl} \;-\; \frac{2}{\ell^2}\,\varepsilon_{ijkl}\,F^{ij}\wedge e^k\wedge e^l \;-\; \frac{1}{\ell^4}\,\varepsilon_{ijkl}\,e^i\wedge e^j\wedge e^k\wedge e^l,
+$$ {#eq-mm}
+
+so when the weights coincide, $\lambda_4 = \kappa$ and $\kappa_\mu = \kappa/\ell^4$, the whole of @eq-assembled collapses to the single MacDowell-Mansouri invariant $S_{\mathrm{grav}} = \kappa\int\varepsilon_{ijkl}\,F^{ij}\wedge F^{kl}$. We did not have to assume that action: the pregeometric couplings of the de Sitter sector built it piece by piece, $\lambda_2$ supplying the Einstein-Hilbert-plus-cosmological part, $\lambda_4$ the curvature-squared part, and $\mu^2$ the four-volume. Written through $F$ the geometry is manifest, since $R$ appears only ever as part of the whole connection's curvature. To read the physics off, take the three terms of @eq-assembled in turn; evaluated in the box below, each is a familiar object.
+
+::: {.callout-note collapse="true"}
+## Evaluating the three terms
+
+Two standard identities do all the work. Writing the volume element as $\sqrt{|g|}\,\mathrm{d}^4x$ and using $e^i \wedge e^j \wedge e^k \wedge e^l = \varepsilon^{ijkl}\sqrt{|g|}\,\mathrm{d}^4x$:
+
+*The cosmological term.* Contracting the two Levi-Civita symbols, $\varepsilon_{ijkl}\varepsilon^{ijkl} = 4! = 24$, so
+
+$$
+\varepsilon_{ijkl}\, e^i \wedge e^j \wedge e^k \wedge e^l = 24\,\sqrt{|g|}\,\mathrm{d}^4x,
+$$
+
+which is just the four-volume: the number of independent ways to lay four tetrads down, times the volume element.
+
+*The Einstein-Hilbert term.* Expand the curvature two-form in the frame, $R^{kl} = \tfrac12 R^{kl}{}_{mn}\,e^m \wedge e^n$. Then
+
+$$
+\varepsilon_{ijkl}\, R^{ij} \wedge e^k \wedge e^l
+= \tfrac12 R^{ij}{}_{mn}\,\varepsilon_{ijkl}\,\varepsilon^{mnkl}\,\sqrt{|g|}\,\mathrm{d}^4x
+= R^{ij}{}_{mn}\left(\delta^m_i \delta^n_j - \delta^n_i \delta^m_j\right)\sqrt{|g|}\,\mathrm{d}^4x = 2R\,\sqrt{|g|}\,\mathrm{d}^4x,
+$$
+
+using $\varepsilon_{ijkl}\varepsilon^{mnkl} = 2(\delta^m_i\delta^n_j - \delta^n_i\delta^m_j)$ and the definition of the scalar curvature $R = R^{ij}{}_{ij}$. This is the Palatini identity: the $\varepsilon\,R\,e\,e$ combination is nothing but the Ricci scalar times the volume element.
+
+*The first-order action.* Combining these two, $\varepsilon_{ijkl}\,F^{ij}\wedge e^k\wedge e^l = \varepsilon_{ijkl}\,R^{ij}\wedge e^k\wedge e^l - \tfrac{1}{\ell^2}\,\varepsilon_{ijkl}\,e^i\wedge e^j\wedge e^k\wedge e^l = \left(2R - \tfrac{24}{\ell^2}\right)\sqrt{|g|}\,\mathrm{d}^4x = 2\left(R - 4\Lambda\right)\sqrt{|g|}\,\mathrm{d}^4x$, with $\Lambda = 3/\ell^2$: this is @eq-fee.
+
+*The Gauss-Bonnet term.* The remaining $\varepsilon_{ijkl}\,R^{ij}\wedge R^{kl}$ is the four-dimensional Euler density. Its integral over the spacetime is $32\pi^2$ times the Euler characteristic, a topological number fixed by the shape of the manifold and blind to the metric on it. Varying it with respect to the tetrad or connection therefore gives identically zero: it contributes nothing to the equations of motion. $\blacksquare$
+:::
+
+Reading the box back into @eq-assembled, the three pieces are:
+
+- the **Gauss-Bonnet** term $\lambda_4\,\varepsilon RR$, a pure topological invariant; whatever the value of $\lambda_4$, it varies to zero and does not affect the dynamics at all;
+- the **Einstein-Hilbert** term, the $R$ part of $-\tfrac{2\kappa}{\ell^2}\varepsilon F e e$, equal to $-\tfrac{4\kappa}{\ell^2}\,R\,\sqrt{|g|}\,\mathrm{d}^4x$;
+- the **cosmological** term, the constants left once $\varepsilon Fee$ and the $\mu^2$ four-volume are collected, equal to $\left(\tfrac{48\kappa}{\ell^4} - 24\,\kappa_\mu\right)\sqrt{|g|}\,\mathrm{d}^4x$.
+
+## Reading off gravity {#sec-readoff}
+
+Now the pieces sort themselves by size. The Gauss-Bonnet term $\lambda_4\,\varepsilon RR$ is topological, and it drops out of the equations of motion entirely, whatever the value of $\lambda_4$. That is why $\lambda_4$ never reaches the physics, and why the curvature of the full connection had to be kept together: the unsuppressed, order-$\ell^0$ curvature term carries no dynamics at all, and only its covariant packaging makes that visible. What actually governs the dynamics is the rest. Dropping the topological piece and collecting the two constants against the curvature,
+
+$$
+S_{\mathrm{grav}} = \int \mathrm{d}^4x\,\sqrt{|g|}\left( -\frac{4\kappa}{\ell^2}\,R + \frac{48\kappa}{\ell^4} - 24\,\kappa_\mu \right)
+= -\frac{4\kappa}{\ell^2} \int \mathrm{d}^4x\,\sqrt{|g|}\left( R - 2\Lambda \right), \qquad \Lambda = \frac{6}{\ell^2} - \frac{3\,\kappa_\mu\,\ell^2}{\kappa}.
+$$ {#eq-collected}
+
+Two contributions feed the cosmological constant. The de Sitter Casimir alone, through the $-4\Lambda$ already sitting inside $\varepsilon Fee$, would give $\Lambda = 6/\ell^2$; the $\mu^2$ four-volume then shifts it by $-3\kappa_\mu\ell^2/\kappa$. Its scale is structural, fixed by the de Sitter radius that has sat inside the Casimir @eq-casimir since post 9, but its precise value is not settled by geometry alone: the mass term moves it. At the covariant point $\kappa_\mu = \kappa/\ell^4$, where the four-volume completes the square @eq-mm, the two combine to the clean de Sitter value $\Lambda = 3/\ell^2$. Identifying the prefactor with Newton's constant, $\tfrac{1}{16\pi G} = -4\kappa/\ell^2$, gives the result this whole series of posts has been building towards:
+
+$$
+\boxed{\;S_{\mathrm{grav}} \;=\; \frac{1}{16\pi G} \int \mathrm{d}^4x\,\sqrt{|g|}\;\left( R - 2\Lambda \right), \qquad \Lambda = \frac{6}{\ell^2} - \frac{3\,\kappa_\mu\,\ell^2}{\kappa}.\;}
+$$ {#eq-einsteinhilbert}
+
+This is the Einstein-Hilbert action of general relativity with a cosmological constant, its scale $1/\ell^2$ fixed by the algebra and its precise value set by the mass term, reaching the clean de Sitter value $\Lambda = 3/\ell^2$ at the covariant point $\kappa_\mu = \kappa/\ell^4$. It has emerged from a coherent state of quantum tetrahedra, with no spacetime, no metric and no notion of curvature put in at the start. Varying it with respect to the tetrad, which we will do in a later post, produces Einstein's field equations; for now the arrival of the action itself is the milestone.
+
+## Observations
+
+**Newton's constant is the density of the condensate.** Tracing the prefactor back, $\kappa$ is set by the coupling $\lambda_2$ and the background density $|\sigma_0|^2$, so up to a numerical constant
+
+$$
+\frac{1}{16\pi G} \sim \frac{\lambda_2\,|\sigma_0|^2}{\ell^2}, \qquad\text{that is}\qquad G \sim \frac{\ell^2}{\lambda_2\,|\sigma_0|^2}.
+$$
+
+Newton's constant is not a fundamental constant of the pregeometric theory. It is fixed by the amplitude of the geometric condensate: a denser condensate, more quantum tetrahedra packed into the same state, means a smaller $G$ and stronger gravity. The strength of gravity is a property of how much geometry there is, not a number written into the laws.
+
+**The cosmological constant's scale is structural.** The de Sitter part of $\Lambda$, the $6/\ell^2$ in @eq-collected, was no free choice. It traces directly to the de Sitter commutator $[P_i, P_j] = J_{ij}/\ell^2$, the single line of algebra that distinguishes $\mathrm{SO}(4,1)$ from the Poincaré group of flat spacetime. That commutator put the $e \wedge e$ term into the curvature @eq-dscurvature, and so a cosmological term into the action. A universe built from $\mathrm{SO}(4,1)$ comes with a cosmological constant for free, at the de Sitter scale $1/\ell^2$; it would vanish only in the flat limit $\ell \to \infty$, where the group contracts to Poincaré and the built-in curvature is switched off. The mass term $\mu^2$ then shifts the precise value through the four-volume it supplied, $\Lambda = 6/\ell^2 - 3\kappa_\mu\ell^2/\kappa$, settling to $3/\ell^2$ at the covariant point where it completes the de Sitter square. What the algebra fixes is the scale, not the number.
+
+**This is why gravity is weak.** The Einstein-Hilbert term is not the leading term in @eq-mm; it is the *sub-leading* one, appearing at order $1/\ell^2$ while the leading order-$\ell^0$ term is the topological Gauss-Bonnet piece $\lambda_4\,\varepsilon RR$ that carries no dynamics whatever the value of $\lambda_4$. Gravity is feeble precisely because the genuine gravitational term is the $1/\ell^2$ slice of a single de Sitter invariant, suppressed by the vast de Sitter radius. The weakness of gravity, in this picture, is the largeness of the universe.
+
+## What comes next
+
+The step of this post was to feed the background condensate into the de Sitter Casimirs and watch a gravitational action assemble itself. The quadratic Casimir gave the Einstein-Hilbert action with a cosmological term, the quartic Casimir a topological Gauss-Bonnet term, and the mass term the four-volume, and together they assemble @eq-assembled, whose three terms are those of the single MacDowell-Mansouri square @eq-mm. Reading them off gave the Einstein-Hilbert action, a cosmological constant, and the topological Gauss-Bonnet piece that drops for any $\lambda_4$. Newton's constant came out fixed by the condensate density, and the cosmological constant at the de Sitter scale $1/\ell^2$ set by the algebra, with the mass term $\mu^2$ fixing where in that scale it sits.
+
+That accounts for the $\lambda_2^{\mathfrak{so}(4,1)}$ and $\lambda_4^{\mathfrak{so}(4,1)}$ couplings, the de Sitter sector of the theory. Three couplings remain in the [background action](../StartingTheAction/index.qmd#eq-couplings), $\lambda_2^{\mathfrak{su}(3)}$, $\lambda_2^{\mathfrak{su}(2)}$ and $\lambda_2^{\mathfrak{u}(1)}$, weighting the internal Casimirs of $\mathrm{SU}(3)$, $\mathrm{SU}(2)$ and $\mathrm{U}(1)$. Next we give those the same treatment, and the Yang-Mills actions of the Standard Model forces will drop out by the same mechanism, with their coupling constants, like $G$, set by the condensate. After that we return to the fluctuations, and the Dirac equation, from the same quadratic Casimir that has just given us gravity.

@@ -38,6 +38,7 @@ website:
           - posts/Derivatives/index.qmd
           - posts/VolumeForm/index.qmd
           - posts/Fluctuations/index.qmd
+          - posts/EinsteinHilbert/index.qmd
 format:
   html:
     theme: cosmo

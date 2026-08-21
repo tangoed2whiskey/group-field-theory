@@ -67,7 +67,7 @@ $$
  -\frac{1}{\ell^2}(R-4\Lambda)\right)\sigma.
 $$
 
-Here the expression in parentheses depends on $x$ and remains in the effective action. The group derivatives also act on the fixed functions $f(u_a)$, whose integrals give fixed moments such as $\int\text{d}u\,\bar f\,\mathcal D^2 f$. Those numbers may differ from $N_0$, but they are still independent of $x$ and can be absorbed into the coefficients $\alpha$, $\beta$ and so on. Thus the transverse integrals leave numerical coefficients, while the gauge integral removes overcounting. Neither produces the spacetime Jacobian.
+Here the expression in parentheses depends on $x$ and remains in the effective action. The group derivatives also act on the fixed functions $f(u_a)$, whose integrals give fixed moments such as $\int\text{d}u\,\bar f\,\mathcal D^2 f$. Those numbers may differ from $N_0$, but they are still independent of $x$ and can be absorbed into the coefficients $\lambda_2^{\mathfrak{so}(4,1)}$, $\lambda_4^{\mathfrak{so}(4,1)}$ and so on. Thus the transverse integrals leave numerical coefficients, while the gauge integral removes overcounting. Neither produces the spacetime Jacobian.
 
 This is just translation invariance on the group. Sliding a bell-shaped curve along an ordinary line does not change the area beneath it. In the same way, sliding $f$ across the group does not change its Haar norm or any of its fixed derivative moments. This relies on the ansatz keeping the shape and width of the profile fixed. If either varied with $x$, it would become another collective field and would have to remain in the effective theory.
 
