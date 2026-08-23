@@ -1,0 +1,138 @@
+---
+title: "13: The Yang-Mills Action"
+author: "Tom Whitehead"
+date: "2026-08-23"
+categories: [ gft, condensate, gauge, casimirs, matter]
+image: image.png
+title-block-banner: image.png
+title-block-banner-color: white
+---
+
+## Where we left off
+
+The [last post](../EinsteinHilbert/index.qmd) took the background condensate apart for the de Sitter sector and watched the Einstein-Hilbert action assemble itself out of the quadratic Casimir of $\mathfrak{so}(4,1)$, with Newton's constant fixed by the density of the condensate. That used three of the six couplings of the [pregeometric action](../StartingTheAction/index.qmd#eq-couplings): the two de Sitter couplings $\lambda_2^{\mathfrak{so}(4,1)}$ and $\lambda_4^{\mathfrak{so}(4,1)}$, and the mass term $\mu^2$ that supplied the four-volume and fixed where in the de Sitter scale the cosmological constant sits. Three more remain: $\lambda_2^{\mathfrak{su}(3)}$, $\lambda_2^{\mathfrak{su}(2)}$ and $\lambda_2^{\mathfrak{u}(1)}$, weighting the internal Casimirs of colour, weak isospin and hypercharge. The promise made [back in post 11](../Fluctuations/index.qmd#sec-background) was that these would give the Yang-Mills actions of the Standard Model forces.
+
+The obvious move is to repeat the last post with the internal Casimirs in place of the de Sitter one. Unfortunately, the internal Casimirs turn out to behave differently from the de Sitter Casimir: on the background they leave nothing at all. The Yang-Mills action is still there, but it comes from the fluctuations riding on the background rather than from the background itself. This post follows that thread to its end.
+
+## The internal Casimirs on the background {#sec-silent}
+
+Take the weak-isospin piece of the action, weighted by $\lambda_2 \equiv \lambda_2^{\mathfrak{su}(2)}$, and evaluate it on the background $\sigma_0$. The [dictionary of post 9](../Derivatives/index.qmd#eq-u1laplacian) tells us what the Casimir does to the slowly varying condensate: it becomes the gauge-covariant Laplacian of its factor. So
+
+$$
+S_2 = \frac{\lambda_2}{2} \int \mathrm{d}^4x\,\sqrt{|g|}\; \bar\sigma_0 \left( -g^{\mu\nu} D^W_\mu D^W_\nu \right) \sigma_0,
+\qquad D^W_\mu = \partial_\mu + i W^a_\mu J_a + \dots,
+$$ {#eq-s2}
+
+with $J_a$ the isospin generators and the dots standing for the other connections the covariant derivative carries. To evaluate it we need to know what $D^W_\mu$ does to $\sigma_0$, and that depends on what the background is.
+
+In the last post we found that $\sigma_0$ is a frame singlet, a Lorentz scalar, because a bosonic component carrying a free frame index would point in a definite direction at every point and spoil the isotropy of the [homogeneous background](../Condensate/index.qmd#eq-ansatz). Exactly the same argument runs on the internal indices. A component of the mean field carrying a free isospin, colour or hypercharge index would point in a definite internal direction at every point, singling out a direction in the gauge space and breaking the very symmetry that made the gauge fields gauge fields. Its mean value has to vanish. What is left is the internal singlet, uncharged under all three factors:
+
+$$
+J_a \sigma_0 = 0, \qquad T_a \sigma_0 = 0, \qquad Q\,\sigma_0 = 0.
+$$ {#eq-singlet}
+
+A charged background would be a condensate that had picked a direction in the internal space, which is the story of the Higgs field, and we will come back to it at the very end.
+
+With @eq-singlet in hand the calculation is short. The gauge term $i W^a_\mu J_a$ in $D^W_\mu$ acts on the isospin index of the field, and $\sigma_0$ has none, so $D^W_\mu \sigma_0 = \partial_\mu \sigma_0$ and the gauge field drops out entirely. The isospin term collapses to
+
+$$
+S_2 \;\longrightarrow\; \frac{\lambda_2}{2} \int \mathrm{d}^4x\,\sqrt{|g|}\; |\partial \sigma_0|^2,
+$$ {#eq-collapse}
+
+which is the ordinary gradient energy of the background, the same object that appeared for the wave operator in the last post and vanished there, because on the scales where the geometry bends the background is essentially constant. The hypercharge and colour terms go the same way through @eq-singlet. The internal Casimirs put nothing on the background, and no gauge field survives.
+
+The lowest object built from the gauge fields that is invariant under both the gauge group and the Lorentz group is the field strength squared, $\operatorname{tr}(F_{\mu\nu} F^{\mu\nu})$, and that is quadratic in the field strength. A single Casimir acting on the singlet cannot produce it.
+
+## Where the gauge fields live {#sec-fluctuations}
+
+The gauge potentials $W$, $B$ and $G$ have not gone away. They still sit inside the covariant derivative, and there is still one place in the [split effective action](../Fluctuations/index.qmd#eq-splitaction) other than the background where a covariant derivative appears: the fluctuation action. The [fluctuation $\delta\sigma$ of post 11](../Fluctuations/index.qmd#sec-fluctuations) carries the frame and internal indices that the background shed, so it is charged, and its action
+
+$$
+S_{\mathrm{fluct}}[\delta\sigma] \simeq \frac12 \int \mathrm{d}^4x\,\sqrt{|g|}\; \overline{\delta\sigma}\, K_{\mathrm{eff}}\, \delta\sigma,
+\qquad D^W_\mu \delta\sigma = \left(\partial_\mu + i W^a_\mu J_a\right)\delta\sigma,
+$$ {#eq-sfluct}
+
+couples it to every gauge field through the covariant derivative inside $K_{\mathrm{eff}}$, the minimal coupling [the chain rule handed us for free](../Derivatives/index.qmd#sec-chainrule). The gauge fields do have dynamics; it just has to be read from the charged matter that feels them, since the background does not.
+
+## Summing the fluctuations {#sec-summing}
+
+The fluctuation action @eq-sfluct is quadratic in $\delta\sigma$, and a quadratic action can be summed exactly. Summing over the fluctuations means carrying out the Gaussian functional integral over $\delta\sigma$, which leaves a functional determinant of the operator between the two fields:
+
+$$
+\int \mathcal{D}\delta\sigma \; e^{-S_{\mathrm{fluct}}} = \left( \det K_{\mathrm{eff}} \right)^{\mp 1/2},
+$$ {#eq-determinant}
+
+with the sign in the exponent set by whether the mode is bosonic or fermionic. Whichever it is, the effective action for the background fields picks up a piece
+
+$$
+\Gamma[e, \omega, B, W, G] = \pm \tfrac12 \log \det K_{\mathrm{eff}} = \pm \tfrac12 \operatorname{Tr} \log K_{\mathrm{eff}}.
+$$ {#eq-gamma}
+
+This is a sum over the charged fluctuations, and it depends on the gauge fields because $K_{\mathrm{eff}}$ carries them inside its covariant derivative. The operator is the one [post 9 assembled](../Derivatives/index.qmd#sec-waveoperator), of the shape $K_{\mathrm{eff}} = -D^2 + X$: the covariant Laplacian $-D^2$, and a remainder $X$ that gathers the curvature couplings from the same Casimir together with the mass, which [post 11 traced to the $\mu^2$ term and the background value of the potential $V_{\mathrm{eff}}$](../Fluctuations/index.qmd#sec-fluctuations). Its $\operatorname{Tr}\log$ is worked out by the short-distance, or heat-kernel, expansion, and that expansion is controlled by the [Planck-scale width of the peaked function $f$](../Derivatives/index.qmd#sec-chainrule) that has served as the ultraviolet scale of the condensate since post 9. That width cuts the sum off. It is the scale of the group field theory, and it is the only scale in the problem.
+
+## The Yang-Mills action {#sec-ym}
+
+The heat-kernel expansion of $\operatorname{Tr}\log(-D^2 + X)$ sorts itself by mass dimension. In four dimensions the marginal term, the fourth Seeley-DeWitt coefficient $a_4$, is the one that comes multiplied by the logarithm of the cutoff, and among its gauge-invariant pieces is exactly the field strength squared. The field strength is the internal part of the object [post 9 read out of the commutator](../Derivatives/index.qmd#sec-waveoperator) $[D_\mu, D_\nu]$, whose Lorentz part gave the Riemann curvature and whose isospin part gives
+
+$$
+[D^W_\mu, D^W_\nu] = i\, W^a_{\mu\nu}\, J_a,
+\qquad W^a_{\mu\nu} = \partial_\mu W^a_\nu - \partial_\nu W^a_\mu - f^{abc} W^b_\mu W^c_\nu.
+$$ {#eq-fieldstrength}
+
+Collecting the $\operatorname{tr}(F_{\mu\nu} F^{\mu\nu})$ piece from the sum over the charged fluctuations gives, for the weak-isospin fields,
+
+$$
+\boxed{\; S_{\mathrm{SU}(2)} = -\frac{1}{4 g^2} \int \mathrm{d}^4x\,\sqrt{|g|}\; W^a_{\mu\nu}\, W^{a\,\mu\nu}, \;}
+$$ {#eq-ymaction}
+
+the Yang-Mills action, its coefficient carrying the logarithm of the group field theory cutoff. The same calculation on the hypercharge fields, whose generator $Q$ is abelian, drops the structure-constant term and leaves $B_{\mu\nu} = \partial_\mu B_\nu - \partial_\nu B_\mu$: Maxwell's action for the hypercharge field. And the colour fields $G^a_\mu$ give the eight-gluon Yang-Mills action of $\mathrm{SU}(3)$, with the structure constants of colour in place of those of isospin. The three Standard Model gauge actions come out together, each induced by the charged fluctuations that carry its charge.
+
+::: {.callout-note collapse="true"}
+## The induced coefficient
+
+Write the trace-log through the proper-time representation,
+
+$$
+\operatorname{Tr} \log K_{\mathrm{eff}} = - \int_0^\infty \frac{\mathrm{d}s}{s}\, \operatorname{Tr}\, e^{-s K_{\mathrm{eff}}},
+$$
+
+and use the short-time (heat-kernel) expansion of the operator $K_{\mathrm{eff}} = -D^2 + X$ on the emergent four-dimensional spacetime,
+
+$$
+\operatorname{Tr}\, e^{-s K_{\mathrm{eff}}} = \frac{1}{(4\pi s)^2} \int \mathrm{d}^4x\,\sqrt{|g|}\, \operatorname{tr}\left( a_0 + a_2\, s + a_4\, s^2 + \dots \right),
+$$
+
+with $a_0 = \mathbb{1}$ and each later coefficient built from the curvature and the field strength. The prefactor $(4\pi s)^{-2}$ makes the $a_4\, s^2$ term contribute an integrand proportional to $\mathrm{d}s/s$, logarithmically divergent, cut off at short proper time by $s \sim 1/\Lambda_{\mathrm{cut}}^2$ with $\Lambda_{\mathrm{cut}}$ the inverse width of the peaked function $f$. The gauge-field part of the fourth coefficient is
+
+$$
+a_4 \supset \tfrac{1}{12}\, \operatorname{tr}\left( F_{\mu\nu} F^{\mu\nu} \right),
+$$
+
+the trace running over the representation the fluctuation occupies. Carrying the proper-time integral through, the induced coefficient is
+
+$$
+\frac{1}{g^2} \sim \frac{1}{(4\pi)^2} \sum_{\text{charged modes}} q^2 \, \log \frac{\Lambda_{\mathrm{cut}}^2}{\mu^2},
+$$
+
+a sum over the charged fluctuations weighted by the square of the charge each carries, cut off at the group field theory scale. The fermionic modes carry the sign that makes $1/g^2$ positive. $\blacksquare$
+:::
+
+## Reading off the couplings {#sec-couplings}
+
+The coefficient $1/g^2$ is fixed by two things: the content of charged fluctuations summed over, and the cutoff that supplies the logarithm. The weight each mode carries is the square of its charge, and that square is nothing other than the eigenvalue of the internal Casimir on that mode, the $j(j+1)$, the $Y^2$ and the colour eigenvalue that [post 6 read off in the representation basis](../StartingTheAction/index.qmd#eq-couplings). The internal Casimirs return after all, not on the background, where they left nothing, but as the weights in the sum over the fluctuations. The coupling is a sum of internal Casimir eigenvalues over the charged spectrum.
+
+This runs parallel to gravity, and it is worth setting them side by side. Newton's constant came from the density of the background, the amount of geometry. The gauge couplings come from the charge-carrying matter, the amount and the strength of charged fluctuation. Because the sum runs separately over the hypercharge, isospin and colour generators, the three couplings are fixed by three separate sums over the same spectrum, and their ratios are fixed by the charge assignments the fluctuations carry. In particular the ratio of the hypercharge and isospin couplings is the electroweak mixing angle, and it is settled here by which representations the matter occupies rather than by any free parameter.
+
+## Observations
+
+**The gauge couplings are the charge of the matter.** From the box, $1/g^2 \sim (4\pi)^{-2} \sum q^2 \log(\Lambda_{\mathrm{cut}}^2/\mu^2)$: a gauge coupling is set by how much charged matter there is and how strongly it is charged, in the same way Newton's constant was set by how much geometry there is. Neither is a fundamental constant of the pregeometric theory. A gauge coupling is a property of the charged fluctuation spectrum, read off through the internal Casimir eigenvalues that weight the sum.
+
+**Gravity has a coset; the gauge fields do not.** This is the structural difference between the two sectors. The de Sitter Casimir left a term on the background because the coset commutator $[P_i, P_j] = J_{ij}/\ell^2$ deposited the curvature as a number there. The internal groups are compact and cosetless, so their Casimirs leave nothing on the background, and the whole Yang-Mills action is induced by the fluctuations. Gravity receives induced corrections of the same kind, from the same sum over fluctuations, but it began with a tree-level term from its coset; the gauge fields have only the induced one. Two sectors built from the one Casimir construction look different because one group has a coset and the others do not.
+
+**The mixing angle is a counting of representations.** Because the three couplings come from three sums over one matter content, their relative sizes, and the electroweak mixing angle among them, are fixed by the charges the fluctuations carry. This is the first place where the specific matter content of the theory, and not the group alone, sets a number we could hope to measure.
+
+## What comes next
+
+We leaned on the charged fluctuations throughout this post without writing down their own equation of motion. The next post does that: varying the fluctuation action and factorising the quadratic Casimir through the Dirac operator, in the way [Lichnerowicz allows](../Derivatives/index.qmd#sec-waveoperator), gives the Dirac equation for the [spinorial modes of post 7](../Fermions/index.qmd), with the minimal coupling to $e$, $\omega$, $B$, $W$ and $G$ already in place. It comes from the same quadratic Casimir of $\mathfrak{so}(4,1)$ that gave us gravity.
+
+One thread was left hanging. All through this post the background was an internal singlet, @eq-singlet, which is the statement that the gauge symmetries are unbroken. A later post asks what happens when a Lorentz-scalar, internally charged fluctuation condenses in its own right, a second condensation on top of the first. That charged condensate would pick a direction in the internal space, break the electroweak symmetry, and give the gauge fields and the fermions their masses: the Higgs mechanism. It needs the [interaction vertex of post 6](../StartingTheAction/index.qmd), not just the quadratic term, along with its own potential, so it is a separate and heavier calculation, and we leave it for its own post.

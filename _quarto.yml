@@ -39,6 +39,7 @@ website:
           - posts/VolumeForm/index.qmd
           - posts/Fluctuations/index.qmd
           - posts/EinsteinHilbert/index.qmd
+          - posts/YangMills/index.qmd
 format:
   html:
     theme: cosmo
