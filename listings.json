@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/DiracEquation/index.html",
       "/posts/YangMills/index.html",
       "/posts/EinsteinHilbert/index.html",
       "/posts/Fluctuations/index.html",

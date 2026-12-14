@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Tom Whitehead">
+<meta name="dcterms.date" content="2026-12-14">
+
+<title>14: The Dirac Equation – Beginner’s Guide to Group Field Theory</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../favicon.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ff0631ae66c640f7beec88805fcb678e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: white;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: white;
+background-image: url(image.png);
+background-size: cover;
+      }
+</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Beginner’s Guide to Group Field Theory</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://www.linkedin.com/in/tom-whitehead-33a319131/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text">LinkedIn</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/intellegenstom"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text">Work Github</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/tangoed2whiskey"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text">Personal Github</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../posts/Condensate/index.html">The classical limit</a></li><li class="breadcrumb-item"><a href="../../posts/DiracEquation/index.html">14: The Dirac Equation</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../posts/Condensate/index.html">The classical limit</a></li><li class="breadcrumb-item"><a href="../../posts/DiracEquation/index.html">14: The Dirac Equation</a></li></ol></nav>
+      <h1 class="title">14: The Dirac Equation</h1>
+                                <div class="quarto-categories">
+                <div class="quarto-category">gft</div>
+                <div class="quarto-category">condensate</div>
+                <div class="quarto-category">gauge</div>
+                <div class="quarto-category">casimirs</div>
+                <div class="quarto-category">matter</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Tom Whitehead </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 14, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/ThePlayground/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1: The Playground</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Representations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2: Representations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/TheLorentzConnection/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3: The Lorentz Connection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Fields/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4: Fields on the Group</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Building up our universe</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/PeterWeyl/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5: The Peter-Weyl Transform</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/StartingTheAction/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6: Starting the Action</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Fermions/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7: Where did the fermions go?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">The classical limit</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Condensate/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8: The Condensate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Derivatives/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9: The Appearance of Derivatives</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/VolumeForm/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10: From Haar Measure to Spacetime Volume</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Fluctuations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11: Background and Fluctuations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/EinsteinHilbert/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12: The Einstein-Hilbert Action</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/YangMills/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13: The Yang-Mills Action</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/DiracEquation/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">14: The Dirac Equation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#where-we-left-off" id="toc-where-we-left-off" class="nav-link active" data-scroll-target="#where-we-left-off"><span class="header-section-number">1</span> Where we left off</a></li>
+  <li><a href="#how-a-spinor-takes-a-derivative" id="toc-how-a-spinor-takes-a-derivative" class="nav-link" data-scroll-target="#how-a-spinor-takes-a-derivative"><span class="header-section-number">2</span> How a spinor takes a derivative</a></li>
+  <li><a href="#what-the-casimir-gives" id="toc-what-the-casimir-gives" class="nav-link" data-scroll-target="#what-the-casimir-gives"><span class="header-section-number">3</span> What the Casimir gives</a></li>
+  <li><a href="#sec-spin-casimir" id="toc-sec-spin-casimir" class="nav-link" data-scroll-target="#sec-spin-casimir"><span class="header-section-number">4</span> Expanding the Casimir</a></li>
+  <li><a href="#squaring-the-dirac-operator" id="toc-squaring-the-dirac-operator" class="nav-link" data-scroll-target="#squaring-the-dirac-operator"><span class="header-section-number">5</span> Squaring the Dirac operator</a></li>
+  <li><a href="#the-casimir-is-a-square-plus-corrections" id="toc-the-casimir-is-a-square-plus-corrections" class="nav-link" data-scroll-target="#the-casimir-is-a-square-plus-corrections"><span class="header-section-number">6</span> The Casimir is a square, plus corrections</a></li>
+  <li><a href="#when-can-we-drop-the-corrections" id="toc-when-can-we-drop-the-corrections" class="nav-link" data-scroll-target="#when-can-we-drop-the-corrections"><span class="header-section-number">7</span> When can we drop the corrections?</a></li>
+  <li><a href="#from-the-square-to-the-dirac-equation" id="toc-from-the-square-to-the-dirac-equation" class="nav-link" data-scroll-target="#from-the-square-to-the-dirac-equation"><span class="header-section-number">8</span> From the square to the Dirac equation</a></li>
+  <li><a href="#why-we-split-before-the-flat-limit" id="toc-why-we-split-before-the-flat-limit" class="nav-link" data-scroll-target="#why-we-split-before-the-flat-limit"><span class="header-section-number">9</span> Why we split before the flat limit</a></li>
+  <li><a href="#the-dirac-equation" id="toc-the-dirac-equation" class="nav-link" data-scroll-target="#the-dirac-equation"><span class="header-section-number">10</span> The Dirac equation</a></li>
+  <li><a href="#observations" id="toc-observations" class="nav-link" data-scroll-target="#observations"><span class="header-section-number">11</span> Observations</a></li>
+  <li><a href="#what-comes-next" id="toc-what-comes-next" class="nav-link" data-scroll-target="#what-comes-next"><span class="header-section-number">12</span> What comes next</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<section id="where-we-left-off" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="where-we-left-off"><span class="header-section-number">1</span> Where we left off</h2>
+<p>In the <a href="../../posts/YangMills/index.html#eq-ymaction">last post</a> we summed over charged fluctuations to see what they do to the gauge fields. This time, let’s follow just one and see what the fields do to it. In the <a href="../../posts/Fluctuations/index.html#eq-splitaction">split we made in post 11</a>, the bosonic condensate <span class="math inline">\sigma_0</span> supplies the geometry and the connections. Our spinor <span class="math inline">\psi</span> is one of the fluctuations <span class="math inline">\delta\sigma</span> riding on top of it. We’ll let the spinor move without letting the background move in response.</p>
+<p>Here’s where the double cover from <a href="../../posts/Fermions/index.html#representation-theory-of-the-statistics">post 7</a> comes back. Turn the local frame all the way around and the axes return to where they started, but the spinor picks up a minus sign. It takes a second full turn to get the spinor back. That’s why we need <span class="math inline">\mathrm{Spin}(3,1)</span> to describe what happens to the spinor, not just <span class="math inline">\mathrm{SO}(3,1)</span> to describe what happens to the frame. For now, we’ll assume there’s a spinor to follow. Showing that such a mode survives the <a href="../../posts/Fields/index.html#eq-simplicityrepresentation">simplicity condition we imposed on the quantum geometry</a> is a separate job.</p>
+<p>Let’s give our spinor no mass or colour charge, and give its left- and right-handed parts the same electroweak charges. The electroweak symmetry is still unbroken, and those charge assignments are just for the example, not those of a Standard Model fermion.</p>
+<p>Now for the puzzle. The <a href="../../posts/Derivatives/index.html#eq-c2spacetime">quadratic Casimir</a> we’ve been carrying through the last few posts gives our spinor a wave equation with two derivatives. The Dirac equation has just one. How can we get from two derivatives down to one?</p>
+</section>
+<section id="how-a-spinor-takes-a-derivative" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="how-a-spinor-takes-a-derivative"><span class="header-section-number">2</span> How a spinor takes a derivative</h2>
+<p>To say how the spinor changes as it moves from one point to the next, we first have to agree on how to compare it at the two points. The <a href="../../posts/Derivatives/index.html#eq-covariantderivative">chain rule in post 9</a> gave us the pieces for doing that. The spin connection <span class="math inline">\omega_\mu^{ij}</span> keeps track of how the local frame turns, and it acts on whatever the field carries through the Lorentz generators. On a spinor those generators take a particular form. A spinor comes with four gamma matrices <span class="math inline">\gamma^i</span>, one for each frame direction, and its spin generators are <span class="math inline">\tfrac14[\gamma_i,\gamma_j]</span>: a quarter of the difference between the two orders of a pair. The gauge potentials <span class="math inline">B_\mu</span> and <span class="math inline">W^a_\mu</span> do the same job for hypercharge and weak isospin. Put them alongside the ordinary derivative and we get</p>
+<p><span id="eq-spin-derivative"><span class="math display">
+D_\mu = \partial_\mu + \frac18 \omega_\mu^{ij}[\gamma_i,\gamma_j]
+        + iY B_\mu + i W^a_\mu J_a ,
+\tag{1}</span></span></p>
+<p>where <span class="math inline">Y</span> is the hypercharge and <span class="math inline">J_a</span> are the weak generators. The spin term sums over both orders of each pair of frame indices; the note further down checks the factor of <span class="math inline">\tfrac18</span>. If our mode also carried colour, we’d add <span class="math inline">i G^A_\mu T_A</span>, with <span class="math inline">T_A</span> the colour generators.</p>
+<p>The gamma matrices are pinned down by one rule, the Clifford relation, which tells us what we get when we multiply two of them in both orders and add the results. They’re written in the local frame, and the inverse tetrad <span class="math inline">e^\mu_i</span> converts them to coordinate directions. With the series’ mostly-plus metric, <span class="math inline">\eta=\operatorname{diag}(-1,1,1,1)</span>, the rules are</p>
+<p><span id="eq-clifford"><span class="math display">
+\{\gamma^i,\gamma^j\} = 2\eta^{ij}, \qquad \gamma^\mu = e^\mu_i\gamma^i, \qquad
+\{\gamma^\mu,\gamma^\nu\} = 2g^{\mu\nu} .
+\tag{2}</span></span></p>
+<p>The last one follows from the first two, because <span class="math inline">\eta^{ij}e^\mu_i e^\nu_j</span> is just the spacetime metric <span class="math inline">g^{\mu\nu}</span>. Keep this rule in mind: the gamma matrices square to the metric, and that’s what will let us take a square root.</p>
+<p>There’s one more thing to notice before we start. Nothing we’ve done so far ties the spin connection to the tetrad. They came out of the condensate as <a href="../../posts/Derivatives/index.html#sec-whytetrad">separate parts of the Cartan connection</a>, and <a href="../../posts/EinsteinHilbert/index.html#sec-mm">post 12</a> kept them separate in the gravitational action. Textbook general relativity usually works <span class="math inline">\omega</span> out from the tetrad by demanding that the frame doesn’t <em>twist</em> as we carry it along. Picture stepping a little way in one direction and then in another, and then doing the same steps in the other order. Without twisting, the two routes end at the same point, closing a tiny parallelogram. With twisting, they miss by a small amount, and that gap is the <strong>torsion</strong>. We haven’t demanded that it vanish, so let’s keep it.</p>
+<p>To see it in coordinates, let <span class="math inline">\Gamma^\rho_{\mu\nu}</span> be the coordinate connection that matches <span class="math inline">\omega</span>, the one that keeps <span class="math inline">\gamma^\mu</span> fixed when we differentiate it (with <span class="math inline">\mu</span> the direction of the derivative). The torsion is the part of <span class="math inline">\Gamma</span> that changes sign when we swap its lower indices:</p>
+<p><span id="eq-torsion"><span class="math display">
+T^\rho{}_{\mu\nu} = \Gamma^\rho_{\mu\nu} - \Gamma^\rho_{\nu\mu}.
+\tag{3}</span></span></p>
+<p>In the language of post 12 it’s the two-form <span class="math inline">T^i = \mathrm de^i + \omega^i{}_k\wedge e^k</span>. That’s the translation part of the de Sitter field strength, sitting alongside the Lorentz part <span class="math inline">F^{ij}</span> we used there. Textbook general relativity sets it to zero; we won’t.</p>
+</section>
+<section id="what-the-casimir-gives" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="what-the-casimir-gives"><span class="header-section-number">3</span> What the Casimir gives</h2>
+<p>Now let’s see what equation the Casimir actually hands our spinor. Take just our spinor’s part of the <a href="../../posts/Fluctuations/index.html#eq-sfluct">fluctuation action</a> and vary its adjoint <span class="math inline">\bar\psi</span>, leaving <span class="math inline">\psi</span> and the background alone:</p>
+<p><span id="eq-second-order-motion"><span class="math display">
+\delta_{\bar\psi} S_{\mathrm{fluct}}
+= \frac12\int \mathrm{d}^4x\,\sqrt{|g|}\;\delta\bar\psi\,K_{\mathrm{eff}}\psi
+\qquad\Longrightarrow\qquad K_{\mathrm{eff}}\psi = 0 .
+\tag{4}</span></span></p>
+<p>That gives us <span class="math inline">K_{\mathrm{eff}}\psi=0</span>. Most of <span class="math inline">K_{\mathrm{eff}}</span> comes from the quadratic de Sitter Casimir, so that’s where we’ll look. It has company: the quartic de Sitter Casimir and the internal Casimirs come with their own couplings, and there’s a fluctuation mass, fed by the original <span class="math inline">\mu^2</span> and by the part of <span class="math inline">V_{\mathrm{eff}}</span> that’s quadratic in the fluctuation. We’ll see that they don’t change the story.</p>
+<p>In <a href="../../posts/Derivatives/index.html#eq-c2spacetime">post 9</a> we turned the Casimir into derivatives with the chain rule. There the field was a scalar, with nothing for the generators to act on except its dependence on position. Our spinor has something more: its own index, which turns when the frame turns. So let’s expand the Casimir again, keeping track of both.</p>
+</section>
+<section id="sec-spin-casimir" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="sec-spin-casimir"><span class="header-section-number">4</span> Expanding the Casimir</h2>
+<p>The Casimir is built from all ten de Sitter generators <span class="math inline">M_{AB}</span>, where <span class="math inline">A</span> and <span class="math inline">B</span> run over the four frame directions and a fifth direction, labelled <span class="math inline">4</span>. Six of them, <span class="math inline">M_{ij}</span>, turn the frame. The other four, <span class="math inline">M_{i4}=\ell P_i</span>, move it. Post 9’s chain rule tells us what each kind does to our spinor. A translation moves the spinor from point to point, so it <a href="../../posts/Derivatives/index.html#eq-covariantderivative">becomes a derivative</a>: <span class="math inline">M_{i4}\to-\ell e^\mu_i D_\mu</span>. A Lorentz generator turns the frame without moving it, so it acts only on the spinor’s index, through the spin generators of <a href="#eq-spin-derivative" class="quarto-xref">Equation&nbsp;1</a>: <span class="math inline">M_{ij}\to\Sigma_{ij}=\tfrac14[\gamma_i,\gamma_j]</span>. Put both into <span class="math inline">\mathcal C_2=\tfrac12M_{AB}M^{AB}</span>:</p>
+<p><span id="eq-casimir-wave"><span class="math display">
+\mathcal C_2 = \ell^2\,\eta^{ij}e^\mu_iD_\mu\big(e^\nu_jD_\nu\big) + \tfrac12\Sigma_{ij}\Sigma^{ij}
+= \ell^2\,\Box_D - \tfrac32 .
+\tag{5}</span></span></p>
+<p>The translations give post 9’s wave operator, multiplied by <span class="math inline">\ell^2</span>. (Post 9 tucked the <span class="math inline">\ell^2</span> and the overall sign into its normalisation; here we’ll need both.) The rotations give the Lorentz Casimir of spin ½, which is just a number, because a spinor’s spin is fixed. That’s everything the chain rule gives, apart from the curvature terms post 9 found when reordering the translations; we’ll collect those with the other corrections below.</p>
+<p>This is the puzzle at its sharpest: two derivatives, and a number. To get an equation with one derivative, we need something to pair a single derivative with.</p>
+<p>Here the spinor’s index helps a second time. We need one premise: <strong>the spinor index carries the spin-½ representation of the whole de Sitter algebra, not just its Lorentz part.</strong> That costs nothing in size: it’s still a four-component Dirac spinor. It just needs a fifth gamma matrix for the fifth direction, and <span class="math inline">\gamma_5</span>, which anticommutes with the other four and squares to one, does the job. So write <span class="math inline">\Gamma_A=(\gamma_i,\gamma_5)</span>, satisfying the Clifford relation with the five-dimensional metric <span class="math inline">\operatorname{diag}(-1,1,1,1,1)</span>. Then <span class="math inline">\Sigma_{AB}=\tfrac14[\Gamma_A,\Gamma_B]</span>, the five-dimensional version of the spin generators. Now the spinor carries its own copy of every generator, translations included: <span class="math inline">\Sigma_{i4}=\tfrac12\gamma_i\gamma_5</span>.</p>
+<p>That suggests splitting each generator in two: the part that acts on the spinor’s index, <span class="math inline">\Sigma_{AB}</span>, and everything else, <span class="math inline">L_{AB}=M_{AB}-\Sigma_{AB}</span>. Then we multiply the Casimir out, just as we would <span class="math inline">(a+b)^2</span>:</p>
+<p><span id="eq-casimir-split"><span class="math display">
+\mathcal C_2 = \mathcal C_2[L] + \mathcal Q + \mathcal C_2[\Sigma],
+\qquad \mathcal Q = L_{AB}\Sigma^{AB},
+\qquad \mathcal C_2[\Sigma] = -\tfrac52 .
+\tag{6}</span></span></p>
+<p>The first piece is where the two derivatives live, and the last is just a number. The cross term <span class="math inline">\mathcal Q</span> is the interesting one. <span class="math inline">L_{AB}</span> carries at most one derivative and <span class="math inline">\Sigma^{AB}</span> carries none, so <span class="math inline">\mathcal Q</span> has just <strong>one</strong> derivative. Let’s work it out. Since <span class="math inline">L=M-\Sigma</span>, we have <span class="math inline">\mathcal Q=M_{AB}\Sigma^{AB}-\Sigma_{AB}\Sigma^{AB}</span>, and there are three things to add up:</p>
+<ul>
+<li><strong>Translations.</strong> <span class="math inline">M_{i4}=-\ell e^\mu_iD_\mu</span> pairs with <span class="math inline">\Sigma^{i4}=\tfrac12\gamma^i\gamma_5</span>. Counting both orders of the indices, this gives <span class="math inline">\ell\,\gamma_5\gamma^\mu D_\mu</span>.</li>
+<li><strong>Rotations.</strong> <span class="math inline">M_{ij}\Sigma^{ij}=\Sigma_{ij}\Sigma^{ij}=-3</span>, twice the Lorentz spin Casimir.</li>
+<li><strong>The spin on its own.</strong> <span class="math inline">\Sigma_{AB}\Sigma^{AB}=2\,\mathcal C_2[\Sigma]=-5</span>.</li>
+</ul>
+<p>Altogether,</p>
+<p><span id="eq-cross-term"><span class="math display">
+\mathcal Q = \ell\,\gamma_5\gamma^\mu D_\mu + 2 .
+\tag{7}</span></span></p>
+<p>Like <a href="#eq-casimir-wave" class="quarto-xref">Equation&nbsp;5</a>, this holds on any background, to the same accuracy as the chain rule. The single derivative, dotted into the gamma matrices, deserves a name, the <strong>Dirac operator</strong>:</p>
+<p><span id="eq-dirac-operator"><span class="math display">
+\mathscr D = i\gamma^\mu D_\mu ,
+\qquad\text{so}\qquad
+\mathcal Q - 2 = -i\ell\,\gamma_5\mathscr D .
+\tag{8}</span></span></p>
+<p>So the Casimir has handed us two operators built from the same derivative: <span class="math inline">\ell^2\Box_D</span>, with two derivatives, and <span class="math inline">\mathcal Q-2</span>, with one. The obvious question is whether the first is the square of the second. Squaring the second gives <span class="math inline">(\mathcal Q-2)^2=\ell^2\mathscr D^2</span>, because <span class="math inline">\gamma_5</span> squares to one, anticommutes with each <span class="math inline">\gamma^\mu</span>, and passes straight through <span class="math inline">D_\mu</span>. So we need to know what <span class="math inline">\mathscr D^2</span> is.</p>
+</section>
+<section id="squaring-the-dirac-operator" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="squaring-the-dirac-operator"><span class="header-section-number">5</span> Squaring the Dirac operator</h2>
+<p>Applying the Dirac operator twice gives</p>
+<p><span class="math display">
+\mathscr D^2\psi = i\gamma^\mu D_\mu\big(i\gamma^\nu D_\nu\psi\big).
+</span></p>
+<p>In flat space with no connections, this is quick. The two derivatives commute, so only the symmetric part of <span class="math inline">\gamma^\mu\gamma^\nu</span> survives, and by <a href="#eq-clifford" class="quarto-xref">Equation&nbsp;2</a> that’s just the metric: <span class="math inline">\mathscr D^2=-\Box</span>. That’s the trick Dirac found. With the connections switched on, though, taking the two derivatives one way round needn’t give the same answer as taking them the other way round. So let’s keep track of the part that stays the same when we swap the order and the part that changes sign.</p>
+<p>There’s one detail to get right first. The first derivative leaves us with <span class="math inline">D_\nu\psi</span>, which carries an extra index <span class="math inline">\nu</span>. When the second derivative acts, it has to carry that index from point to point as well. The spin and coordinate connections keep <span class="math inline">\gamma^\mu</span> fixed under covariant differentiation, so the two derivatives act on <span class="math inline">\psi</span> as <span class="math inline">H_{\mu\nu}\psi=(D_\mu D_\nu-\Gamma^\rho_{\mu\nu}D_\rho)\psi</span>. This is the covariant Hessian, with the full connection <span class="math inline">\Gamma</span>, torsion and all, looking after that derivative index.</p>
+<p>Now split the product of gamma matrices. The symmetric part of <span class="math inline">\gamma^\mu\gamma^\nu</span> is the metric <span class="math inline">g^{\mu\nu}</span> (<a href="#eq-clifford" class="quarto-xref">Equation&nbsp;2</a>), so it gives the wave operator <span class="math inline">\Box_D=g^{\mu\nu}H_{\mu\nu}</span>, the same one the Casimir produces. The antisymmetric part, <span class="math inline">\tfrac12[\gamma^\mu,\gamma^\nu]</span>, picks out half the difference between the two orders. That difference has two pieces. One is the commutator <span class="math inline">[D_\mu,D_\nu]</span>. The other comes from the <span class="math inline">\Gamma</span> terms, which no longer cancel: what’s left of them is exactly the torsion of <a href="#eq-torsion" class="quarto-xref">Equation&nbsp;3</a>. That’s the parallelogram failing to close. When we swap the order of the two steps we end up at a slightly different point, so one derivative is left over. The overall minus sign comes from <span class="math inline">i^2</span>:</p>
+<p><span id="eq-dirac-square"><span class="math display">
+\mathscr D^2 = -\Box_D - \frac14 [\gamma^\mu,\gamma^\nu][D_\mu,D_\nu]
++ \frac14 [\gamma^\mu,\gamma^\nu]\,T^\rho{}_{\mu\nu}D_\rho .
+\tag{9}</span></span></p>
+<p>That commutator tells us what changed when we swapped the order. The frame can turn, and the gauge field can change how the internal charge is carried. We’ll use the curvature convention <span class="math inline">[\nabla_\mu,\nabla_\nu]V^\rho=R^\rho{}_{\sigma\mu\nu}V^\sigma</span>, with <span class="math inline">R=g^{\sigma\nu}R^\rho{}_{\sigma\rho\nu}</span>. In that convention the two effects are</p>
+<p><span id="eq-spin-gauge-curvature"><span class="math display">
+\begin{aligned}
+[D_\mu,D_\nu] &amp;= \frac18 R_{\mu\nu}{}^{ij}[\gamma_i,\gamma_j] + i\mathcal F_{\mu\nu},\\
+\mathcal F_{\mu\nu} &amp;= Y B_{\mu\nu} + W^a_{\mu\nu}J_a .
+\end{aligned}
+\tag{10}</span></span></p>
+<p>Here <span class="math inline">R_{\mu\nu}{}^{ij}</span> is the curvature of the full spin connection, torsion included, and the gauge piece is the same <a href="../../posts/YangMills/index.html#eq-fieldstrength">field strength we met in post 13</a>. Put them back into <a href="#eq-dirac-square" class="quarto-xref">Equation&nbsp;9</a> and sort the spin term by how many gamma matrices it leaves behind. Part of it reduces to <span class="math inline">+R/4</span>, a number multiplying the whole spinor. Two more parts keep some gamma matrices: one built from the antisymmetric part of the Ricci tensor <span class="math inline">R_{\mu\nu}=R^\rho{}_{\mu\rho\nu}</span>, the other from the totally antisymmetric part of the curvature. The gauge term also has gamma matrices left over, so it acts on the spin as well as the charge. Altogether the square is</p>
+<p><span id="eq-lichnerowicz"><span class="math display">
+\begin{aligned}
+\mathscr D^2 = -\Box_D &amp;+ \frac{R}{4}
+- \frac14 R_{[\mu\nu]}[\gamma^\mu,\gamma^\nu]
+- \frac18 R_{[\mu\nu\rho\sigma]}\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma \\
+&amp;+ \frac14 T^\rho{}_{\mu\nu}[\gamma^\mu,\gamma^\nu]D_\rho
+- \frac{i}{4}[\gamma^\mu,\gamma^\nu]\mathcal F_{\mu\nu}.
+\end{aligned}
+\tag{11}</span></span></p>
+<p>The two new curvature pieces are also torsion terms. If the frame doesn’t twist, the curvature has extra symmetries that kill both of them, and <a href="#eq-lichnerowicz" class="quarto-xref">Equation&nbsp;11</a> becomes the familiar Lichnerowicz formula: just <span class="math inline">-\Box_D+R/4</span> plus the gauge term. With torsion, those symmetries come with corrections, <span class="math inline">\mathrm DT^i = R^i{}_j\wedge e^j</span>, so the two pieces measure how the torsion changes from place to place. Even the <span class="math inline">R/4</span> has torsion inside it, because <span class="math inline">R</span> is the curvature of the full connection rather than the torsion-free one.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Checking the curvature coefficients
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The spin generator is <span class="math inline">\tfrac14[\gamma_i,\gamma_j]</span>: its commutator with <span class="math inline">\gamma^k</span> is <span class="math inline">\delta_j^k\gamma_i-\delta_i^k\gamma_j</span>, the infinitesimal frame rotation. The connection pairs it with <span class="math inline">\tfrac12\omega_\mu^{ij}</span>, giving the factor of <span class="math inline">\tfrac18</span> in <a href="#eq-spin-derivative" class="quarto-xref">Equation&nbsp;1</a> and the same factor on the curvature in <a href="#eq-spin-gauge-curvature" class="quarto-xref">Equation&nbsp;10</a>.</p>
+<p>Let <span class="math inline">R_{ab cd}</span> be the all-frame version of <span class="math inline">R_{\mu\nu ij}</span>, with the commutator indices first. Because the connection keeps lengths fixed, it’s antisymmetric in <span class="math inline">ab</span> and in <span class="math inline">cd</span>; with torsion, that’s all we can assume. Positive constant sectional curvature <span class="math inline">k</span>, for example, gives <span class="math inline">R_{ab cd}=k(\eta_{ac}\eta_{bd}-\eta_{ad}\eta_{bc})</span> in this convention. The spin term in <a href="#eq-dirac-square" class="quarto-xref">Equation&nbsp;9</a> is</p>
+<p><span class="math display">
+-\frac{1}{32}R_{ab cd}[\gamma^a,\gamma^b][\gamma^c,\gamma^d]
+= -\frac18 R_{ab cd}\gamma^a\gamma^b\gamma^c\gamma^d .
+</span></p>
+<p>Split the four-gamma product by how many metrics it pairs off. Pairing two indices across the two commutators, in either of two ways, leaves the scalar part:</p>
+<p><span class="math display">
+R_{ab cd}(\eta^{ad}\eta^{bc}-\eta^{ac}\eta^{bd})
+= -2R,
+</span></p>
+<p>and multiplying by <span class="math inline">-1/8</span> gives <span class="math inline">+R/4</span>. Pairing just one index across leaves a Ricci tensor against one antisymmetric gamma pair. All four such pairings give the same result, and together they make <span class="math inline">-\tfrac14 R_{ab}[\gamma^a,\gamma^b]</span>, where only the antisymmetric part of <span class="math inline">R_{ab}</span> survives. Pairing none leaves the totally antisymmetric part, <span class="math inline">-\tfrac18 R_{[abcd]}\gamma^a\gamma^b\gamma^c\gamma^d</span>. Without torsion, the first Bianchi identity, <span class="math inline">R^i{}_j\wedge e^j=0</span>, removes both of the last two. With torsion, it becomes <span class="math inline">\mathrm DT^i=R^i{}_j\wedge e^j</span>, and they stay.</p>
+<p>The internal commutator is already <span class="math inline">i\mathcal F_{\mu\nu}</span> and has no second gamma pair to contract, so its coefficient is just <span class="math inline">-i/4</span>. The torsion term in <a href="#eq-dirac-square" class="quarto-xref">Equation&nbsp;9</a> carries straight through, since it has no second gamma pair either.</p>
+</div>
+</div>
+</div>
+<p>So squaring the Dirac operator gives the wave operator plus some extra terms, from curvature, torsion and the gauge field. Let’s collect everything in <a href="#eq-lichnerowicz" class="quarto-xref">Equation&nbsp;11</a> apart from the wave operator into one symbol, <span class="math inline">\mathcal X</span>:</p>
+<p><span id="eq-square-corrections"><span class="math display">
+\mathscr D^2 = -\Box_D + \mathcal X .
+\tag{12}</span></span></p>
+</section>
+<section id="the-casimir-is-a-square-plus-corrections" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="the-casimir-is-a-square-plus-corrections"><span class="header-section-number">6</span> The Casimir is a square, plus corrections</h2>
+<p>Now we can put the pieces together. <a href="#eq-casimir-wave" class="quarto-xref">Equation&nbsp;5</a> gives the Casimir in terms of <span class="math inline">\ell^2\Box_D</span>. <a href="#eq-square-corrections" class="quarto-xref">Equation&nbsp;12</a> says <span class="math inline">\Box_D=-\mathscr D^2+\mathcal X</span>, and we’ve just seen that <span class="math inline">\ell^2\mathscr D^2=(\mathcal Q-2)^2</span>. So</p>
+<p><span class="math display">
+\mathcal C_2 = -(\mathcal Q-2)^2 + \ell^2\mathcal X - \tfrac32 .
+</span></p>
+<p>That’s already a square plus corrections, but the corrections aren’t small yet. Even with no gauge field and no torsion, any curved background leaves the <span class="math inline">R/4</span> inside <span class="math inline">\mathcal X</span>. So what should we measure the corrections against? Not flat space. Our geometry comes from a de Sitter condensate, and <a href="../../posts/EinsteinHilbert/index.html#eq-dscurvature">post 12</a> showed that its natural resting state is de Sitter space, curved by the same amount in every direction, with <span class="math inline">\Lambda=3/\ell^2</span>. There the curvature is <span class="math inline">R_{abcd}=(\eta_{ac}\eta_{bd}-\eta_{ad}\eta_{bc})/\ell^2</span>, so <span class="math inline">R=12/\ell^2</span> and <span class="math inline">R/4=3/\ell^2</span>, and the other two curvature pieces of <a href="#eq-lichnerowicz" class="quarto-xref">Equation&nbsp;11</a> vanish. With no gauge field or torsion, <span class="math inline">\mathcal X=3/\ell^2</span> exactly.</p>
+<p>So let’s split off that de Sitter share and call what’s left <span class="math inline">\Delta=\mathcal X-3/\ell^2</span>. The Casimir becomes</p>
+<p><span id="eq-casimir-square"><span class="math display">
+\mathcal C_2 = -(\mathcal Q-2)^2 + \tfrac32 + \ell^2\Delta ,
+\tag{13}</span></span></p>
+<p>where, reading <span class="math inline">\mathcal X</span> off <a href="#eq-lichnerowicz" class="quarto-xref">Equation&nbsp;11</a>,</p>
+<p><span id="eq-casimir-corrections"><span class="math display">
+\begin{aligned}
+\Delta = \frac14\big(R-4\Lambda\big)
+&amp;- \frac14 R_{[\mu\nu]}[\gamma^\mu,\gamma^\nu]
+- \frac18 R_{[\mu\nu\rho\sigma]}\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma \\
+&amp;+ \frac14 T^\rho{}_{\mu\nu}[\gamma^\mu,\gamma^\nu]D_\rho
+- \frac{i}{4}[\gamma^\mu,\gamma^\nu]\mathcal F_{\mu\nu} .
+\end{aligned}
+\tag{14}</span></span></p>
+<p>That’s the clean statement: <strong>the Casimir is minus the square of the Dirac operator, plus a constant, plus a definite list of corrections <span class="math inline">\Delta</span>.</strong> The constant <span class="math inline">\tfrac32</span> has two sources: <span class="math inline">-\tfrac32</span> from the spinor’s own spin, and <span class="math inline">+3</span> from the curvature of de Sitter space.</p>
+<p>Every term in <span class="math inline">\Delta</span> measures how far the background is from that de Sitter resting state. Let’s go through them.</p>
+<ul>
+<li><strong>Curvature.</strong> <span class="math inline">R-4\Lambda</span> is the combination post 9 found in the Casimir and post 12 turned into the Einstein-Hilbert action. It’s the scalar part of post 12’s de Sitter curvature <span class="math inline">F^{ij}=R^{ij}-e^i\wedge e^j/\ell^2</span>, which vanishes on de Sitter space. The other two curvature pieces only see the antisymmetric parts of the curvature, which the <span class="math inline">e\wedge e</span> term doesn’t have, so they’re parts of <span class="math inline">F^{ij}</span> too, and they’re there only because of torsion. The <span class="math inline">R/4</span> we started from is the Lichnerowicz term that <a href="../../posts/EinsteinHilbert/index.html">post 12</a> said would return once the field carried a spinor index. Here it is, with its de Sitter share absorbed into the constant.</li>
+<li><strong>Torsion.</strong> The term with <span class="math inline">T^\rho{}_{\mu\nu}</span> is the leftover of the parallelogram that fails to close. Torsion is the translation part of the same de Sitter field strength, so it’s the partner of <span class="math inline">F^{ij}</span>. Torsion also sits inside <span class="math inline">D_\mu</span> and inside <span class="math inline">R</span>, since both use the full connection, but there it’s just part of the ordinary wave operator.</li>
+<li><strong>Gauge fields.</strong> The last term couples the gauge field strength to the spinor’s spin. It’s the term that gives a charged spinor its magnetic moment. The Casimir’s <span class="math inline">\Box_D</span> doesn’t have it, but the square of the Dirac operator does.</li>
+</ul>
+<p>Post 9 also found that reordering the translations inside the Casimir leaves a term proportional to <span class="math inline">R-4\Lambda</span> behind. That’s the scalar part of <span class="math inline">F^{ij}</span> again, so it simply joins <span class="math inline">\Delta</span>. It changes the number in front of <span class="math inline">R-4\Lambda</span>, but not what <span class="math inline">\Delta</span> is made of.</p>
+<p>So <span class="math inline">\Delta</span> is built entirely out of field strengths: the de Sitter curvature <span class="math inline">F^{ij}</span>, the torsion, and the gauge field strength. On the de Sitter vacuum, with no gauge field, all of them vanish, and the Casimir is an <strong>exact</strong> perfect square:</p>
+<p><span class="math display">
+\mathcal C_2 = -(\mathcal Q-2)^2 + \tfrac32 \qquad\text{(de Sitter space).}
+</span></p>
+<p>This is the same construction Dirac himself used in 1935 to write his equation on de Sitter space.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Checking the constants
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><em>The spin sums.</em> Each of the ten spin generators <span class="math inline">\Sigma_{AB}</span> squares to <span class="math inline">\pm\tfrac14</span>, and the sign of the metric in <span class="math inline">\Sigma^{AB}</span> always cancels it. For example, <span class="math inline">\Sigma_{12}^2=\tfrac1{16}[\gamma_1,\gamma_2]^2=-\tfrac14</span>, while <span class="math inline">\Sigma_{01}^2=+\tfrac14</span> but <span class="math inline">\Sigma^{01}=-\Sigma_{01}</span>. So every generator contributes <span class="math inline">-\tfrac14</span> to <span class="math inline">\tfrac12\Sigma_{AB}\Sigma^{AB}</span>. The six Lorentz generators give <span class="math inline">\tfrac12\Sigma_{ij}\Sigma^{ij}=-\tfrac32</span>, and all ten give <span class="math inline">\mathcal C_2[\Sigma]=-\tfrac52</span>.</p>
+<p><em>The translation pairing.</em> <span class="math inline">M_{AB}\Sigma^{AB}</span> counts <span class="math inline">M_{i4}\Sigma^{i4}</span> and <span class="math inline">M_{4i}\Sigma^{4i}</span>, which are equal, so the translations give <span class="math inline">2(-\ell e^\mu_iD_\mu)(\tfrac12\gamma^i\gamma_5)=-\ell\gamma^\mu\gamma_5D_\mu=\ell\gamma_5\gamma^\mu D_\mu</span>. The gamma matrices pass through <span class="math inline">D_\mu</span> because the connections keep them fixed.</p>
+<p><em>The square.</em> <span class="math inline">\gamma_5</span> commutes with the spin generators in <span class="math inline">D_\mu</span> and anticommutes with each <span class="math inline">\gamma^\mu</span>, so <span class="math inline">(\gamma_5\gamma^\mu D_\mu)^2=-(\gamma^\mu D_\mu)^2=\mathscr D^2</span>.</p>
+<p><em>The de Sitter curvature.</em> With <span class="math inline">R_{abcd}=(\eta_{ac}\eta_{bd}-\eta_{ad}\eta_{bc})/\ell^2</span>, the Ricci tensor is <span class="math inline">R_{bd}=3\eta_{bd}/\ell^2</span>, symmetric, and <span class="math inline">R=12/\ell^2</span>. The curvature has no totally antisymmetric part. So <a href="#eq-lichnerowicz" class="quarto-xref">Equation&nbsp;11</a> gives <span class="math inline">\mathcal X=3/\ell^2</span>.</p>
+<p>Putting these together, <span class="math inline">\mathcal C_2=\ell^2\Box_D-\tfrac32=-\ell^2\mathscr D^2+\ell^2\mathcal X-\tfrac32</span>, which is <a href="#eq-casimir-square" class="quarto-xref">Equation&nbsp;13</a>. We also checked the spin sums and the square numerically, with explicit gamma matrices.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="when-can-we-drop-the-corrections" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="when-can-we-drop-the-corrections"><span class="header-section-number">7</span> When can we drop the corrections?</h2>
+<p>From here on we’ll drop <span class="math inline">\Delta</span>. That’s not a leap of faith, for four reasons.</p>
+<p><strong>It vanishes on the vacuum.</strong> On the de Sitter background with no gauge fields, <span class="math inline">\Delta</span> is exactly zero, and <a href="#eq-casimir-square" class="quarto-xref">Equation&nbsp;13</a> is exactly a square.</p>
+<p><strong>It’s small where the background is gentle.</strong> Say the spinor’s wavelength is <span class="math inline">\lambda</span> and the field strengths change over a much longer distance <span class="math inline">L</span>. Then <span class="math inline">\mathscr D^2</span> is of size <span class="math inline">1/\lambda^2</span>. The curvature and gauge terms in <span class="math inline">\Delta</span> are smaller by <span class="math inline">(\lambda/L)^2</span>, and the torsion term, which keeps one derivative, by <span class="math inline">\lambda/L</span>. A wave much shorter than the scale of the background sees, locally, just the de Sitter vacuum. That’s the equivalence principle at work.</p>
+<p><strong>The chain rule can’t fix these terms anyway.</strong> Post 9 pointed out that the chain rule is only the leading term of an expansion, and that <a href="../../posts/Derivatives/index.html#sec-chainrule">its next order joins the curvature terms</a>. So the precise coefficients in <span class="math inline">\Delta</span> aren’t the last word, and there’d be no point keeping them while dropping corrections of the same kind.</p>
+<p><strong>The first-order operator doesn’t need them.</strong> <a href="#eq-dirac-operator" class="quarto-xref">Equation&nbsp;8</a> holds on any background: the Casimir’s single-derivative piece is already the Dirac operator, connections and all. <span class="math inline">\Delta</span> only measures how far its square is from the Casimir. Turn that around and <span class="math inline">\Delta</span> becomes a prediction: square the Dirac equation and you get back the Casimir <em>plus</em> <span class="math inline">\Delta</span>, magnetic moment included.</p>
+</section>
+<section id="from-the-square-to-the-dirac-equation" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="from-the-square-to-the-dirac-equation"><span class="header-section-number">8</span> From the square to the Dirac equation</h2>
+<p>First, the rest of <span class="math inline">K_{\mathrm{eff}}</span>. The fluctuation sits in a definite representation, so the extra pieces are all numbers. Read in the representation basis of <a href="../../posts/Derivatives/index.html">post 9’s table</a>, each internal Casimir is just the charge it measures, <span class="math inline">j(j+1)</span> for weak isospin and so on, the same eigenvalues that weight the charged fluctuations <a href="../../posts/YangMills/index.html">in post 13</a>. The mass terms are numbers too. The quartic de Sitter Casimir isn’t independent either. Both de Sitter Casimirs depend on the continuous label <span class="math inline">\nu</span> only through <span class="math inline">\nu^2</span>, so once the spin is fixed, the quartic one is just a fixed multiple of the quadratic one plus a constant. It only rescales the coupling in front of <span class="math inline">\mathcal C_2</span> and shifts the constant. Altogether, <span class="math inline">K_{\mathrm{eff}}\psi=0</span> says <span class="math inline">\mathcal C_2\psi=c\,\psi</span> for some number <span class="math inline">c</span>.</p>
+<p>Call the corresponding mass <span class="math inline">m</span>, defined by <span class="math inline">m^2\ell^2=c-\tfrac32</span>. We can say exactly what it is. In the sign convention of this post, the spin-½ representation with continuous label <span class="math inline">\nu</span> has <span class="math inline">c=\nu^2-s(s+1)+\tfrac94=\nu^2+\tfrac32</span>.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> So <span class="math inline">m\ell=\nu</span>: the continuous label that <a href="../../posts/Representations/index.html">post 5</a> promised would be related to mass is exactly the spinor’s mass, measured in units of <span class="math inline">1/\ell</span>.</p>
+<p>With <span class="math inline">\Delta</span> dropped, <a href="#eq-casimir-square" class="quarto-xref">Equation&nbsp;13</a> says <span class="math inline">(\mathcal Q-2)^2\psi=-m^2\ell^2\psi</span>. A square can be undone, because a difference of squares factorises:</p>
+<p><span id="eq-casimir-factor"><span class="math display">
+\big(\mathcal Q-2-im\ell\big)\big(\mathcal Q-2+im\ell\big)\psi = 0 .
+\tag{15}</span></span></p>
+<p>The two brackets differ only by a number, so they commute. When <span class="math inline">m</span> isn’t zero they also differ, and that’s enough to split any solution uniquely into two pieces, <span class="math inline">\psi=\psi_++\psi_-</span>, each killed by one bracket on its own. Take <span class="math inline">\psi_+=(\mathcal Q-2+im\ell)\psi/(2im\ell)</span>: the other bracket kills it, by <a href="#eq-casimir-factor" class="quarto-xref">Equation&nbsp;15</a>, and the same goes for <span class="math inline">\psi_-</span>. So every solution of the Casimir’s equation is a sum of solutions of <strong>first-order</strong> equations. Divide by <span class="math inline">\ell</span> and use <a href="#eq-cross-term" class="quarto-xref">Equation&nbsp;7</a>:</p>
+<p><span id="eq-casimir-dirac"><span class="math display">
+\gamma_5\gamma^\mu D_\mu\psi_\pm = \pm\, i m\,\psi_\pm
+\quad\Longleftrightarrow\quad
+i\gamma^\mu D_\mu\psi_\pm = \mp\, m\,\gamma_5\psi_\pm .
+\tag{16}</span></span></p>
+<p>These are Dirac equations of mass <span class="math inline">m</span>, exact on the de Sitter vacuum. The two signs are mirror images of each other (<span class="math inline">\gamma_5</span> swaps them), and rotating the spinor’s left- and right-handed parts by opposite phases turns the <span class="math inline">\gamma_5</span> mass into the textbook form <span class="math inline">(\gamma^\mu D_\mu+m)\psi=0</span>.</p>
+</section>
+<section id="why-we-split-before-the-flat-limit" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="why-we-split-before-the-flat-limit"><span class="header-section-number">9</span> Why we split before the flat limit</h2>
+<p>We split the square at finite <span class="math inline">\ell</span>, where the two roots in <a href="#eq-casimir-factor" class="quarto-xref">Equation&nbsp;15</a> are separated by <span class="math inline">2im\ell</span>. Couldn’t we have gone to the flat limit first, where the Casimir over <span class="math inline">\ell^2</span> becomes just <span class="math inline">-\mathscr D^2</span>, and taken the square root of <span class="math inline">\mathscr D^2</span> directly, keeping only positive energies? Let’s try it on one wave. Write <span class="math inline">\psi(x)=u\,e^{-iEt+i\mathbf p\cdot\mathbf x}</span>, where <span class="math inline">u</span> describes the spinor part of the wave and doesn’t change from point to point. Take <span class="math inline">E=|\mathbf p|&gt;0</span>, so the wave has positive frequency and its momentum <span class="math inline">p_\mu=(-E,\mathbf p)</span> has <span class="math inline">p^2=0</span>.</p>
+<p>Taking a derivative just brings down the momentum. The Dirac operator then multiplies the spinor by <span class="math inline">-{\mathrlap{/}p}</span>, where <span class="math inline">{\mathrlap{/}p}=\gamma^\mu p_\mu</span>. The Clifford relation gives <span class="math inline">{\mathrlap{/}p}^2=p^2\mathbb 1=0</span>. So applying the operator twice kills the wave no matter what spinor <span class="math inline">u</span> we started with. Applying it once is more demanding:</p>
+<p><span id="eq-null-wave"><span class="math display">
+\begin{aligned}
+\mathscr D^2\psi &amp;= 0 &amp;&amp; \text{for every }u,\\
+\mathscr D\psi &amp;= -{\mathrlap{/}p}\,u\,e^{-iEt+i\mathbf p\cdot\mathbf x}
+&amp;&amp; \text{vanishes only if }{\mathrlap{/}p}\,u=0 .
+\end{aligned}
+\tag{17}</span></span></p>
+<p>For instance, send the wave along the third spatial axis, so <span class="math inline">{\mathrlap{/}p}=E(\gamma^3-\gamma^0)</span>. Those two gamma matrices can’t be equal: one squares to <span class="math inline">+1</span> and the other to <span class="math inline">-1</span>. So we can choose a spinor <span class="math inline">u</span> that their difference doesn’t send to zero. We’ve found a positive-frequency wave that solves the flat-limit wave equation but not the Dirac equation. Picking the sign of the energy didn’t pick the spinor.</p>
+<p>So once we’ve gone all the way to the flat limit, the square can’t be undone. What separates the two roots in <a href="#eq-casimir-factor" class="quarto-xref">Equation&nbsp;15</a> is the <span class="math inline">m\ell</span>, and its sign has nothing to do with the sign of the energy. For our massless spinor, <span class="math inline">m=\nu/\ell</span> goes to zero as <span class="math inline">\ell\to\infty</span>, with <span class="math inline">m\ell=\nu</span> fixed by the representation. Split before the limit, while the two roots are still apart, and each piece becomes a massless Dirac wave. Take the limit first, and the roots merge into a square we can’t undo. The null wave of <a href="#eq-null-wave" class="quarto-xref">Equation&nbsp;17</a> lives exactly at that merger. A finite <span class="math inline">\ell</span> is what keeps the roots apart.</p>
+</section>
+<section id="the-dirac-equation" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="the-dirac-equation"><span class="header-section-number">10</span> The Dirac equation</h2>
+<p>So, starting from the Casimir and adding one premise about the spinor’s index, we’ve arrived at the Dirac equation. To carry it onto a background with curvature, torsion and gauge fields, the cleanest way to keep track of everything is the action that produces it directly. It has just one derivative, uses the same spinor on the same fixed background, and puts the connections in the derivative just as before. Torsion adds one wrinkle: <span class="math inline">\bar\psi\,i\gamma^\mu D_\mu\psi</span> isn’t quite real any more. Its imaginary part is a total derivative plus the trace of the torsion times the current <span class="math inline">\bar\psi\gamma^\mu\psi</span>. So let’s take the real part, sharing the derivative evenly between <span class="math inline">\psi</span> and <span class="math inline">\bar\psi</span>:</p>
+<p><span id="eq-dirac-action"><span class="math display">
+S_{\mathrm D}[\psi;e,\omega,B,W]
+= \int \mathrm{d}^4x\,\sqrt{|g|}\;\frac{i}{2}\Big(\bar\psi\gamma^\mu D_\mu\psi - (D_\mu\bar\psi)\gamma^\mu\psi\Big) .
+\tag{18}</span></span></p>
+<p>To vary <span class="math inline">\bar\psi</span> we move the derivative off it, and the torsion trace <span class="math inline">T_\mu = T^\nu{}_{\nu\mu}</span> comes along. The result is</p>
+<p><span id="eq-dirac-equation"><span class="math display">
+\boxed{\; i\gamma^\mu \Big(D_\mu - \tfrac12 T_\mu\Big)\psi=0 . \;}
+\tag{19}</span></span></p>
+<p>This is the Dirac equation, with the frame allowed to twist. Without torsion, it’s the massless limit of <a href="#eq-casimir-dirac" class="quarto-xref">Equation&nbsp;16</a>. It also holds away from de Sitter space, because <a href="#eq-dirac-operator" class="quarto-xref">Equation&nbsp;8</a> did: the Casimir’s one-derivative piece was the Dirac operator on any background, with the connections already inside <span class="math inline">D_\mu</span>. The only new piece is the <span class="math inline">-\tfrac12T_\mu</span>. It’s what keeps the action real. Equivalently, it keeps the translations acting as they do in the GFT’s unitary representations, with no part of them that grows or shrinks the spinor’s norm. Square this operator and we get back the Casimir plus <span class="math inline">\Delta</span>.</p>
+<p>The torsion trace doesn’t really reach the spinor, though. Split the spin connection into its torsion-free part, with derivative <span class="math inline">\mathring D_\mu</span>, plus the extra piece the torsion adds. The trace in that extra piece cancels the <span class="math inline">-\tfrac12T_\mu</span>, and only the totally antisymmetric part of the torsion is left:</p>
+<p><span id="eq-axial-torsion"><span class="math display">
+i\gamma^\mu\mathring D_\mu\psi
+= \frac{i}{8}\,T_{[\mu\nu\rho]}\,\gamma^\mu\gamma^\nu\gamma^\rho\,\psi .
+\tag{20}</span></span></p>
+<p>That part of the torsion has a single independent direction, a four-vector, and it acts on the spinor’s spin like an extra field pointing that way. That’s the only torsion a Dirac spinor can feel. Squaring the boxed operator, with its <span class="math inline">-\tfrac12T_\mu</span>, adds a few more torsion terms to <span class="math inline">\Delta</span>. They’re field strengths like the rest, so they vanish on the de Sitter vacuum, and they don’t touch the null wave of <a href="#eq-null-wave" class="quarto-xref">Equation&nbsp;17</a> either.</p>
+</section>
+<section id="observations" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="observations"><span class="header-section-number">11</span> Observations</h2>
+<p><strong>The spinor feels the geometry we already built.</strong> Its derivative uses the same frame and connections that came from the condensate. Squaring it shows what happens when we try taking two steps in the opposite order: we can see the curvature of the frame, its twisting, and the strength of the gauge field separately.</p>
+<p><strong>The Casimir carries its own square root.</strong> Once the spinor’s index feels the whole de Sitter algebra, the Casimir’s cross term is the Dirac operator, and the Casimir itself is its square plus a constant plus a short list of corrections. Every correction is a field strength, so on the de Sitter vacuum the square is exact and every solution splits into Dirac waves. The split relies on the finite size of <span class="math inline">\ell</span>, so it has to happen before the flat limit. Afterwards, even picking positive energies can’t recover it.</p>
+<p><strong>Spin and torsion find each other.</strong> Because we never tied the spin connection to the tetrad, the frame can twist, and a Dirac spinor feels exactly one part of that twist: the totally antisymmetric part, which acts on its spin.</p>
+</section>
+<section id="what-comes-next" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="what-comes-next"><span class="header-section-number">12</span> What comes next</h2>
+<p>We held the geometry still while the spinor moved through it. Next we’ll turn the question around: how does the geometry bend in response to the matter and gauge fields it carries? Varying the tetrad should give Einstein’s equations. Varying the independent spin connection should tie the torsion to the spinor’s spin, the Einstein-Cartan picture, in which spin twists spacetime just as energy curves it. How left- and right-handed fermions can carry different charges, and how the Higgs gives fermions mass, are threads for later.</p>
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>This is minus the value in the convention of <a href="../../posts/Representations/index.html">post 5</a>, where it should read <span class="math inline">-\nu^2+s(s+1)-\tfrac94</span>. The spin term enters with the opposite sign to <span class="math inline">\nu^2</span>, because the rotations of the de Sitter group are compact and its boosts aren’t. The <span class="math inline">s(s+1)</span> term in post 5, and in the tables of posts 6 and 9, has the wrong sign. With that sign, a spinor could never be lighter than <span class="math inline">\sqrt{3/2}/\ell</span>, and the massless Dirac field below would be impossible.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/tangoed2whiskey\.github\.io\/group-field-theory\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
