@@ -1,0 +1,218 @@
+---
+title: "16: The Yang-Mills Equations"
+author: "Tom Whitehead"
+date: "2026-12-16"
+categories: [ gft, condensate, gauge, matter]
+image: image.png
+title-block-banner: image.png
+title-block-banner-color: white
+---
+
+## Where we left off
+
+Over the last two posts we have been unfreezing our emergent universe one piece at a time. We started from the total effective action of the condensate and a spinor fluctuation riding on top of it, assembled across [posts 12](../EinsteinHilbert/index.qmd#eq-einsteinhilbert), [13](../YangMills/index.qmd#eq-ymaction) and [14](../DiracEquation/index.qmd#eq-dirac-action):
+
+$$
+S_{\mathrm{eff}} = S_{\mathrm{grav}}[e,\omega] + S_{\mathrm{YM}}[e,B,W,G] + S_{\mathrm{D}}[\psi,\bar\psi;\,e,\omega,B,W,G] .
+$$ {#eq-total-action}
+
+In [post 14](../DiracEquation/index.qmd#eq-dirac-equation) we froze the geometry and the gauge fields, nudged the spinor $\bar\psi$, and watched the Dirac equation step out of the de Sitter Casimir. In [post 15](../EinsteinEquations/index.qmd) we turned the tables: we unfroze the $\mathfrak{so}(4,1)$ half of the condensate's [Cartan connection](../Condensate/index.qmd#eq-cartan) — the tetrad $e^i_\mu$ and the spin connection $\omega_\mu{}^{ij}$ — and got the Einstein-Cartan equations, with energy curving spacetime and fermion spin twisting it.
+
+One piece of the Cartan connection has been sitting quietly on the sidelines through both calculations: its internal half, the gauge potentials $B_\mu$, $W^a_\mu$ and $G^A_\mu$ of $\mathrm{U}(1)\times\mathrm{SU}(2)\times\mathrm{SU}(3)$. Unfreezing them will complete this little three-post mini-series on the classical equations of motion, and finish off the story we started in [post 13](../YangMills/index.qmd).
+
+Before we start varying, remember the twist we ran into in [post 13](../YangMills/index.qmd#sec-silent). Gravity earned its action directly from the background condensate $\sigma_0$, because the non-commuting de Sitter translations $[P_i, P_j] = J_{ij}/\ell^2$ left a curvature piece standing even on a neutral, isotropic background. The internal groups have no such coset, and because $\sigma_0$ is completely neutral under hypercharge, weak isospin and colour ($Q\sigma_0 = J_a\sigma_0 = T_A\sigma_0 = 0$), the internal Casimirs left nothing on the background at all. Instead, $S_{\mathrm{YM}}$ was *induced* by summing over the sea of charged quantum fluctuations riding on top of $\sigma_0$. Now let's ask how those induced gauge fields respond when individual charged fluctuations move through them.
+
+## Gravity and torsion step out of the way {#sec-decoupling}
+
+When we nudge the internal potentials $B_\mu$, $W^a_\mu$ and $G^A_\mu$ while holding $e^i_\mu$, $\omega_\mu{}^{ij}$ and $\psi$ fixed, which parts of @eq-total-action actually notice?
+
+Look at $S_{\mathrm{grav}}[e,\omega]$ first. It doesn't notice at all! And the reason is the same structural fact that simplified the torsion equation in [post 15](../EinsteinEquations/index.qmd#sec-connection-variation): right back in [post 1](../ThePlayground/index.qmd#eq-thegroup), we built our group $G = \mathrm{SO}(4,1)\times\mathrm{U}(1)\times\mathrm{SU}(2)\times\mathrm{SU}(3)$ as a *direct product*. Every internal generator commutes with every de Sitter generator. So the gravitational curvature and volume are completely blind to the internal gauge potentials, and $\delta S_{\mathrm{grav}} = 0$ immediately.
+
+What about $S_{\mathrm{YM}}$? Writing out the three Standard Model pieces from [post 13](../YangMills/index.qmd#eq-ymaction) together,
+
+$$
+S_{\mathrm{YM}}[e,B,W,G] = -\int \mathrm{d}^4x\, |e|\left(\frac{1}{4g'^2}\,B_{\mu\nu}B^{\mu\nu} + \frac{1}{4g^2}\,W^a_{\mu\nu}W^{a\,\mu\nu} + \frac{1}{4g_s^2}\,G^A_{\mu\nu}G^{A\,\mu\nu}\right),
+$$ {#eq-sym-explicit}
+
+where $a = 1,2,3$ labels the three weak-isospin directions of $\mathfrak{su}(2)$ and $A = 1,\dots,8$ labels the eight colour directions of $\mathfrak{su}(3)$. Notice how spacetime geometry enters @eq-sym-explicit. Just as we saw in post 15, the field strengths $B_{\mu\nu}$, $W^a_{\mu\nu}$ and $G^A_{\mu\nu}$ are built purely from coordinate derivatives and internal commutators — the spin connection $\omega_\mu{}^{ij}$ never appears inside them. Geometry enters $S_{\mathrm{YM}}$ *solely* through the tetrad $e^i_\mu$, via the [volume element](../VolumeForm/index.qmd#eq-answer) $|e| = \sqrt{|g|}$ and the inverse metrics raising the indices on $B^{\mu\nu}$, $W^{a\,\mu\nu}$ and $G^{A\,\mu\nu}$.
+
+That has an immediate physical payoff. Even deep inside spinning matter, where [post 15](../EinsteinEquations/index.qmd#eq-cartan-torsion) showed that fermion spin twists the frame and switches on torsion, the Yang-Mills action never sees that twist. When we vary @eq-sym-explicit and integrate by parts, only the ordinary, **torsion-free** spacetime derivative $\mathring\nabla_\nu$ (built purely from the metric) ever shows up. Gauge fields neither create torsion nor feel it directly; they only feel the curved metric geometry of $g_{\mu\nu}$.
+
+## Varying the gauge potentials: currents and self-charging fields {#sec-gauge-variation}
+
+That leaves $S_{\mathrm{D}}$ and $S_{\mathrm{YM}}$ playing off against each other. Look at the very different ways the gauge potentials sit inside those two pieces.
+
+*Matter supplies the currents.* In the Dirac action $S_{\mathrm{D}}$ ([post 14](../DiracEquation/index.qmd#eq-dirac-action)), the gauge potentials live inside the spinor's covariant derivative
+
+$$
+D_\mu\psi = \left(\partial_\mu + \frac18\omega_\mu{}^{ij}[\gamma_i,\gamma_j] + iYB_\mu + iW^a_\mu J_a + iG^A_\mu T_A\right)\psi ,
+$$
+
+put there automatically by the [chain rule of post 9](../Derivatives/index.qmd#eq-covariantderivative) when we traded group derivatives for spacetime derivatives. Notice that $B_\mu$, $W^a_\mu$ and $G^A_\mu$ sit here with **no derivatives** acting on them, paired directly with the internal generators $Y$, $J_a$ and $T_A$. Just as nudging $\omega_\mu{}^{ij}$ in post 15 pulled out the fermion's spin density without any integration by parts, nudging the three gauge potentials pulls out the three **charge currents** carried by the fermion:
+
+$$
+J^\mu_Y = \bar\psi\gamma^\mu Y\psi , \qquad J^{a\,\mu}_W = \bar\psi\gamma^\mu J_a\psi , \qquad J^{A\,\mu}_G = \bar\psi\gamma^\mu T_A\psi .
+$$ {#eq-currents}
+
+Each current has a simple physical meaning: its time component ($\mu=0$) is the local density of hypercharge, weak isospin or colour carried by the fermion, and its spatial components ($\mu=1,2,3$) measure how fast that charge is flowing from place to place. (If we also switch on a charged scalar fluctuation $\phi$ from [post 11](../Fluctuations/index.qmd#eq-sfluct), its covariant kinetic term adds a matching scalar current $i\big((D^\mu\phi)^\dagger J_a\phi - \phi^\dagger J_a D^\mu\phi\big)$ alongside @eq-currents — a piece we will need very shortly when we come to the Higgs mechanism.)
+
+*The gauge fields push back — in two very different ways.* Now nudge the potentials inside $S_{\mathrm{YM}}$ (@eq-sym-explicit). Here the potentials sit inside the field strengths, and the difference between a commutative group and a non-commutative one — the rotating-square lesson from the [very first post](../ThePlayground/index.qmd) — steps onto centre stage:
+
+1. **Abelian $\mathrm{U}(1)$ (hypercharge).** Because $\mathfrak{u}(1)$ has a single generator, it commutes with itself: $[Q, Q] = 0$. Its field strength $B_{\mu\nu} = \partial_\mu B_\nu - \partial_\nu B_\mu$ contains derivatives of $B_\mu$ and nothing else. Nudging $B_\mu$ and integrating by parts to move the derivative off $\delta B_\mu$ leaves a purely linear wave operator acting on $B^{\nu\mu}$. Two hypercharge waves can cross straight through one another without scattering: the field responds to charged matter, not to itself.
+2. **Non-abelian $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ (weak and strong forces).** The three weak generators fail to commute, $[J_a, J_b] = i f^{abc} J_c$ (with $f^{abc} = \epsilon^{abc}$ from [post 1](../ThePlayground/index.qmd#eq-su2commutation)), and so do the eight colour generators, $[T_A, T_B] = i f^{ABC} T_C$. As we saw in [post 13](../YangMills/index.qmd#eq-fieldstrength), that non-commutativity adds a quadratic piece to the field strengths:
+   $$
+   W^a_{\mu\nu} = \partial_\mu W^a_\nu - \partial_\nu W^a_\mu - f^{abc} W^b_\mu W^c_\nu , \qquad
+   G^A_{\mu\nu} = \partial_\mu G^A_\nu - \partial_\nu G^A_\mu - f^{ABC} G^B_\mu G^C_\nu .
+   $$
+   Now when we nudge $W^a_\mu$, we hit **two** places at once: the derivative terms $\partial W$, and the commutator term $-f^{abc} W^b_\mu W^c_\nu$ where the gauge field is multiplied by itself! Integrating the derivative term by parts combines neatly with that extra piece into a single gauge-covariant divergence $\mathring D_\nu$, built from the torsion-free spacetime derivative $\mathring\nabla_\nu$ plus the commutator with the gauge potential:
+   $$
+   \mathring D_\nu W^{a\,\nu\mu} = \mathring\nabla_\nu W^{a\,\nu\mu} - f^{abc} W^b_\nu W^{c\,\nu\mu} ,
+   $$
+   and identically for the gluons with $f^{ABC} G^B_\nu G^{C\,\nu\mu}$.
+
+Requiring the total action @eq-total-action to stay unchanged under independent nudges of $B_\mu$, $W^a_\mu$ and $G^A_\mu$ balances the field variations from $S_{\mathrm{YM}}$ against the currents from $S_{\mathrm{D}}$ (checked in the box below):
+
+$$
+\boxed{\;\frac{1}{g'^2}\,\mathring\nabla_\nu B^{\nu\mu} = J^\mu_Y , \qquad \frac{1}{g^2}\,\mathring D_\nu W^{a\,\nu\mu} = J^{a\,\mu}_W , \qquad \frac{1}{g_s^2}\,\mathring D_\nu G^{A\,\nu\mu} = J^{A\,\mu}_G .\;}
+$$ {#eq-yang-mills}
+
+These are the **Maxwell and Yang-Mills equations** in curved spacetime, governing all three internal forces of the Standard Model.
+
+::: {.callout-note collapse="true"}
+## Checking the gauge variation, signs, and why torsion drops out
+
+Take the $\mathrm{SU}(2)$ piece $S_{\mathrm{SU}(2)} = -\frac{1}{4g^2}\int\mathrm{d}^4x\,|e|\,W^a_{\nu\mu}W^{a\,\nu\mu}$ and nudge $W^a_\mu \to W^a_\mu + \delta W^a_\mu$ with $e^i_\mu$, $\omega_\mu{}^{ij}$ and $\psi$ held fixed. (Setting $f^{abc} \to 0$ and $g \to g'$ gives the $\mathrm{U}(1)$ calculation; replacing $f^{abc} \to f^{ABC}$ and $g \to g_s$ gives $\mathrm{SU}(3)$.)
+
+*Varying the field strength.* Expanding $W^a_{\nu\mu} = \partial_\nu W^a_\mu - \partial_\mu W^a_\nu - f^{abc} W^b_\nu W^c_\mu$ to first order in $\delta W$ gives
+
+$$
+\delta W^a_{\nu\mu} = \partial_\nu\delta W^a_\mu - \partial_\mu\delta W^a_\nu - f^{abc}\delta W^b_\nu W^c_\mu - f^{abc} W^b_\nu\delta W^c_\mu .
+$$
+
+In the third term, relabel dummy indices $b\leftrightarrow c$ and use $f^{acb} = -f^{abc}$ to turn $-f^{abc}\delta W^b_\nu W^c_\mu$ into $+f^{abc} W^b_\mu\delta W^c_\nu$. Writing $D^{\mathrm{int}}_\nu X^a = \partial_\nu X^a - f^{abc} W^b_\nu X^c$ for the pure internal gauge derivative (with no spacetime connection inside it), this packages cleanly into
+
+$$
+\delta W^a_{\nu\mu} = D^{\mathrm{int}}_\nu(\delta W^a_\mu) - D^{\mathrm{int}}_\mu(\delta W^a_\nu) .
+$$
+
+Because $W^{a\,\nu\mu} = -W^{a\,\mu\nu}$, contracting both pieces against $-\frac{1}{2g^2} W^{a\,\nu\mu}$ gives the exact same integral, doubling $-\frac{1}{2g^2}$ to $-\frac{1}{g^2}$:
+
+$$
+\delta_W S_{\mathrm{SU}(2)} = -\frac{1}{g^2}\int\mathrm{d}^4x\,|e|\,W^{a\,\nu\mu}\Big(\partial_\nu\delta W^a_\mu - f^{abc} W^b_\nu\delta W^c_\mu\Big) .
+$$
+
+Integrating $\partial_\nu$ by parts (dropping the boundary term) and relabelling $a\leftrightarrow c$ in the second term with $f^{cba} = -f^{abc}$ yields
+
+$$
+\delta_W S_{\mathrm{SU}(2)} = \frac{1}{g^2}\int\mathrm{d}^4x\,\Big(\partial_\nu\big(|e|\,W^{a\,\nu\mu}\big) - |e|\,f^{abc} W^b_\nu W^{c\,\nu\mu}\Big)\delta W^a_\mu .
+$$
+
+*Why torsion never enters.* Look at $\frac{1}{|e|}\partial_\nu\big(|e|\,W^{a\,\nu\mu}\big)$. For the torsion-free Levi-Civita connection $\mathring\Gamma^\rho_{\nu\sigma}$ (which is symmetric in $\nu,\sigma$ and obeys $\partial_\nu|e| = |e|\,\mathring\Gamma^\rho_{\nu\rho}$), we have
+
+$$
+\mathring\nabla_\nu W^{a\,\nu\mu} = \partial_\nu W^{a\,\nu\mu} + \mathring\Gamma^\rho_{\nu\rho} W^{a\,\nu\mu} + \mathring\Gamma^\mu_{\nu\rho} W^{a\,\nu\rho} = \frac{1}{|e|}\partial_\nu\big(|e|\,W^{a\,\nu\mu}\big) ,
+$$
+
+since $\mathring\Gamma^\mu_{\nu\rho} W^{a\,\nu\rho} = 0$ by symmetry vs antisymmetry. Even if you insisted on expanding in [post 14's full torsionful connection](../DiracEquation/index.qmd#eq-torsion) $\Gamma^\rho_{\nu\sigma}$, every torsion contribution cancels algebraically between $\partial_\nu|e| = |e|\,\Gamma^\rho_{\nu\rho}$ and the connection terms on $W^{a\,\nu\mu}$, leaving $\mathring D_\nu W^{a\,\nu\mu}$ untouched.
+
+*Varying $S_{\mathrm{D}}$ and checking Gauss's law.* In $S_{\mathrm{D}} = \int\mathrm{d}^4x\,|e|\,\frac{i}{2}\big(\bar\psi\gamma^\mu D_\mu\psi - (D_\mu\bar\psi)\gamma^\mu\psi\big)$, $D_\mu\psi$ carries $+iW^a_\mu J_a\psi$ while $D_\mu\bar\psi$ carries $-iW^a_\mu\bar\psi J_a$. Since $J_a$ acts on internal indices and commutes with $\gamma^\mu$, varying $W^a_\mu$ gives $\frac{i}{2}(2i\,\bar\psi\gamma^\mu J_a\psi)\,\delta W^a_\mu = -J^{a\,\mu}_W\,\delta W^a_\mu$. Setting $\delta_W S_{\mathrm{SU}(2)} + \delta_W S_{\mathrm{D}} = 0$ produces @eq-yang-mills.
+
+As a quick check on signs in our mostly-plus metric $\eta = \operatorname{diag}(-1,1,1,1)$: using [post 15's electric field](../EinsteinEquations/index.qmd#sec-tetrad-variation) $E_i = B_{0i} = -B_{i0}$, raising both indices gives $B^{i0} = \eta^{ij}\eta^{00}B_{j0} = -B_{i0} = +E_i$. The $\mu=0$ component of $\frac{1}{g'^2}\mathring\nabla_\nu B^{\nu\mu} = J^\mu_Y$ in flat space is therefore
+
+$$
+\frac{1}{g'^2}\,\nabla\cdot\mathbf{E} = J^0_Y = Y\,\bar\psi\gamma^0\psi > 0 \quad (\text{for } Y > 0),
+$$
+
+so a positive charge points $\mathbf{E}$ radially outwards ($\nabla\cdot\mathbf{E} > 0$) and two like charges repel, as they should. $\blacksquare$
+:::
+
+Pause on @eq-yang-mills for a moment, because two deep features of our construction sit right on display.
+
+First, look at where the coupling constants $1/g'^2$, $1/g^2$ and $1/g_s^2$ sit: on the left-hand side, in front of the field strengths, in exact parallel with the $\frac{1}{8\pi G}$ sitting in front of Einstein's equation in [post 15](../EinsteinEquations/index.qmd#eq-einstein)! Why? Because when $B_\mu$, $W^a_\mu$ and $G^A_\mu$ emerged from the condensate's log-derivative $A_\mu = \tilde g^{-1}\partial_\mu\tilde g$ in [post 8](../Condensate/index.qmd#eq-cartan), there were no free coupling constants inside the covariant derivative at all — every generator entered on an equal group-theoretic footing. Instead, [post 13](../YangMills/index.qmd#sec-couplings) generated $1/g^2$ out in front of the field-strength action as a **stiffness** induced by the sea of charged fluctuations: the more charged modes there are, the bigger $1/g^2$ is, and the harder a given current $J^\mu$ has to push to bend the gauge field. (In particle-physics textbooks, one usually absorbs that stiffness by rescaling $W^a_\mu \to g W^a_\mu$, which clears the prefactor on the left and moves a factor of $g$ into $D_\mu$ and onto the current on the right.)
+
+Second, move the non-abelian piece $-f^{abc} W^b_\nu W^{c\,\nu\mu}$ inside $\mathring D_\nu W^{a\,\nu\mu}$ across to the right-hand side of @eq-yang-mills:
+
+$$
+\frac{1}{g^2}\,\mathring\nabla_\nu W^{a\,\nu\mu} = J^{a\,\mu}_W + \frac{1}{g^2}\,f^{abc} W^b_\nu W^{c\,\nu\mu} .
+$$
+
+Even in completely empty space with no fermions anywhere ($J^{a\,\mu}_W = 0$), **weak bosons and gluons act as their own source**! Because the symmetry operations of $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ do not commute, the carriers of those forces carry weak isospin and colour charge themselves — unlike the $\mathrm{U}(1)$ hypercharge field, which is neutral under its own group, and very much like gravity, whose own energy curves spacetime. For $\mathrm{SU}(3)$, this self-charging behaviour has a dramatic quantum consequence: instead of spreading out cleanly like light, gluon field lines pull on one another, causing the strong force to grow stronger with distance rather than weaker and locking quarks and gluons permanently inside protons and neutrons (**confinement**).
+
+## The other half of the equations, and Gauss's law from closure {#sec-bianchi-gauss}
+
+If you compare @eq-yang-mills with Maxwell's equations from an electromagnetism course, you might notice we only seem to have half of them. For $\mathrm{U}(1)$, the four components of $\frac{1}{g'^2}\mathring\nabla_\nu B^{\nu\mu} = J^\mu_Y$ give Gauss's law for electricity ($\mu=0$) and the Ampère-Maxwell law ($\mu=1,2,3$). Where are the other four equations — Faraday's law of induction, and the absence of magnetic monopoles ($\nabla\cdot\mathbf{B}_{\mathrm{mag}} = 0$)?
+
+We didn't have to vary anything to get them: we already had them before we wrote down an action! Remember where $B_\mu$, $W^a_\mu$ and $G^A_\mu$ came from in [post 8](../Condensate/index.qmd#eq-cartan). We didn't postulate field strengths $B_{\mu\nu}$, $W^a_{\mu\nu}$ and $G^A_{\mu\nu}$ out of thin air; they appeared in [posts 9](../Derivatives/index.qmd#sec-waveoperator) and [13](../YangMills/index.qmd#eq-fieldstrength) as the commutators $[D_\mu, D_\nu]$ of a Cartan connection. And the commutator of *any* connection automatically obeys the **Bianchi identity** — a pure algebraic consequence of mixed partial derivatives commuting and the group generators satisfying the Jacobi identity:
+
+$$
+\mathring\nabla_{[\lambda} B_{\mu\nu]} = 0 , \qquad \mathring D_{[\lambda} W^a_{\mu\nu]} = 0 , \qquad \mathring D_{[\lambda} G^A_{\mu\nu]} = 0 .
+$$ {#eq-bianchi}
+
+That hands us Faraday's law and the absence of local magnetic monopoles (along with their non-abelian cousins) completely for free, straight from the group structure.
+
+Now look back at the $\mu=0$ component of our dynamical equation @eq-yang-mills — **Gauss's law**. Notice something peculiar about it. Because $B^{\nu\mu}$, $W^{a\,\nu\mu}$ and $G^{A\,\nu\mu}$ are antisymmetric, setting $\mu=0$ forces the derivative index $\nu$ to be purely *spatial* ($\nu = 1,2,3$; the $\nu=0$ term vanishes identically). That means the $\mu=0$ equations contain no second time derivatives at all! Rather than telling a wave how to evolve into the future, they enforce a rule at each single instant of time: the total electric, weak or colour flux leaving any region must match the charge sitting inside it, and in empty space every flux line must close with zero net divergence ($\nabla\cdot\mathbf{E} = 0$).
+
+Where have we seen "fluxes summing to zero" before? Right back in [post 4](../Fields/index.qmd#eq-closure)! When we required our group field $\phi(g_1,g_2,g_3,g_4)$ to be unchanged under a simultaneous group rotation of all four faces of a quantum tetrahedron, it forced the Lie algebra fluxes across the four faces to balance: $\sum_{i=1}^4 X_i = 0$, stitched together in representation space by [post 5's intertwiners](../PeterWeyl/index.qmd#eq-intertwiner). What was discrete flux closure on a single Planck-scale tetrahedron has resurfaced, on the macroscopic condensate, as Gauss's law!
+
+## Symmetry ties off the loose ends {#sec-symmetries}
+
+Just as in [post 15](../EinsteinEquations/index.qmd#sec-symmetries), there is one crucial consistency check left to run. What happens if we take another covariant divergence $\mathring D_\mu$ of both sides of @eq-yang-mills?
+
+On the left-hand side, because $B^{\nu\mu}$ is antisymmetric, differentiating twice in symmetric order gives zero for $\mathrm{U}(1)$ automatically: $\mathring\nabla_\mu\mathring\nabla_\nu B^{\nu\mu} = 0$. Remarkably, the exact same thing happens for the non-abelian equations too: $\mathring D_\mu \mathring D_\nu W^{a\,\nu\mu} = 0$ and $\mathring D_\mu \mathring D_\nu G^{A\,\nu\mu} = 0$ identically! That means @eq-yang-mills only makes sense if the matter currents on the right-hand side satisfy **current conservation**:
+
+$$
+\mathring\nabla_\mu J^\mu_Y = 0 , \qquad \mathring D_\mu J^{a\,\mu}_W = 0 , \qquad \mathring D_\mu J^{A\,\mu}_G = 0 .
+$$ {#eq-current-conservation}
+
+Do they? Yes — and we don't have to add a single new assumption to make it happen. Back in [post 9](../Derivatives/index.qmd#sec-whytetrad), we saw that multiplying the condensate's reference configuration $\tilde g(x)$ on the right by an $x$-dependent element of the internal subgroup $\mathrm{U}(1)\times\mathrm{SU}(2)\times\mathrm{SU}(3)$ merely redescribes the internal phases and axes at each point: it is pure gauge convention, leaving $S_{\mathrm{eff}}$ unchanged. Because $S_{\mathrm{YM}}$ is invariant on its own, $S_{\mathrm{D}}$ must be too, and that invariance locks the divergence of the currents @eq-currents directly to [post 14's Dirac equation](../DiracEquation/index.qmd#eq-dirac-equation). Whenever the spinor obeys its Dirac equation, @eq-current-conservation holds **automatically**!
+
+Even better, look at how @eq-current-conservation completes a quiet handshake with torsion from post 14 (verified explicitly in the box below). Remember that in [post 14](../DiracEquation/index.qmd#eq-dirac-equation), keeping the Dirac action real in a twisting frame added an extra trace of torsion, $-\tfrac12 T_\mu$, to the Dirac equation. When we take the torsion-free divergence $\mathring D_\mu J^{a\,\mu}_W$, differentiating the volume element $|e|$ in a twisting background spits out a torsion trace of its own — and those two torsion traces cancel each other to the last sign! And notice the physical difference between the abelian and non-abelian laws in @eq-current-conservation:
+
+- For $\mathrm{U}(1)$, $\mathring\nabla_\mu J^\mu_Y = 0$ is an ordinary divergence, so the total hypercharge carried by the fermions alone is conserved.
+- For $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$, $\mathring D_\mu J^{a\,\mu}_W = 0$ contains the gauge commutator $-f^{abc} W^b_\mu J^{c\,\mu}_W$: a fermion can flip its weak isospin or colour by handing that charge over to a $W$ boson or a gluon! Neither matter nor the gauge field conserves the charge by itself; they conserve it *together*.
+
+::: {.callout-note collapse="true"}
+## Checking $\mathring D_\mu\mathring D_\nu W^{a\,\nu\mu} \equiv 0$ and current conservation with torsion
+
+*Left-hand side.* Recall from the previous box that for any adjoint vector $V^{a\,\mu}$, the torsion-free covariant divergence can be written without any Christoffel symbols as $\mathring D_\mu V^{a\,\mu} = \frac{1}{|e|} D^{\mathrm{int}}_\mu\big(|e|\,V^{a\,\mu}\big)$, where $D^{\mathrm{int}}_\mu X^a = \partial_\mu X^a - f^{abc} W^b_\mu X^c$. Applying this twice to $W^{a\,\nu\mu}$, the intermediate factors of $|e|$ cancel:
+
+$$
+\mathring D_\mu\mathring D_\nu W^{a\,\nu\mu} = \frac{1}{|e|} D^{\mathrm{int}}_\mu D^{\mathrm{int}}_\nu\big(|e|\,W^{a\,\nu\mu}\big) = \frac{1}{2|e|}\big[D^{\mathrm{int}}_\mu, D^{\mathrm{int}}_\nu\big]\big(|e|\,W^{a\,\nu\mu}\big) ,
+$$
+
+using the antisymmetry of $W^{a\,\nu\mu}$ in $(\nu,\mu)$. Because $D^{\mathrm{int}}_\mu$ contains only $\partial_\mu$ and the internal generator, its commutator is purely internal: $\big[D^{\mathrm{int}}_\mu, D^{\mathrm{int}}_\nu\big] X^a = -f^{abc} W^b_{\mu\nu} X^c$. That leaves
+
+$$
+\mathring D_\mu\mathring D_\nu W^{a\,\nu\mu} = -\frac12 f^{abc} W^b_{\mu\nu} W^{c\,\nu\mu} = \frac12 f^{abc} W^b_{\mu\nu} W^{c\,\mu\nu} = 0 ,
+$$
+
+since $W^b_{\mu\nu} W^{c\,\mu\nu}$ is symmetric under $b\leftrightarrow c$ while $f^{abc}$ is antisymmetric.
+
+*Right-hand side (with torsion).* Write $J^{a\,\mu}_W = e^\mu_k\,\bar\psi\gamma^k J_a\psi$, so that $|e|\,J^{a\,\mu}_W$ is a Lorentz scalar carrying only the adjoint $\mathrm{SU}(2)$ index $a$. Expanding $D^{\mathrm{int}}_\mu\big(|e|\,e^\mu_k\,\bar\psi\gamma^k J_a\psi\big)$ with the full spin-and-gauge covariant derivative $D_\mu$ of [post 14](../DiracEquation/index.qmd#eq-spin-derivative), the spin connection terms cancel between $e^\mu_k$ and $\bar\psi\gamma^k\psi$, the $\mathrm{U}(1)$ and $\mathrm{SU}(3)$ pieces cancel between $\bar\psi$ and $\psi$, and the $\mathrm{SU}(2)$ commutator $[J_b, J_a] = -if^{abc}J_c$ reproduces the $-f^{abc} W^b_\mu$ inside $D^{\mathrm{int}}_\mu$. Using [post 15's identity](../EinsteinEquations/index.qmd#sec-connection-variation) $D_\mu(|e|\,e^\mu_k) = -|e|\,T_\mu e^\mu_k$ and splitting $-T_\mu = -\tfrac12 T_\mu - \tfrac12 T_\mu$ across the two spinor terms gives
+
+$$
+\mathring D_\mu J^{a\,\mu}_W = \Big[\big(D_\mu\bar\psi + \tfrac12 T_\mu\bar\psi\big)\gamma^\mu\Big] J_a\psi + \bar\psi J_a \Big[\gamma^\mu\big(D_\mu - \tfrac12 T_\mu\big)\psi\Big] = 0 ,
+$$
+
+where in the second term we swapped $J_a$ past $\gamma^\mu$ (they act on different spaces and commute) so that [post 14's torsionful Dirac equation](../DiracEquation/index.qmd#eq-dirac-equation) $i\gamma^\mu(D_\mu - \tfrac12 T_\mu)\psi = 0$ and its conjugate kill both brackets identically. $\blacksquare$
+:::
+
+## Observations
+
+**Every piece of the Cartan connection has now spoken.** Across posts 14, 15 and 16, every generator of $G = \mathrm{SO}(4,1)\times\mathrm{U}(1)\times\mathrm{SU}(2)\times\mathrm{SU}(3)$ has taken its turn:
+
+- Varying the spinor fluctuation $\bar\psi$ gave the **Dirac equation** ([post 14](../DiracEquation/index.qmd#eq-dirac-equation)).
+- Varying the four de Sitter translations $e^i_\mu$ paired spacetime curvature with the **energy-momentum tensor** $T_{\mu\nu}$, and varying the six Lorentz rotations $\omega_\mu{}^{ij}$ paired spacetime torsion with the **spin density** $S^\rho{}_{\mu\nu}$ ([post 15](../EinsteinEquations/index.qmd)).
+- Varying the twelve internal gauge potentials $B_\mu$, $W^a_\mu$ and $G^A_\mu$ paired the induced gauge field strengths with the **hypercharge, weak-isospin and colour currents** (@eq-yang-mills).
+
+**Non-commutativity makes forces charge themselves.** The entire structural difference between linear electromagnetism-like waves and non-linear Yang-Mills fields goes straight back to [post 1](../ThePlayground/index.qmd): $[Q,Q]=0$ leaves hypercharge neutral and non-interacting on its own, whereas $[J_a,J_b] \neq 0$ and $[T_A,T_B] \neq 0$ endow weak bosons and gluons with their own charge, making them source themselves even in empty space.
+
+**Discrete closure becomes Gauss's law.** Requiring each quantum tetrahedron to be invariant under group rotations forced the fluxes across its four faces to sum to zero in [post 4](../Fields/index.qmd#eq-closure). In the classical limit, that local gauge invariance reappears as the $\mu=0$ constraint of @eq-yang-mills — Gauss's law — together with the automatic conservation of charge @eq-current-conservation, even in the presence of torsion.
+
+## What comes next
+
+Step back and compare the classical universe we have derived in posts 14–16 with the universe we actually live in. Gravity curves and twists spacetime; Dirac fermions feel minimal coupling to gravity and all three Standard Model gauge groups; gluons carry colour and self-interact via $\mathrm{SU}(3)$ Yang-Mills equations. Yet in the electroweak sector, one huge discrepancy stares right back at us.
+
+Look at @eq-yang-mills for $B_\mu$ and $W^a_\mu$: there is **no mass term** anywhere! All four electroweak gauge bosons propagate at the speed of light as massless, long-range $1/r^2$ forces, and back in [post 14](../DiracEquation/index.qmd) we gave our example spinor's left- and right-handed parts identical gauge charges. In the real world, only one combination of $B_\mu$ and $W^3_\mu$ — the photon of electromagnetism — stays massless, while $W^\pm$ and $Z^0$ are heavy, shrinking the weak force to sub-nuclear range, and left- and right-handed fermions carry different electroweak charges that forbid bare fermion masses too.
+
+Why did our $W$ and $B$ bosons come out massless? For the exact reason we flagged in [post 13](../YangMills/index.qmd#eq-singlet): our geometric condensate $\sigma_0$ is completely neutral under the internal groups, so the covariant derivatives in $|D_\mu\sigma_0|^2$ dropped the gauge potentials on the floor. Next time we will see what happens when an internally charged scalar fluctuation condenses *on top of* the geometric condensate — waking up those silent internal Casimir terms, picking out a direction in electroweak space, and giving the $W^\pm$, $Z^0$ and chiral fermions their masses through the **Higgs mechanism**, powered by the [quintic interaction vertex we set aside in post 6](../StartingTheAction/index.qmd).

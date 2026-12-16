@@ -1,0 +1,219 @@
+---
+title: "15: Einstein's Equations"
+author: "Tom Whitehead"
+date: "2026-12-16"
+categories: [ gft, condensate, gravity, geometry, matter]
+image: image.png
+title-block-banner: image.png
+title-block-banner-color: white
+---
+
+## Where we left off
+
+In the [last post](../DiracEquation/index.qmd) we followed a single spinor fluctuation moving through the condensate, holding the geometry and the gauge fields still while the spinor responded to them. Now let's turn the question around: how does the geometry respond to the matter and gauge fields riding on top of it?
+
+Everything we need is already in front of us. Over the last four posts, starting from the [split between background and fluctuations in post 11](../Fluctuations/index.qmd#eq-splitaction), we unpacked the effective action of the condensate piece by piece:
+
+- the gravitational action $S_{\mathrm{grav}}[e,\omega]$ from the $\mathfrak{so}(4,1)$ Casimirs acting on the background ([post 12](../EinsteinHilbert/index.qmd#eq-einsteinhilbert));
+- the Yang-Mills actions $S_{\mathrm{YM}}[e,B,W,G]$ induced by summing over charged fluctuations ([post 13](../YangMills/index.qmd#eq-ymaction));
+- and the Dirac action $S_{\mathrm{D}}[\psi,\bar\psi;\,e,\omega,B,W,G]$ for a spinor fluctuation ([post 14](../DiracEquation/index.qmd#eq-dirac-action)).
+
+Together they make up the effective action
+
+$$
+S_{\mathrm{eff}} = S_{\mathrm{grav}}[e,\omega] + S_{\mathrm{YM}}[e,B,W,G] + S_{\mathrm{D}}[\psi,\bar\psi;\,e,\omega,B,W,G] .
+$$ {#eq-total-action}
+
+Why should varying this action give the equations of gravity? Because of what $S_{\mathrm{eff}}$ actually is. Back in [post 8](../Condensate/index.qmd#eq-effaction), we built the classical limit by placing a huge number of quantum tetrahedra into a single coherent condensate state $\ket{\sigma}$, and found that the expectation value of the microscopic GFT action in that state is simply $S_{\mathrm{eff}}[\sigma] = S_{\mathrm{GFT}}[\sigma]$. Just like any other physical system, the condensate settles into a configuration where small nudges leave the action unchanged: $\delta S_{\mathrm{eff}} = 0$.
+
+In post 14 we nudged the spinor fluctuation $\bar\psi$ while keeping the background frozen, and out came the Dirac equation. Now we unfreeze the gravitational background and nudge that instead, leaving the internal gauge potentials $B_\mu$, $W^a_\mu$ and $G^A_\mu$ for their own post.
+
+## Two gravitational fields, forced by $\mathrm{SO}(4,1)$ {#sec-two-fields}
+
+Before we nudge the geometry, we have to be clear about what the gravitational variables actually are.
+
+In textbook general relativity, you start by postulating a metric $g_{\mu\nu}$, assume from the outset that the local frame never twists as you carry it from point to point (zero torsion), and compute the connection from the derivatives of the metric. Sometimes people instead choose to treat the tetrad and the spin connection as independent variables as a mathematical shortcut, varying both and finding in empty space that they tie themselves together anyway. Either way, in ordinary relativity that choice belongs to the physicist.
+
+Here the group made the choice for us. When we extracted the classical fields from the slowly varying condensate in [posts 8](../Condensate/index.qmd#eq-cartan) and [9](../Derivatives/index.qmd#sec-whytetrad), they emerged as components of a single Cartan connection along the generators of $\mathfrak{so}(4,1)$. And $\mathfrak{so}(4,1)$ has ten independent generators, split cleanly into two pieces:
+
+- four de Sitter translations $P_i$, whose coefficients are the **tetrad** $e^i_\mu$;
+- six Lorentz rotations $J_{ij}$, whose coefficients are the **spin connection** $\omega_\mu{}^{ij}$.
+
+Neither of these was built out of the other. They sit on linearly independent generators of the group, so they are independent parameters of the condensate. Asking the condensate to sit at a stationary point of $S_{\mathrm{eff}}$ therefore *requires* us to vary $e^i_\mu$ and $\omega_\mu{}^{ij}$ separately, giving two sets of gravitational equations rather than one.
+
+Let's also check what sits inside $S_{\mathrm{grav}}[e,\omega]$ before we start varying. In [post 12](../EinsteinHilbert/index.qmd#eq-assembled), the de Sitter Casimirs and the mass term assembled three pieces: the Einstein-Hilbert curvature, the cosmological constant, and the curvature-squared Gauss-Bonnet term $\lambda_4\int\varepsilon_{ijkl}\,R^{ij}\wedge R^{kl}$ from the quartic Casimir. Post 12 noted that the Gauss-Bonnet piece is topological and drops out of the equations of motion. Keeping torsion doesn't change that:
+
+- $R^{ij} = \mathrm{d}\omega^{ij} + \omega^i{}_m\wedge\omega^{mj}$ is built purely from the spin connection $\omega^{ij}$, with no tetrad anywhere inside it, so nudging $e^i_\mu$ gives zero immediately.
+- When we nudge $\omega^{ij}$ instead, the change in $R^{ij}$ is a covariant derivative of $\delta\omega^{ij}$. Pulling that derivative off $\delta\omega^{ij}$ hits the other factor of $R^{kl}$, and the curvature of *any* connection satisfies the Bianchi identity $\mathrm{D}_\omega R^{kl} = 0$ — an algebraic consequence of how derivatives and commutators of $\omega$ fit together, whether torsion vanishes or not. That turns the whole variation into a boundary term, leaving nothing in the interior.
+
+So $\lambda_4$ still drops out of both variations completely. Writing $|e| = \det(e^i_\mu) = \sqrt{|g|}$ for the [volume element from post 10](../VolumeForm/index.qmd#eq-answer) (with positive orientation chosen) and expressing the scalar curvature through the inverse tetrads as $R(e,\omega) = e^\rho_i e^\sigma_j R_{\rho\sigma}{}^{ij}(\omega)$, the gravitational action we have to vary is simply
+
+$$
+S_{\mathrm{grav}}[e,\omega] = \frac{1}{16\pi G}\int \mathrm{d}^4x\, |e|\, \Big( e^\rho_i e^\sigma_j R_{\rho\sigma}{}^{ij}(\omega) - 2\Lambda \Big) .
+$$ {#eq-sgrav-first-order}
+
+## Varying the tetrad: energy curves spacetime {#sec-tetrad-variation}
+
+Let's nudge the tetrad $e^k_\mu$ first, holding the spin connection $\omega_\mu{}^{ij}$ fixed.
+
+Right away, keeping $e$ and $\omega$ separate pays a huge dividend. In textbook general relativity, varying the metric inside $\int\sqrt{|g|}\,R$ is hard work: the curvature itself is built from second derivatives of the metric, so you have to vary the connection and integrate derivatives by parts twice. Look at @eq-sgrav-first-order instead. Because $R_{\rho\sigma}{}^{ij}(\omega)$ lives entirely in the Lorentz part of the group, it does not contain the tetrad at all! When we hold $\omega$ fixed and nudge $e^k_\mu$, the curvature sits completely still. There are no derivatives of $\delta e^k_\mu$ anywhere, and no integrations by parts to do.
+
+The tetrad enters $S_{\mathrm{grav}}$ algebraically, in just the two places we previously derived from the group:
+
+1. **The volume element $|e| = \sqrt{|g|}$**, which came in [post 10](../VolumeForm/index.qmd#eq-answer) as the Jacobian translating the group's Haar measure to coordinates. Stretching the tetrad stretches the volume of a coordinate box, and varying $|e|$ pulls down the whole bracket $(R - 2\Lambda)$ multiplied by the metric: this supplies the $-\tfrac12 g_{\mu\nu} R + \Lambda g_{\mu\nu}$ part of Einstein's equation.
+2. **The two inverse tetrads $e^\rho_i e^\sigma_j$**, which came in [post 9](../Derivatives/index.qmd#sec-fourdimensions) as the bridge converting frame indices into coordinate directions. Nudging the tetrad shifts how the Lorentz curvature $R_{\rho\sigma}{}^{ij}$ is projected onto spacetime, pulling down the Ricci tensor $R_{\mu\nu}$.
+
+Now look at the other two pieces of @eq-total-action, $S_{\mathrm{YM}}$ and $S_{\mathrm{D}}$. Where does the tetrad sit in them? In the exact same two places! Neither the Yang-Mills field strengths ([post 13](../YangMills/index.qmd#eq-fieldstrength)) nor the spinor's covariant derivative $D_\nu\psi$ ([post 14](../DiracEquation/index.qmd#eq-spin-derivative)) contain the tetrad. It enters $S_{\mathrm{YM}}$ only through the volume element $|e|$ and the inverse tetrads inside $g^{\mu\rho}g^{\nu\sigma}$, and it enters $S_{\mathrm{D}}$ only through $|e|$ and the single inverse tetrad in $\gamma^\nu = e^\nu_k\gamma^k$.
+
+Collecting how those matter and gauge actions respond to a small nudge of the tetrad defines their **energy-momentum tensor** $T_{\mu\nu}$, split across the gauge fields and the spinor. Requiring the total variation $\delta_e S_{\mathrm{eff}} = 0$ sets the gravitational response equal to the matter response (the box below checks the algebra and the index order):
+
+$$
+\boxed{\;\frac{1}{8\pi G}\left(R_{\mu\nu} - \frac12 g_{\mu\nu}R + \Lambda g_{\mu\nu}\right) = T_{\mu\nu}, \qquad T_{\mu\nu} = T^{\mathrm{YM}}_{\mu\nu} + T^{\mathrm{D}}_{\mu\nu} .\;}
+$$ {#eq-einstein}
+
+::: {.callout-note collapse="true"}
+## Checking the tetrad variation and index order
+
+Because torsion is still in play, $R_{\mu\nu}$ needn't equal $R_{\nu\mu}$, so let's keep careful track of the order of every index.
+
+Two matrix rules handle any nudge $e^k_\mu \to e^k_\mu + \delta e^k_\mu$. Differentiating $e^\rho_i e^i_\mu = \delta^\rho_\mu$ gives $(\delta e^\rho_i) e^i_\mu + e^\rho_i \delta e^i_\mu = 0$, and multiplying by $e^\mu_k$ isolates $\delta e^\rho_i$. Meanwhile, the variation of a determinant is the determinant times the trace against the inverse matrix:
+
+$$
+\delta e^\rho_i = -\,e^\rho_k\, e^\mu_i\, \delta e^k_\mu , \qquad \delta |e| = |e|\, e^\mu_k\, \delta e^k_\mu .
+$$
+
+*Varying $S_{\mathrm{grav}}$.* In $e^\rho_i e^\sigma_j R_{\rho\sigma}{}^{ij}$, swapping $(\rho,i)\leftrightarrow(\sigma,j)$ flips the sign of $\rho\sigma$ and flips the sign of $ij$, leaving the product unchanged. So nudging $e^\rho_i$ and nudging $e^\sigma_j$ give the same result:
+
+$$
+\frac{1}{|e|}\frac{\delta S_{\mathrm{grav}}}{\delta e^k_\mu}
+= \frac{1}{16\pi G}\Big( -2\, e^\rho_k e^\mu_i e^\sigma_j R_{\rho\sigma}{}^{ij} + e^\mu_k (R - 2\Lambda) \Big) .
+$$
+
+To convert the free indices $(k,\mu)$ into two coordinate indices $(\lambda,\nu)$, multiply by $-g_{\lambda\mu} e^k_\nu$. Using $e^k_\nu e^\rho_k = \delta^\rho_\nu$ and $g_{\lambda\mu} e^\mu_i = \eta_{im} e^m_\lambda = e_{\lambda i}$, the first term becomes $\frac{1}{8\pi G}\, e_{\lambda i} e^\sigma_j R_{\nu\sigma}{}^{ij}$. Swapping both antisymmetric index pairs ($R_{\nu\sigma}{}^{ij} = R_{\sigma\nu}{}^{ji}$) turns this into $\frac{1}{8\pi G}\, e^\sigma_j e_{\lambda i} R_{\sigma\nu}{}^{ji} = \frac{1}{8\pi G}\, R_{\lambda\nu}$, matching [post 14's curvature convention](../DiracEquation/index.qmd#eq-lichnerowicz) $R_{\lambda\nu} = R^\sigma{}_{\lambda\sigma\nu} = e^\sigma_j e_{\lambda i} R_{\sigma\nu}{}^{ji}$. The second term gives $-\frac{1}{16\pi G}\,g_{\lambda\nu}(R - 2\Lambda)$, producing the left-hand side of @eq-einstein with $(\lambda,\nu)$ relabelled to $(\mu,\nu)$.
+
+*Varying $S_{\mathrm{YM}}$.* With $\delta_e S_{\mathrm{grav}} + \delta_e S_{\mathrm{YM}} + \delta_e S_{\mathrm{D}} = 0$, the right-hand side is $+g_{\lambda\mu} e^k_\nu \frac{1}{|e|}\frac{\delta}{\delta e^k_\mu}$ acting on $S_{\mathrm{YM}} + S_{\mathrm{D}}$. For the hypercharge piece $S_{\mathrm{U(1)}} = -\frac{1}{4g'^2}\int\mathrm{d}^4x\,|e|\,\eta^{ij}\eta^{mn} e^\alpha_i e^\rho_j e^\beta_m e^\sigma_n B_{\alpha\beta} B_{\rho\sigma}$, all four inverse tetrads enter symmetrically, giving $+\frac{1}{g'^2} e^\alpha_k B_{\alpha\beta} B^{\mu\beta}$, while $\delta|e|$ gives $-\frac{1}{4g'^2} e^\mu_k B_{\alpha\beta} B^{\alpha\beta}$. Contracting with $+g_{\lambda\mu} e^k_\nu$ (and adding the weak and colour pieces identically) yields the symmetric gauge energy-momentum tensor
+
+$$
+T^{\mathrm{YM}}_{\lambda\nu}
+= \frac{1}{g'^2}\!\left(B_{\nu\beta} B_\lambda{}^\beta - \frac14 g_{\lambda\nu} B_{\alpha\beta} B^{\alpha\beta}\right)
++ \frac{1}{g^2}\!\left(W^a_{\nu\beta} W^a{}_\lambda{}^\beta - \frac14 g_{\lambda\nu} W^a_{\alpha\beta} W^{a\,\alpha\beta}\right)
++ \frac{1}{g_s^2}\!\left(G^A_{\nu\beta} G^A{}_\lambda{}^\beta - \frac14 g_{\lambda\nu} G^A_{\alpha\beta} G^{A\,\alpha\beta}\right) .
+$$
+
+*Varying $S_{\mathrm{D}}$.* In [post 14's Dirac action](../DiracEquation/index.qmd#eq-dirac-action), $S_{\mathrm{D}} = \int\mathrm{d}^4x\,|e|\,\frac{i}{2}\,e^\alpha_m\big(\bar\psi\gamma^m D_\alpha\psi - (D_\alpha\bar\psi)\gamma^m\psi\big)$, notice first that when $\psi$ solves [post 14's Dirac equation](../DiracEquation/index.qmd#eq-dirac-equation) $i\gamma^\alpha(D_\alpha - \tfrac12 T_\alpha)\psi = 0$ and $\bar\psi$ solves its conjugate $-i(D_\alpha\bar\psi + \tfrac12 T_\alpha\bar\psi)\gamma^\alpha = 0$, the integrand itself vanishes, because the two $\tfrac12 T_\alpha$ contributions cancel. So $\delta|e|$ contributes nothing, and varying the lone inverse tetrad $e^\alpha_m$ leaves (using $g_{\lambda\mu} e^\mu_m \gamma^m = \gamma_\lambda$)
+
+$$
+T^{\mathrm{D}}_{\lambda\nu} = -\frac{i}{2}\Big(\bar\psi\,\gamma_\lambda D_\nu\psi - (D_\nu\bar\psi)\,\gamma_\lambda\psi\Big) .
+$$
+
+As a quick check on signs in our mostly-plus metric $\eta = \operatorname{diag}(-1,1,1,1)$: lowering the time index flips the sign on $\gamma_0 = -\gamma^0$, so a positive-frequency wave $\psi \sim e^{-iEt}$ has $T^{\mathrm{D}}_{00} = +E\,\bar\psi\gamma^0\psi > 0$, matching the positive energy density $T^{\mathrm{YM}}_{00} = +\frac{1}{2g'^2}E_x^2 > 0$ of an electric field $B_{01} = E_x$. $\blacksquare$
+:::
+
+At first glance @eq-einstein looks just like Einstein's field equation with a cosmological constant. Look a little closer, though, and two surprises jump out.
+
+First, neither side has to be symmetric when we swap $\mu$ and $\nu$! On the left, because we haven't assumed the torsion vanishes, the Ricci tensor $R_{\mu\nu}$ carries an antisymmetric piece $R_{[\mu\nu]}$ — we already ran into it when squaring the Dirac operator in [post 14](../DiracEquation/index.qmd#eq-lichnerowicz). On the right, the Yang-Mills piece $T^{\mathrm{YM}}_{\mu\nu}$ is symmetric, but the Dirac spinor's piece $T^{\mathrm{D}}_{\mu\nu}$ is *not*: one index sits on a gamma matrix $\gamma_\mu$, while the other sits on the derivative $D_\nu$, and there is no reason for $\gamma_\mu D_\nu$ to equal $\gamma_\nu D_\mu$. In textbook general relativity, where the left-hand side is symmetric by decree, you have to doctor the spinor's energy-momentum tensor by hand to symmetrise it. Here we haven't touched it, and both sides come out asymmetric.
+
+Second, we still don't know what the torsion sitting inside $R_{\mu\nu}$ and $D_\nu$ actually *is*! Varying the four translation directions $e^k_\mu$ gave us Einstein's equation, but it left the six Lorentz directions $\omega_\mu{}^{ij}$ completely undetermined. To find out what fixes the torsion — and whether those two antisymmetric parts actually agree — we need the other half of $\mathfrak{so}(4,1)$.
+
+## Varying the spin connection: spin twists spacetime {#sec-connection-variation}
+
+Now let's hold the tetrad $e^k_\mu$ fixed and nudge the spin connection $\omega_\nu{}^{ij}$, taking the three pieces of @eq-total-action one at a time.
+
+*Gravity.* In $S_{\mathrm{grav}}$ (@eq-sgrav-first-order), the spin connection sits inside $R_{\rho\sigma}{}^{ij}(\omega)$ with a single derivative acting on it. Nudging $\omega$ produces a derivative of $\delta\omega$, and integrating by parts moves that derivative off $\delta\omega$ and onto the tetrads multiplying it. Differentiating the tetrad with the spin connection measures how much the frame fails to close when we step along two directions in opposite orders — and as we saw in [post 14](../DiracEquation/index.qmd#eq-torsion), that gap is precisely the **torsion**, $T^k = \mathrm{d}e^k + \omega^k{}_m\wedge e^m$.
+
+*Gauge fields.* What does $S_{\mathrm{YM}}$ contribute when we nudge $\omega_\nu{}^{ij}$? Nothing at all! And the reason goes straight back to [post 1](../ThePlayground/index.qmd#eq-thegroup): our full group $G = \mathrm{SO}(4,1)\times\mathrm{U}(1)\times\mathrm{SU}(2)\times\mathrm{SU}(3)$ is a *direct product*. Every internal generator commutes with every Lorentz generator. When we built the internal field strengths $B_{\mu\nu}$, $W^a_{\mu\nu}$ and $G^A_{\mu\nu}$ from the commutator of covariant derivatives in [post 13](../YangMills/index.qmd#eq-fieldstrength), the spin connection never entered them. Gauge fields feel the tetrad through the metric, so their energy curves spacetime, but they do not feel the spin connection and they source **zero** torsion.
+
+*The Dirac spinor.* That leaves $S_{\mathrm{D}}$. Look back at the spinor's covariant derivative from [post 14](../DiracEquation/index.qmd#eq-spin-derivative):
+
+$$
+D_\nu\psi = \left(\partial_\nu + \frac18\,\omega_\nu{}^{ij}[\gamma_i,\gamma_j] + iYB_\nu + iW^a_\nu J_a + iG^A_\nu T_A\right)\psi .
+$$
+
+Notice that $\omega_\nu{}^{ij}$ sits right there with **no derivatives** acting on it, paired directly with the spinor's Lorentz generators $\tfrac14[\gamma_i,\gamma_j]$. Nudging $\omega_\nu{}^{ij}$ therefore pulls out no derivatives at all — just the **spin density** $S^\nu{}_{ij}$ carried by the fermion at each point.
+
+Setting the total $\omega$-variation to zero balances the torsion from $S_{\mathrm{grav}}$ against the spin density from $S_{\mathrm{D}}$ (derived in the box below, with frame indices converted to coordinate indices):
+
+$$
+\boxed{\;T^\rho{}_{\mu\nu} + \delta^\rho_\nu T_\mu - \delta^\rho_\mu T_\nu = 8\pi G\, S^\rho{}_{\mu\nu}, \qquad S^\rho{}_{\mu\nu} = -\frac{i}{8}\,\bar\psi\big\{\gamma^\rho,\,[\gamma_\mu,\gamma_\nu]\big\}\psi .\;}
+$$ {#eq-cartan-torsion}
+
+Together, @eq-einstein and @eq-cartan-torsion are the **Einstein-Cartan equations**: Einstein's equations with torsion, emerging directly from the two halves of $\mathfrak{so}(4,1)$.
+
+For our Dirac spinor, @eq-cartan-torsion simplifies even further. Because of the Clifford relation $\{\gamma^\rho,\gamma^\mu\} = 2g^{\rho\mu}$ from [post 14](../DiracEquation/index.qmd#eq-clifford), the combination $\{\gamma_\rho,[\gamma_\mu,\gamma_\nu]\}$ changes sign whenever *any* two of its three indices are swapped: it is totally antisymmetric, built from the three-gamma product $\gamma_{[\rho}\gamma_\mu\gamma_{\nu]}$. That means any trace of $S^\rho{}_{\mu\nu}$ vanishes outright. Taking the trace of @eq-cartan-torsion therefore forces the torsion trace $T_\mu = 0$, and collapses @eq-cartan-torsion to the clean proportionality
+
+$$
+T_{\rho\mu\nu} = 8\pi G\, S_{\rho\mu\nu} = -4\pi i G\,\bar\psi\,\gamma_{[\rho}\gamma_\mu\gamma_{\nu]}\,\psi .
+$$ {#eq-dirac-torsion}
+
+::: {.callout-note collapse="true"}
+## Deriving the torsion equation and its trace
+
+Hold $e^k_\mu$ fixed and nudge $\omega_\nu{}^{ij} \to \omega_\nu{}^{ij} + \delta\omega_\nu{}^{ij}$.
+
+*Varying $S_{\mathrm{grav}}$.* In $R_{\mu\nu}{}^{ij} = \partial_\mu\omega_\nu{}^{ij} - \partial_\nu\omega_\mu{}^{ij} + \omega_\mu{}^i{}_k\omega_\nu{}^{kj} - \omega_\nu{}^i{}_k\omega_\mu{}^{kj}$, collecting the terms linear in $\delta\omega$ gives
+
+$$
+\delta_\omega R_{\mu\nu}{}^{ij} = D_\mu\big(\delta\omega_\nu{}^{ij}\big) - D_\nu\big(\delta\omega_\mu{}^{ij}\big) ,
+$$
+
+where $D_\mu(\delta\omega_\nu{}^{ij}) = \partial_\mu\delta\omega_\nu{}^{ij} + \omega_\mu{}^i{}_k\delta\omega_\nu{}^{kj} + \omega_\mu{}^j{}_k\delta\omega_\nu{}^{ik}$ rotates only the frame indices. Contracted against $e^\mu_i e^\nu_j$, both pieces give the same integral (swap $\mu\leftrightarrow\nu$ and $i\leftrightarrow j$, using $\delta\omega_\mu{}^{ji} = -\delta\omega_\mu{}^{ij}$), doubling $\frac{1}{16\pi G}$ to $\frac{1}{8\pi G}$. Integrating by parts moves $D_\mu$ onto $|e|\,e^\mu_i e^\nu_j$:
+
+$$
+\delta_\omega S_{\mathrm{grav}} = -\frac{1}{8\pi G}\int \mathrm{d}^4x\, D_\mu\big(|e|\,e^\mu_i e^\nu_j\big)\, \delta\omega_\nu{}^{ij} \quad (+\text{ boundary term}) .
+$$
+
+To evaluate that derivative, recall from [post 14](../DiracEquation/index.qmd#eq-torsion) that the coordinate connection $\Gamma^\rho_{\mu\alpha}$ is defined so that the full derivative keeps the tetrad fixed: $D_\mu e^k_\alpha = \Gamma^\rho_{\mu\alpha} e^k_\rho$. That implies $D_\mu e^\alpha_k = -\Gamma^\alpha_{\mu\rho} e^\rho_k$ and $\partial_\mu|e| = |e|\,\Gamma^\alpha_{\mu\alpha}$ (since $\omega_{\mu ik}$ is antisymmetric, its trace vanishes). Expanding with the product rule gives
+
+$$
+\frac{1}{|e|}\,D_\mu\big(|e|\,e^\mu_i e^\nu_j\big)
+= \Gamma^\alpha_{\mu\alpha} e^\mu_i e^\nu_j - \Gamma^\mu_{\mu\rho} e^\rho_i e^\nu_j - \Gamma^\nu_{\mu\rho} e^\mu_i e^\rho_j .
+$$
+
+Relabelling dummy indices in the second term turns the first two into $(\Gamma^\alpha_{\mu\alpha} - \Gamma^\alpha_{\alpha\mu}) e^\mu_i e^\nu_j = -T_\mu e^\mu_i e^\nu_j$, using post 14's trace $T_\mu = T^\alpha{}_{\alpha\mu} = \Gamma^\alpha_{\alpha\mu} - \Gamma^\alpha_{\mu\alpha}$. Because $\delta\omega_\nu{}^{ij}$ is antisymmetric in $(i,j)$, only the $(i,j)$-antisymmetric parts survive: $-T_\mu e^\mu_i e^\nu_j$ becomes $-\tfrac12(T_i e^\nu_j - T_j e^\nu_i)$ (with $T_i = e^\mu_i T_\mu$), and $-\Gamma^\nu_{\mu\rho} e^\mu_i e^\rho_j$ becomes $-\tfrac12(\Gamma^\nu_{\mu\rho} - \Gamma^\nu_{\rho\mu}) e^\mu_i e^\rho_j = -\tfrac12 T^\nu{}_{ij}$. Multiplying by $-\frac{1}{8\pi G}$ gives
+
+$$
+\delta_\omega S_{\mathrm{grav}} = \frac{1}{16\pi G}\int \mathrm{d}^4x\, |e|\, \Big( T^\nu{}_{ij} + e^\nu_j T_i - e^\nu_i T_j \Big)\, \delta\omega_\nu{}^{ij} .
+$$
+
+*Varying $S_{\mathrm{D}}$.* In $S_{\mathrm{D}}$, $D_\nu\psi$ carries $+\tfrac18\omega_\nu{}^{ij}[\gamma_i,\gamma_j]\psi$ while $D_\nu\bar\psi$ carries $-\tfrac18\omega_\nu{}^{ij}\bar\psi[\gamma_i,\gamma_j]$. Varying $\omega_\nu{}^{ij}$ puts the two together into an anticommutator:
+
+$$
+\delta_\omega S_{\mathrm{D}} = \int \mathrm{d}^4x\, |e|\, \frac{i}{16}\,\bar\psi\big\{\gamma^\nu,\,[\gamma_i,\gamma_j]\big\}\psi\; \delta\omega_\nu{}^{ij} .
+$$
+
+Setting $\delta_\omega S_{\mathrm{grav}} + \delta_\omega S_{\mathrm{D}} = 0$ and converting $(i,j)$ to coordinate indices via $e^i_\mu e^j_\sigma$ yields @eq-cartan-torsion.
+
+*Total antisymmetry and the trace.* Using $\{\gamma_k,\gamma_i\} = 2\eta_{ki}$, expand $\{\gamma_k,[\gamma_i,\gamma_j]\} = \gamma_k\gamma_i\gamma_j - \gamma_k\gamma_j\gamma_i + \gamma_i\gamma_j\gamma_k - \gamma_j\gamma_i\gamma_k$. Whenever $k=i$ or $k=j$, the terms cancel in pairs; when $k,i,j$ are all distinct, all three gamma matrices anticommute and add up to $4\gamma_{[k}\gamma_i\gamma_{j]}$. So $S_{\rho\mu\nu} = -\frac{i}{2}\bar\psi\gamma_{[\rho}\gamma_\mu\gamma_{\nu]}\psi$ is totally antisymmetric. Contracting $\rho$ and $\nu$ in @eq-cartan-torsion gives $T^\nu{}_{\mu\nu} + 4T_\mu - T_\mu = 2T_\mu$ on the left and $8\pi G\,g^{\rho\nu}S_{\rho\mu\nu} = 0$ on the right, so $T_\mu = 0$ and @eq-cartan-torsion reduces to @eq-dirac-torsion. $\blacksquare$
+:::
+
+Pause on @eq-cartan-torsion and @eq-dirac-torsion, because three big physical lessons sit right on the surface.
+
+**Empty space has zero torsion — as a result, not an assumption.** Wherever there are no fermions — in empty space, or in regions filled only with light and gauge fields — the spin density $S^\rho{}_{\mu\nu}$ is zero, and @eq-cartan-torsion forces $T^\rho{}_{\mu\nu} = 0$. Once torsion vanishes, the spin connection is locked uniquely to the familiar torsion-free connection of textbook general relativity, and @eq-einstein becomes Einstein's ordinary equation verbatim. Textbook relativity has to postulate zero torsion at the start; the GFT condensate derives it wherever spin is absent.
+
+**Spin and torsion finish the handshake from post 14.** Remember what happened at the end of [post 14](../DiracEquation/index.qmd#eq-axial-torsion): when we split the Dirac equation into a torsion-free derivative plus torsion, we found that a Dirac spinor is blind to almost all of the torsion. Apart from a trace term $-\tfrac12 T_\mu$ needed to keep the action real, the spinor could only *feel* the totally antisymmetric piece $T_{[\mu\nu\rho]}$. Now look at @eq-dirac-torsion: $T_\mu = 0$ wipes out the trace dynamically, and the spinor only *creates* that very same totally antisymmetric piece $T_{[\mu\nu\rho]}$! In four dimensions, choosing three antisymmetric directions leaves just one perpendicular direction over, so this torsion points along the spinor's spin axis. Spin and torsion speak to each other through that single channel and no other.
+
+**Why we don't notice torsion in everyday gravity.** Compare @eq-einstein and @eq-cartan-torsion. In @eq-einstein, $R_{\mu\nu}$ contains derivatives of the connection, which is why curvature can detach from a star and travel across empty space as a gravitational wave, and why the Sun's gravity reaches the Earth across vacuum. In @eq-cartan-torsion, there are *no derivatives* on $T^\rho{}_{\mu\nu}$ at all. Torsion cannot ripple outwards into empty space. It exists only right on top of the fermions that source it, vanishing the instant you step outside the matter. Even inside matter, @eq-dirac-torsion multiplies the spin density by $8\pi G$: plugging that torsion back into the Dirac and Einstein equations just nudges two overlapping fermions with a tiny spin-spin contact push suppressed by the Planck scale. At everyday densities it is utterly invisible; it only wakes up when matter is crushed towards Planck densities, in the very early universe or deep inside black holes.
+
+## Symmetry ties off the loose ends {#sec-symmetries}
+
+We still owe an answer to the puzzle from @sec-tetrad-variation: both sides of Einstein's equation @eq-einstein carry an antisymmetric part when spinors are present — how do we know those antisymmetric parts actually match, without putting an extra condition on the fields? And what guarantees that energy and momentum are conserved?
+
+Both answers come straight from symmetries we have carried since the start of the series, without a single new assumption.
+
+*Local Lorentz rotations settle the antisymmetric part.* Back in [post 9](../Derivatives/index.qmd#sec-whytetrad), we saw that rotating the local frame axes at each point $x$ by a Lorentz transformation in $\mathrm{SO}(3,1)$ is pure convention: it merely redescribes the same condensate configuration, so $S_{\mathrm{eff}}$ cannot change when we do it. Think about what a tiny frame rotation does to our two gravitational fields. It rotates the frame index on the tetrad $e^i_\mu$, which probes specifically the *antisymmetric* part of the tetrad equation @eq-einstein; and at the same time it shifts the spin connection $\omega_\mu{}^{ij}$, bringing in the torsion equation @eq-cartan-torsion. Because the total action is unchanged under that combined rotation, those two pieces are locked together by an identity — the first Bianchi identity $\mathrm{D}T^i = R^i{}_j\wedge e^j$ that we already met in [post 14](../DiracEquation/index.qmd#eq-lichnerowicz). It says that how torsion changes from place to place *is* the antisymmetric part of the curvature. So the moment the torsion equation @eq-cartan-torsion and the Dirac equation hold, the antisymmetric part of @eq-einstein is satisfied **automatically**! Physically, that identity is conservation of total angular momentum: a spinning particle moving through space can trade intrinsic spin for orbital motion, which is why its orbital energy-momentum tensor $T^{\mathrm{D}}_{\mu\nu}$ wasn't symmetric on its own, and why geometry needed torsion to balance the books.
+
+*Relabelling $x^\mu$ gives conservation of energy and momentum.* What about the familiar conservation law for $T_{\mu\nu}$? Recall from [post 8](../Condensate/index.qmd#eq-ansatz) where the coordinates $x^\mu$ came from: there was no spacetime manifold at the start, only an integral over the group $G^4$, and $x^\mu$ was introduced as an arbitrary label distinguishing slowly varying configurations of the condensate. Smoothly relabelling $x^\mu$ cannot change the value of the underlying group integral. On the geometric side, that relabelling invariance is reflected in the curvature's Bianchi identity $\mathrm{D}F = 0$ — the statement that the curvature of a group connection has zero covariant exterior derivative, purely from the group structure. Wherever torsion vanishes, this forces the ordinary covariant divergence of the left-hand side of @eq-einstein to vanish identically, and so forces $\mathring\nabla^\mu T_{\mu\nu} = 0$ on the right. Inside spinning matter, where torsion and curvature are both present, the same identity automatically includes the tiny gravitational tug on a spinning particle caused by the background curvature — the spin-curvature coupling we saw emerging from the Casimirs in [posts 9](../Derivatives/index.qmd) and [14](../DiracEquation/index.qmd).
+
+## Observations
+
+**Einstein-Cartan wasn't a choice of formalism.** Because $\mathfrak{so}(4,1)$ splits into four translations $P_i$ and six rotations $J_{ij}$, the condensate handed us the tetrad and the spin connection as independent fields from the beginning. Varying both does not give metric general relativity directly; it gives Einstein-Cartan gravity, which then reduces to textbook general relativity on its own wherever spin density vanishes.
+
+**Energy curves spacetime; spin twists it.** Every generator of $\mathfrak{so}(4,1)$ now has a clear job on both sides of the field equations. Varying the four translation components $e^i_\mu$ pairs curvature with the energy-momentum tensor $T_{\mu\nu}$; varying the six rotation components $\omega_\mu{}^{ij}$ pairs torsion with the spin density $S^\rho{}_{\mu\nu}$. Gauge bosons carry energy but don't couple to the spin connection because the internal groups sit in a direct product with $\mathrm{SO}(4,1)$, so they curve spacetime without twisting it; fermions carry both, so they do both.
+
+**The group's own identities keep the equations consistent.** Neither the asymmetry of the spinor's energy-momentum tensor nor the conservation of energy and momentum needed fixing by hand. Local $\mathrm{SO}(3,1)$ frame symmetry ensures the antisymmetric parts of @eq-einstein balance through angular-momentum exchange, and the arbitrariness of the emergent condensate label $x^\mu$ enforces energy-momentum conservation through the Bianchi identities of the connection.
+
+## What comes next
+
+In this post we varied the $\mathfrak{so}(4,1)$ half of the condensate's Cartan connection — the tetrad and the spin connection — to let spacetime bend and twist in response to matter. We left the internal half of the connection, the gauge potentials $B_\mu$, $W^a_\mu$ and $G^A_\mu$, sitting still; varying those will give the Yang-Mills equations of motion, with the charged fluctuations supplying the currents.
+
+Beyond that lie the two big Standard Model puzzles we have left hanging since posts 13 and 14. So far our example spinor has been massless, with its left- and right-handed parts carrying identical gauge charges, and our background condensate has been completely neutral under the internal groups. Next we will need to ask how left- and right-handed fermions come to carry different charges, and what happens when a second condensation takes place on top of the geometric one — this time of an internally charged scalar fluctuation, picking out a direction in the internal space to break the electroweak symmetry and give the gauge bosons and fermions their masses through the Higgs mechanism.

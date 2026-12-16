@@ -40,6 +40,9 @@ website:
           - posts/Fluctuations/index.qmd
           - posts/EinsteinHilbert/index.qmd
           - posts/YangMills/index.qmd
+          - posts/DiracEquation/index.qmd
+          - posts/EinsteinEquations/index.qmd
+          - posts/YangMillsEquations/index.qmd
 format:
   html:
     theme: cosmo

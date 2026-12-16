@@ -55,5 +55,14 @@
   },
   "posts/YangMills/index.qmd": {
     "index.html": "e60786e4"
+  },
+  "posts/DiracEquation/index.qmd": {
+    "index.html": "b8d7dbb5"
+  },
+  "posts/EinsteinEquations/index.qmd": {
+    "index.html": "9d2ebd8e"
+  },
+  "posts/YangMillsEquations/index.qmd": {
+    "index.html": "903075f1"
   }
 }
