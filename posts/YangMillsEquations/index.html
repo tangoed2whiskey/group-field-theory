@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Tom Whitehead">
+<meta name="dcterms.date" content="2026-12-16">
+
+<title>16: The Yang-Mills Equations – Beginner’s Guide to Group Field Theory</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../favicon.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ff0631ae66c640f7beec88805fcb678e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>
+
+      .quarto-title-block .quarto-title-banner h1,
+      .quarto-title-block .quarto-title-banner h2,
+      .quarto-title-block .quarto-title-banner h3,
+      .quarto-title-block .quarto-title-banner h4,
+      .quarto-title-block .quarto-title-banner h5,
+      .quarto-title-block .quarto-title-banner h6
+      {
+        color: white;
+      }
+
+      .quarto-title-block .quarto-title-banner {
+        color: white;
+background-image: url(image.png);
+background-size: cover;
+      }
+</style>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Beginner’s Guide to Group Field Theory</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://www.linkedin.com/in/tom-whitehead-33a319131/"> <i class="bi bi-linkedin" role="img">
+</i> 
+<span class="menu-text">LinkedIn</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/intellegenstom"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text">Work Github</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/tangoed2whiskey"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text">Personal Github</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../posts/Condensate/index.html">The classical limit</a></li><li class="breadcrumb-item"><a href="../../posts/YangMillsEquations/index.html">16: The Yang-Mills Equations</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../posts/Condensate/index.html">The classical limit</a></li><li class="breadcrumb-item"><a href="../../posts/YangMillsEquations/index.html">16: The Yang-Mills Equations</a></li></ol></nav>
+      <h1 class="title">16: The Yang-Mills Equations</h1>
+                                <div class="quarto-categories">
+                <div class="quarto-category">gft</div>
+                <div class="quarto-category">condensate</div>
+                <div class="quarto-category">gauge</div>
+                <div class="quarto-category">matter</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Tom Whitehead </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 16, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/ThePlayground/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1: The Playground</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Representations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2: Representations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/TheLorentzConnection/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3: The Lorentz Connection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Fields/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4: Fields on the Group</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Building up our universe</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/PeterWeyl/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5: The Peter-Weyl Transform</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/StartingTheAction/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6: Starting the Action</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Fermions/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7: Where did the fermions go?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">The classical limit</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Condensate/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8: The Condensate</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Derivatives/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">9: The Appearance of Derivatives</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/VolumeForm/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">10: From Haar Measure to Spacetime Volume</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/Fluctuations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">11: Background and Fluctuations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/EinsteinHilbert/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">12: The Einstein-Hilbert Action</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/YangMills/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">13: The Yang-Mills Action</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/DiracEquation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">14: The Dirac Equation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/EinsteinEquations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">15: Einstein’s Equations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../posts/YangMillsEquations/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">16: The Yang-Mills Equations</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#where-we-left-off" id="toc-where-we-left-off" class="nav-link active" data-scroll-target="#where-we-left-off"><span class="header-section-number">1</span> Where we left off</a></li>
+  <li><a href="#sec-decoupling" id="toc-sec-decoupling" class="nav-link" data-scroll-target="#sec-decoupling"><span class="header-section-number">2</span> Gravity and torsion step out of the way</a></li>
+  <li><a href="#sec-gauge-variation" id="toc-sec-gauge-variation" class="nav-link" data-scroll-target="#sec-gauge-variation"><span class="header-section-number">3</span> Varying the gauge potentials: currents and self-charging fields</a></li>
+  <li><a href="#sec-bianchi-gauss" id="toc-sec-bianchi-gauss" class="nav-link" data-scroll-target="#sec-bianchi-gauss"><span class="header-section-number">4</span> The other half of the equations, and Gauss’s law from closure</a></li>
+  <li><a href="#sec-symmetries" id="toc-sec-symmetries" class="nav-link" data-scroll-target="#sec-symmetries"><span class="header-section-number">5</span> Symmetry ties off the loose ends</a></li>
+  <li><a href="#observations" id="toc-observations" class="nav-link" data-scroll-target="#observations"><span class="header-section-number">6</span> Observations</a></li>
+  <li><a href="#what-comes-next" id="toc-what-comes-next" class="nav-link" data-scroll-target="#what-comes-next"><span class="header-section-number">7</span> What comes next</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<section id="where-we-left-off" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="where-we-left-off"><span class="header-section-number">1</span> Where we left off</h2>
+<p>Over the last two posts we have been unfreezing our emergent universe one piece at a time. We started from the total effective action of the condensate and a spinor fluctuation riding on top of it, assembled across <a href="../../posts/EinsteinHilbert/index.html#eq-einsteinhilbert">posts 12</a>, <a href="../../posts/YangMills/index.html#eq-ymaction">13</a> and <a href="../../posts/DiracEquation/index.html#eq-dirac-action">14</a>:</p>
+<p><span id="eq-total-action"><span class="math display">
+S_{\mathrm{eff}} = S_{\mathrm{grav}}[e,\omega] + S_{\mathrm{YM}}[e,B,W,G] + S_{\mathrm{D}}[\psi,\bar\psi;\,e,\omega,B,W,G] .
+\tag{1}</span></span></p>
+<p>In <a href="../../posts/DiracEquation/index.html#eq-dirac-equation">post 14</a> we froze the geometry and the gauge fields, nudged the spinor <span class="math inline">\bar\psi</span>, and watched the Dirac equation step out of the de Sitter Casimir. In <a href="../../posts/EinsteinEquations/index.html">post 15</a> we turned the tables: we unfroze the <span class="math inline">\mathfrak{so}(4,1)</span> half of the condensate’s <a href="../../posts/Condensate/index.html#eq-cartan">Cartan connection</a> — the tetrad <span class="math inline">e^i_\mu</span> and the spin connection <span class="math inline">\omega_\mu{}^{ij}</span> — and got the Einstein-Cartan equations, with energy curving spacetime and fermion spin twisting it.</p>
+<p>One piece of the Cartan connection has been sitting quietly on the sidelines through both calculations: its internal half, the gauge potentials <span class="math inline">B_\mu</span>, <span class="math inline">W^a_\mu</span> and <span class="math inline">G^A_\mu</span> of <span class="math inline">\mathrm{U}(1)\times\mathrm{SU}(2)\times\mathrm{SU}(3)</span>. Unfreezing them will complete this little three-post mini-series on the classical equations of motion, and finish off the story we started in <a href="../../posts/YangMills/index.html">post 13</a>.</p>
+<p>Before we start varying, remember the twist we ran into in <a href="../../posts/YangMills/index.html#sec-silent">post 13</a>. Gravity earned its action directly from the background condensate <span class="math inline">\sigma_0</span>, because the non-commuting de Sitter translations <span class="math inline">[P_i, P_j] = J_{ij}/\ell^2</span> left a curvature piece standing even on a neutral, isotropic background. The internal groups have no such coset, and because <span class="math inline">\sigma_0</span> is completely neutral under hypercharge, weak isospin and colour (<span class="math inline">Q\sigma_0 = J_a\sigma_0 = T_A\sigma_0 = 0</span>), the internal Casimirs left nothing on the background at all. Instead, <span class="math inline">S_{\mathrm{YM}}</span> was <em>induced</em> by summing over the sea of charged quantum fluctuations riding on top of <span class="math inline">\sigma_0</span>. Now let’s ask how those induced gauge fields respond when individual charged fluctuations move through them.</p>
+</section>
+<section id="sec-decoupling" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-decoupling"><span class="header-section-number">2</span> Gravity and torsion step out of the way</h2>
+<p>When we nudge the internal potentials <span class="math inline">B_\mu</span>, <span class="math inline">W^a_\mu</span> and <span class="math inline">G^A_\mu</span> while holding <span class="math inline">e^i_\mu</span>, <span class="math inline">\omega_\mu{}^{ij}</span> and <span class="math inline">\psi</span> fixed, which parts of <a href="#eq-total-action" class="quarto-xref">Equation&nbsp;1</a> actually notice?</p>
+<p>Look at <span class="math inline">S_{\mathrm{grav}}[e,\omega]</span> first. It doesn’t notice at all! And the reason is the same structural fact that simplified the torsion equation in <a href="../../posts/EinsteinEquations/index.html#sec-connection-variation">post 15</a>: right back in <a href="../../posts/ThePlayground/index.html#eq-thegroup">post 1</a>, we built our group <span class="math inline">G = \mathrm{SO}(4,1)\times\mathrm{U}(1)\times\mathrm{SU}(2)\times\mathrm{SU}(3)</span> as a <em>direct product</em>. Every internal generator commutes with every de Sitter generator. So the gravitational curvature and volume are completely blind to the internal gauge potentials, and <span class="math inline">\delta S_{\mathrm{grav}} = 0</span> immediately.</p>
+<p>What about <span class="math inline">S_{\mathrm{YM}}</span>? Writing out the three Standard Model pieces from <a href="../../posts/YangMills/index.html#eq-ymaction">post 13</a> together,</p>
+<p><span id="eq-sym-explicit"><span class="math display">
+S_{\mathrm{YM}}[e,B,W,G] = -\int \mathrm{d}^4x\, |e|\left(\frac{1}{4g'^2}\,B_{\mu\nu}B^{\mu\nu} + \frac{1}{4g^2}\,W^a_{\mu\nu}W^{a\,\mu\nu} + \frac{1}{4g_s^2}\,G^A_{\mu\nu}G^{A\,\mu\nu}\right),
+\tag{2}</span></span></p>
+<p>where <span class="math inline">a = 1,2,3</span> labels the three weak-isospin directions of <span class="math inline">\mathfrak{su}(2)</span> and <span class="math inline">A = 1,\dots,8</span> labels the eight colour directions of <span class="math inline">\mathfrak{su}(3)</span>. Notice how spacetime geometry enters <a href="#eq-sym-explicit" class="quarto-xref">Equation&nbsp;2</a>. Just as we saw in post 15, the field strengths <span class="math inline">B_{\mu\nu}</span>, <span class="math inline">W^a_{\mu\nu}</span> and <span class="math inline">G^A_{\mu\nu}</span> are built purely from coordinate derivatives and internal commutators — the spin connection <span class="math inline">\omega_\mu{}^{ij}</span> never appears inside them. Geometry enters <span class="math inline">S_{\mathrm{YM}}</span> <em>solely</em> through the tetrad <span class="math inline">e^i_\mu</span>, via the <a href="../../posts/VolumeForm/index.html#eq-answer">volume element</a> <span class="math inline">|e| = \sqrt{|g|}</span> and the inverse metrics raising the indices on <span class="math inline">B^{\mu\nu}</span>, <span class="math inline">W^{a\,\mu\nu}</span> and <span class="math inline">G^{A\,\mu\nu}</span>.</p>
+<p>That has an immediate physical payoff. Even deep inside spinning matter, where <a href="../../posts/EinsteinEquations/index.html#eq-cartan-torsion">post 15</a> showed that fermion spin twists the frame and switches on torsion, the Yang-Mills action never sees that twist. When we vary <a href="#eq-sym-explicit" class="quarto-xref">Equation&nbsp;2</a> and integrate by parts, only the ordinary, <strong>torsion-free</strong> spacetime derivative <span class="math inline">\mathring\nabla_\nu</span> (built purely from the metric) ever shows up. Gauge fields neither create torsion nor feel it directly; they only feel the curved metric geometry of <span class="math inline">g_{\mu\nu}</span>.</p>
+</section>
+<section id="sec-gauge-variation" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="sec-gauge-variation"><span class="header-section-number">3</span> Varying the gauge potentials: currents and self-charging fields</h2>
+<p>That leaves <span class="math inline">S_{\mathrm{D}}</span> and <span class="math inline">S_{\mathrm{YM}}</span> playing off against each other. Look at the very different ways the gauge potentials sit inside those two pieces.</p>
+<p><em>Matter supplies the currents.</em> In the Dirac action <span class="math inline">S_{\mathrm{D}}</span> (<a href="../../posts/DiracEquation/index.html#eq-dirac-action">post 14</a>), the gauge potentials live inside the spinor’s covariant derivative</p>
+<p><span class="math display">
+D_\mu\psi = \left(\partial_\mu + \frac18\omega_\mu{}^{ij}[\gamma_i,\gamma_j] + iYB_\mu + iW^a_\mu J_a + iG^A_\mu T_A\right)\psi ,
+</span></p>
+<p>put there automatically by the <a href="../../posts/Derivatives/index.html#eq-covariantderivative">chain rule of post 9</a> when we traded group derivatives for spacetime derivatives. Notice that <span class="math inline">B_\mu</span>, <span class="math inline">W^a_\mu</span> and <span class="math inline">G^A_\mu</span> sit here with <strong>no derivatives</strong> acting on them, paired directly with the internal generators <span class="math inline">Y</span>, <span class="math inline">J_a</span> and <span class="math inline">T_A</span>. Just as nudging <span class="math inline">\omega_\mu{}^{ij}</span> in post 15 pulled out the fermion’s spin density without any integration by parts, nudging the three gauge potentials pulls out the three <strong>charge currents</strong> carried by the fermion:</p>
+<p><span id="eq-currents"><span class="math display">
+J^\mu_Y = \bar\psi\gamma^\mu Y\psi , \qquad J^{a\,\mu}_W = \bar\psi\gamma^\mu J_a\psi , \qquad J^{A\,\mu}_G = \bar\psi\gamma^\mu T_A\psi .
+\tag{3}</span></span></p>
+<p>Each current has a simple physical meaning: its time component (<span class="math inline">\mu=0</span>) is the local density of hypercharge, weak isospin or colour carried by the fermion, and its spatial components (<span class="math inline">\mu=1,2,3</span>) measure how fast that charge is flowing from place to place. (If we also switch on a charged scalar fluctuation <span class="math inline">\phi</span> from <a href="../../posts/Fluctuations/index.html#eq-sfluct">post 11</a>, its covariant kinetic term adds a matching scalar current <span class="math inline">i\big((D^\mu\phi)^\dagger J_a\phi - \phi^\dagger J_a D^\mu\phi\big)</span> alongside <a href="#eq-currents" class="quarto-xref">Equation&nbsp;3</a> — a piece we will need very shortly when we come to the Higgs mechanism.)</p>
+<p><em>The gauge fields push back — in two very different ways.</em> Now nudge the potentials inside <span class="math inline">S_{\mathrm{YM}}</span> (<a href="#eq-sym-explicit" class="quarto-xref">Equation&nbsp;2</a>). Here the potentials sit inside the field strengths, and the difference between a commutative group and a non-commutative one — the rotating-square lesson from the <a href="../../posts/ThePlayground/index.html">very first post</a> — steps onto centre stage:</p>
+<ol type="1">
+<li><strong>Abelian <span class="math inline">\mathrm{U}(1)</span> (hypercharge).</strong> Because <span class="math inline">\mathfrak{u}(1)</span> has a single generator, it commutes with itself: <span class="math inline">[Q, Q] = 0</span>. Its field strength <span class="math inline">B_{\mu\nu} = \partial_\mu B_\nu - \partial_\nu B_\mu</span> contains derivatives of <span class="math inline">B_\mu</span> and nothing else. Nudging <span class="math inline">B_\mu</span> and integrating by parts to move the derivative off <span class="math inline">\delta B_\mu</span> leaves a purely linear wave operator acting on <span class="math inline">B^{\nu\mu}</span>. Two hypercharge waves can cross straight through one another without scattering: the field responds to charged matter, not to itself.</li>
+<li><strong>Non-abelian <span class="math inline">\mathrm{SU}(2)</span> and <span class="math inline">\mathrm{SU}(3)</span> (weak and strong forces).</strong> The three weak generators fail to commute, <span class="math inline">[J_a, J_b] = i f^{abc} J_c</span> (with <span class="math inline">f^{abc} = \epsilon^{abc}</span> from <a href="../../posts/ThePlayground/index.html#eq-su2commutation">post 1</a>), and so do the eight colour generators, <span class="math inline">[T_A, T_B] = i f^{ABC} T_C</span>. As we saw in <a href="../../posts/YangMills/index.html#eq-fieldstrength">post 13</a>, that non-commutativity adds a quadratic piece to the field strengths: <span class="math display">
+W^a_{\mu\nu} = \partial_\mu W^a_\nu - \partial_\nu W^a_\mu - f^{abc} W^b_\mu W^c_\nu , \qquad
+G^A_{\mu\nu} = \partial_\mu G^A_\nu - \partial_\nu G^A_\mu - f^{ABC} G^B_\mu G^C_\nu .
+</span> Now when we nudge <span class="math inline">W^a_\mu</span>, we hit <strong>two</strong> places at once: the derivative terms <span class="math inline">\partial W</span>, and the commutator term <span class="math inline">-f^{abc} W^b_\mu W^c_\nu</span> where the gauge field is multiplied by itself! Integrating the derivative term by parts combines neatly with that extra piece into a single gauge-covariant divergence <span class="math inline">\mathring D_\nu</span>, built from the torsion-free spacetime derivative <span class="math inline">\mathring\nabla_\nu</span> plus the commutator with the gauge potential: <span class="math display">
+\mathring D_\nu W^{a\,\nu\mu} = \mathring\nabla_\nu W^{a\,\nu\mu} - f^{abc} W^b_\nu W^{c\,\nu\mu} ,
+</span> and identically for the gluons with <span class="math inline">f^{ABC} G^B_\nu G^{C\,\nu\mu}</span>.</li>
+</ol>
+<p>Requiring the total action <a href="#eq-total-action" class="quarto-xref">Equation&nbsp;1</a> to stay unchanged under independent nudges of <span class="math inline">B_\mu</span>, <span class="math inline">W^a_\mu</span> and <span class="math inline">G^A_\mu</span> balances the field variations from <span class="math inline">S_{\mathrm{YM}}</span> against the currents from <span class="math inline">S_{\mathrm{D}}</span> (checked in the box below):</p>
+<p><span id="eq-yang-mills"><span class="math display">
+\boxed{\;\frac{1}{g'^2}\,\mathring\nabla_\nu B^{\nu\mu} = J^\mu_Y , \qquad \frac{1}{g^2}\,\mathring D_\nu W^{a\,\nu\mu} = J^{a\,\mu}_W , \qquad \frac{1}{g_s^2}\,\mathring D_\nu G^{A\,\nu\mu} = J^{A\,\mu}_G .\;}
+\tag{4}</span></span></p>
+<p>These are the <strong>Maxwell and Yang-Mills equations</strong> in curved spacetime, governing all three internal forces of the Standard Model.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Checking the gauge variation, signs, and why torsion drops out
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Take the <span class="math inline">\mathrm{SU}(2)</span> piece <span class="math inline">S_{\mathrm{SU}(2)} = -\frac{1}{4g^2}\int\mathrm{d}^4x\,|e|\,W^a_{\nu\mu}W^{a\,\nu\mu}</span> and nudge <span class="math inline">W^a_\mu \to W^a_\mu + \delta W^a_\mu</span> with <span class="math inline">e^i_\mu</span>, <span class="math inline">\omega_\mu{}^{ij}</span> and <span class="math inline">\psi</span> held fixed. (Setting <span class="math inline">f^{abc} \to 0</span> and <span class="math inline">g \to g'</span> gives the <span class="math inline">\mathrm{U}(1)</span> calculation; replacing <span class="math inline">f^{abc} \to f^{ABC}</span> and <span class="math inline">g \to g_s</span> gives <span class="math inline">\mathrm{SU}(3)</span>.)</p>
+<p><em>Varying the field strength.</em> Expanding <span class="math inline">W^a_{\nu\mu} = \partial_\nu W^a_\mu - \partial_\mu W^a_\nu - f^{abc} W^b_\nu W^c_\mu</span> to first order in <span class="math inline">\delta W</span> gives</p>
+<p><span class="math display">
+\delta W^a_{\nu\mu} = \partial_\nu\delta W^a_\mu - \partial_\mu\delta W^a_\nu - f^{abc}\delta W^b_\nu W^c_\mu - f^{abc} W^b_\nu\delta W^c_\mu .
+</span></p>
+<p>In the third term, relabel dummy indices <span class="math inline">b\leftrightarrow c</span> and use <span class="math inline">f^{acb} = -f^{abc}</span> to turn <span class="math inline">-f^{abc}\delta W^b_\nu W^c_\mu</span> into <span class="math inline">+f^{abc} W^b_\mu\delta W^c_\nu</span>. Writing <span class="math inline">D^{\mathrm{int}}_\nu X^a = \partial_\nu X^a - f^{abc} W^b_\nu X^c</span> for the pure internal gauge derivative (with no spacetime connection inside it), this packages cleanly into</p>
+<p><span class="math display">
+\delta W^a_{\nu\mu} = D^{\mathrm{int}}_\nu(\delta W^a_\mu) - D^{\mathrm{int}}_\mu(\delta W^a_\nu) .
+</span></p>
+<p>Because <span class="math inline">W^{a\,\nu\mu} = -W^{a\,\mu\nu}</span>, contracting both pieces against <span class="math inline">-\frac{1}{2g^2} W^{a\,\nu\mu}</span> gives the exact same integral, doubling <span class="math inline">-\frac{1}{2g^2}</span> to <span class="math inline">-\frac{1}{g^2}</span>:</p>
+<p><span class="math display">
+\delta_W S_{\mathrm{SU}(2)} = -\frac{1}{g^2}\int\mathrm{d}^4x\,|e|\,W^{a\,\nu\mu}\Big(\partial_\nu\delta W^a_\mu - f^{abc} W^b_\nu\delta W^c_\mu\Big) .
+</span></p>
+<p>Integrating <span class="math inline">\partial_\nu</span> by parts (dropping the boundary term) and relabelling <span class="math inline">a\leftrightarrow c</span> in the second term with <span class="math inline">f^{cba} = -f^{abc}</span> yields</p>
+<p><span class="math display">
+\delta_W S_{\mathrm{SU}(2)} = \frac{1}{g^2}\int\mathrm{d}^4x\,\Big(\partial_\nu\big(|e|\,W^{a\,\nu\mu}\big) - |e|\,f^{abc} W^b_\nu W^{c\,\nu\mu}\Big)\delta W^a_\mu .
+</span></p>
+<p><em>Why torsion never enters.</em> Look at <span class="math inline">\frac{1}{|e|}\partial_\nu\big(|e|\,W^{a\,\nu\mu}\big)</span>. For the torsion-free Levi-Civita connection <span class="math inline">\mathring\Gamma^\rho_{\nu\sigma}</span> (which is symmetric in <span class="math inline">\nu,\sigma</span> and obeys <span class="math inline">\partial_\nu|e| = |e|\,\mathring\Gamma^\rho_{\nu\rho}</span>), we have</p>
+<p><span class="math display">
+\mathring\nabla_\nu W^{a\,\nu\mu} = \partial_\nu W^{a\,\nu\mu} + \mathring\Gamma^\rho_{\nu\rho} W^{a\,\nu\mu} + \mathring\Gamma^\mu_{\nu\rho} W^{a\,\nu\rho} = \frac{1}{|e|}\partial_\nu\big(|e|\,W^{a\,\nu\mu}\big) ,
+</span></p>
+<p>since <span class="math inline">\mathring\Gamma^\mu_{\nu\rho} W^{a\,\nu\rho} = 0</span> by symmetry vs antisymmetry. Even if you insisted on expanding in <a href="../../posts/DiracEquation/index.html#eq-torsion">post 14’s full torsionful connection</a> <span class="math inline">\Gamma^\rho_{\nu\sigma}</span>, every torsion contribution cancels algebraically between <span class="math inline">\partial_\nu|e| = |e|\,\Gamma^\rho_{\nu\rho}</span> and the connection terms on <span class="math inline">W^{a\,\nu\mu}</span>, leaving <span class="math inline">\mathring D_\nu W^{a\,\nu\mu}</span> untouched.</p>
+<p><em>Varying <span class="math inline">S_{\mathrm{D}}</span> and checking Gauss’s law.</em> In <span class="math inline">S_{\mathrm{D}} = \int\mathrm{d}^4x\,|e|\,\frac{i}{2}\big(\bar\psi\gamma^\mu D_\mu\psi - (D_\mu\bar\psi)\gamma^\mu\psi\big)</span>, <span class="math inline">D_\mu\psi</span> carries <span class="math inline">+iW^a_\mu J_a\psi</span> while <span class="math inline">D_\mu\bar\psi</span> carries <span class="math inline">-iW^a_\mu\bar\psi J_a</span>. Since <span class="math inline">J_a</span> acts on internal indices and commutes with <span class="math inline">\gamma^\mu</span>, varying <span class="math inline">W^a_\mu</span> gives <span class="math inline">\frac{i}{2}(2i\,\bar\psi\gamma^\mu J_a\psi)\,\delta W^a_\mu = -J^{a\,\mu}_W\,\delta W^a_\mu</span>. Setting <span class="math inline">\delta_W S_{\mathrm{SU}(2)} + \delta_W S_{\mathrm{D}} = 0</span> produces <a href="#eq-yang-mills" class="quarto-xref">Equation&nbsp;4</a>.</p>
+<p>As a quick check on signs in our mostly-plus metric <span class="math inline">\eta = \operatorname{diag}(-1,1,1,1)</span>: using <a href="../../posts/EinsteinEquations/index.html#sec-tetrad-variation">post 15’s electric field</a> <span class="math inline">E_i = B_{0i} = -B_{i0}</span>, raising both indices gives <span class="math inline">B^{i0} = \eta^{ij}\eta^{00}B_{j0} = -B_{i0} = +E_i</span>. The <span class="math inline">\mu=0</span> component of <span class="math inline">\frac{1}{g'^2}\mathring\nabla_\nu B^{\nu\mu} = J^\mu_Y</span> in flat space is therefore</p>
+<p><span class="math display">
+\frac{1}{g'^2}\,\nabla\cdot\mathbf{E} = J^0_Y = Y\,\bar\psi\gamma^0\psi &gt; 0 \quad (\text{for } Y &gt; 0),
+</span></p>
+<p>so a positive charge points <span class="math inline">\mathbf{E}</span> radially outwards (<span class="math inline">\nabla\cdot\mathbf{E} &gt; 0</span>) and two like charges repel, as they should. <span class="math inline">\blacksquare</span></p>
+</div>
+</div>
+</div>
+<p>Pause on <a href="#eq-yang-mills" class="quarto-xref">Equation&nbsp;4</a> for a moment, because two deep features of our construction sit right on display.</p>
+<p>First, look at where the coupling constants <span class="math inline">1/g'^2</span>, <span class="math inline">1/g^2</span> and <span class="math inline">1/g_s^2</span> sit: on the left-hand side, in front of the field strengths, in exact parallel with the <span class="math inline">\frac{1}{8\pi G}</span> sitting in front of Einstein’s equation in <a href="../../posts/EinsteinEquations/index.html#eq-einstein">post 15</a>! Why? Because when <span class="math inline">B_\mu</span>, <span class="math inline">W^a_\mu</span> and <span class="math inline">G^A_\mu</span> emerged from the condensate’s log-derivative <span class="math inline">A_\mu = \tilde g^{-1}\partial_\mu\tilde g</span> in <a href="../../posts/Condensate/index.html#eq-cartan">post 8</a>, there were no free coupling constants inside the covariant derivative at all — every generator entered on an equal group-theoretic footing. Instead, <a href="../../posts/YangMills/index.html#sec-couplings">post 13</a> generated <span class="math inline">1/g^2</span> out in front of the field-strength action as a <strong>stiffness</strong> induced by the sea of charged fluctuations: the more charged modes there are, the bigger <span class="math inline">1/g^2</span> is, and the harder a given current <span class="math inline">J^\mu</span> has to push to bend the gauge field. (In particle-physics textbooks, one usually absorbs that stiffness by rescaling <span class="math inline">W^a_\mu \to g W^a_\mu</span>, which clears the prefactor on the left and moves a factor of <span class="math inline">g</span> into <span class="math inline">D_\mu</span> and onto the current on the right.)</p>
+<p>Second, move the non-abelian piece <span class="math inline">-f^{abc} W^b_\nu W^{c\,\nu\mu}</span> inside <span class="math inline">\mathring D_\nu W^{a\,\nu\mu}</span> across to the right-hand side of <a href="#eq-yang-mills" class="quarto-xref">Equation&nbsp;4</a>:</p>
+<p><span class="math display">
+\frac{1}{g^2}\,\mathring\nabla_\nu W^{a\,\nu\mu} = J^{a\,\mu}_W + \frac{1}{g^2}\,f^{abc} W^b_\nu W^{c\,\nu\mu} .
+</span></p>
+<p>Even in completely empty space with no fermions anywhere (<span class="math inline">J^{a\,\mu}_W = 0</span>), <strong>weak bosons and gluons act as their own source</strong>! Because the symmetry operations of <span class="math inline">\mathrm{SU}(2)</span> and <span class="math inline">\mathrm{SU}(3)</span> do not commute, the carriers of those forces carry weak isospin and colour charge themselves — unlike the <span class="math inline">\mathrm{U}(1)</span> hypercharge field, which is neutral under its own group, and very much like gravity, whose own energy curves spacetime. For <span class="math inline">\mathrm{SU}(3)</span>, this self-charging behaviour has a dramatic quantum consequence: instead of spreading out cleanly like light, gluon field lines pull on one another, causing the strong force to grow stronger with distance rather than weaker and locking quarks and gluons permanently inside protons and neutrons (<strong>confinement</strong>).</p>
+</section>
+<section id="sec-bianchi-gauss" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="sec-bianchi-gauss"><span class="header-section-number">4</span> The other half of the equations, and Gauss’s law from closure</h2>
+<p>If you compare <a href="#eq-yang-mills" class="quarto-xref">Equation&nbsp;4</a> with Maxwell’s equations from an electromagnetism course, you might notice we only seem to have half of them. For <span class="math inline">\mathrm{U}(1)</span>, the four components of <span class="math inline">\frac{1}{g'^2}\mathring\nabla_\nu B^{\nu\mu} = J^\mu_Y</span> give Gauss’s law for electricity (<span class="math inline">\mu=0</span>) and the Ampère-Maxwell law (<span class="math inline">\mu=1,2,3</span>). Where are the other four equations — Faraday’s law of induction, and the absence of magnetic monopoles (<span class="math inline">\nabla\cdot\mathbf{B}_{\mathrm{mag}} = 0</span>)?</p>
+<p>We didn’t have to vary anything to get them: we already had them before we wrote down an action! Remember where <span class="math inline">B_\mu</span>, <span class="math inline">W^a_\mu</span> and <span class="math inline">G^A_\mu</span> came from in <a href="../../posts/Condensate/index.html#eq-cartan">post 8</a>. We didn’t postulate field strengths <span class="math inline">B_{\mu\nu}</span>, <span class="math inline">W^a_{\mu\nu}</span> and <span class="math inline">G^A_{\mu\nu}</span> out of thin air; they appeared in <a href="../../posts/Derivatives/index.html#sec-waveoperator">posts 9</a> and <a href="../../posts/YangMills/index.html#eq-fieldstrength">13</a> as the commutators <span class="math inline">[D_\mu, D_\nu]</span> of a Cartan connection. And the commutator of <em>any</em> connection automatically obeys the <strong>Bianchi identity</strong> — a pure algebraic consequence of mixed partial derivatives commuting and the group generators satisfying the Jacobi identity:</p>
+<p><span id="eq-bianchi"><span class="math display">
+\mathring\nabla_{[\lambda} B_{\mu\nu]} = 0 , \qquad \mathring D_{[\lambda} W^a_{\mu\nu]} = 0 , \qquad \mathring D_{[\lambda} G^A_{\mu\nu]} = 0 .
+\tag{5}</span></span></p>
+<p>That hands us Faraday’s law and the absence of local magnetic monopoles (along with their non-abelian cousins) completely for free, straight from the group structure.</p>
+<p>Now look back at the <span class="math inline">\mu=0</span> component of our dynamical equation <a href="#eq-yang-mills" class="quarto-xref">Equation&nbsp;4</a> — <strong>Gauss’s law</strong>. Notice something peculiar about it. Because <span class="math inline">B^{\nu\mu}</span>, <span class="math inline">W^{a\,\nu\mu}</span> and <span class="math inline">G^{A\,\nu\mu}</span> are antisymmetric, setting <span class="math inline">\mu=0</span> forces the derivative index <span class="math inline">\nu</span> to be purely <em>spatial</em> (<span class="math inline">\nu = 1,2,3</span>; the <span class="math inline">\nu=0</span> term vanishes identically). That means the <span class="math inline">\mu=0</span> equations contain no second time derivatives at all! Rather than telling a wave how to evolve into the future, they enforce a rule at each single instant of time: the total electric, weak or colour flux leaving any region must match the charge sitting inside it, and in empty space every flux line must close with zero net divergence (<span class="math inline">\nabla\cdot\mathbf{E} = 0</span>).</p>
+<p>Where have we seen “fluxes summing to zero” before? Right back in <a href="../../posts/Fields/index.html#eq-closure">post 4</a>! When we required our group field <span class="math inline">\phi(g_1,g_2,g_3,g_4)</span> to be unchanged under a simultaneous group rotation of all four faces of a quantum tetrahedron, it forced the Lie algebra fluxes across the four faces to balance: <span class="math inline">\sum_{i=1}^4 X_i = 0</span>, stitched together in representation space by <a href="../../posts/PeterWeyl/index.html#eq-intertwiner">post 5’s intertwiners</a>. What was discrete flux closure on a single Planck-scale tetrahedron has resurfaced, on the macroscopic condensate, as Gauss’s law!</p>
+</section>
+<section id="sec-symmetries" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="sec-symmetries"><span class="header-section-number">5</span> Symmetry ties off the loose ends</h2>
+<p>Just as in <a href="../../posts/EinsteinEquations/index.html#sec-symmetries">post 15</a>, there is one crucial consistency check left to run. What happens if we take another covariant divergence <span class="math inline">\mathring D_\mu</span> of both sides of <a href="#eq-yang-mills" class="quarto-xref">Equation&nbsp;4</a>?</p>
+<p>On the left-hand side, because <span class="math inline">B^{\nu\mu}</span> is antisymmetric, differentiating twice in symmetric order gives zero for <span class="math inline">\mathrm{U}(1)</span> automatically: <span class="math inline">\mathring\nabla_\mu\mathring\nabla_\nu B^{\nu\mu} = 0</span>. Remarkably, the exact same thing happens for the non-abelian equations too: <span class="math inline">\mathring D_\mu \mathring D_\nu W^{a\,\nu\mu} = 0</span> and <span class="math inline">\mathring D_\mu \mathring D_\nu G^{A\,\nu\mu} = 0</span> identically! That means <a href="#eq-yang-mills" class="quarto-xref">Equation&nbsp;4</a> only makes sense if the matter currents on the right-hand side satisfy <strong>current conservation</strong>:</p>
+<p><span id="eq-current-conservation"><span class="math display">
+\mathring\nabla_\mu J^\mu_Y = 0 , \qquad \mathring D_\mu J^{a\,\mu}_W = 0 , \qquad \mathring D_\mu J^{A\,\mu}_G = 0 .
+\tag{6}</span></span></p>
+<p>Do they? Yes — and we don’t have to add a single new assumption to make it happen. Back in <a href="../../posts/Derivatives/index.html#sec-whytetrad">post 9</a>, we saw that multiplying the condensate’s reference configuration <span class="math inline">\tilde g(x)</span> on the right by an <span class="math inline">x</span>-dependent element of the internal subgroup <span class="math inline">\mathrm{U}(1)\times\mathrm{SU}(2)\times\mathrm{SU}(3)</span> merely redescribes the internal phases and axes at each point: it is pure gauge convention, leaving <span class="math inline">S_{\mathrm{eff}}</span> unchanged. Because <span class="math inline">S_{\mathrm{YM}}</span> is invariant on its own, <span class="math inline">S_{\mathrm{D}}</span> must be too, and that invariance locks the divergence of the currents <a href="#eq-currents" class="quarto-xref">Equation&nbsp;3</a> directly to <a href="../../posts/DiracEquation/index.html#eq-dirac-equation">post 14’s Dirac equation</a>. Whenever the spinor obeys its Dirac equation, <a href="#eq-current-conservation" class="quarto-xref">Equation&nbsp;6</a> holds <strong>automatically</strong>!</p>
+<p>Even better, look at how <a href="#eq-current-conservation" class="quarto-xref">Equation&nbsp;6</a> completes a quiet handshake with torsion from post 14 (verified explicitly in the box below). Remember that in <a href="../../posts/DiracEquation/index.html#eq-dirac-equation">post 14</a>, keeping the Dirac action real in a twisting frame added an extra trace of torsion, <span class="math inline">-\tfrac12 T_\mu</span>, to the Dirac equation. When we take the torsion-free divergence <span class="math inline">\mathring D_\mu J^{a\,\mu}_W</span>, differentiating the volume element <span class="math inline">|e|</span> in a twisting background spits out a torsion trace of its own — and those two torsion traces cancel each other to the last sign! And notice the physical difference between the abelian and non-abelian laws in <a href="#eq-current-conservation" class="quarto-xref">Equation&nbsp;6</a>:</p>
+<ul>
+<li>For <span class="math inline">\mathrm{U}(1)</span>, <span class="math inline">\mathring\nabla_\mu J^\mu_Y = 0</span> is an ordinary divergence, so the total hypercharge carried by the fermions alone is conserved.</li>
+<li>For <span class="math inline">\mathrm{SU}(2)</span> and <span class="math inline">\mathrm{SU}(3)</span>, <span class="math inline">\mathring D_\mu J^{a\,\mu}_W = 0</span> contains the gauge commutator <span class="math inline">-f^{abc} W^b_\mu J^{c\,\mu}_W</span>: a fermion can flip its weak isospin or colour by handing that charge over to a <span class="math inline">W</span> boson or a gluon! Neither matter nor the gauge field conserves the charge by itself; they conserve it <em>together</em>.</li>
+</ul>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Checking <span class="math inline">\mathring D_\mu\mathring D_\nu W^{a\,\nu\mu} \equiv 0</span> and current conservation with torsion
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><em>Left-hand side.</em> Recall from the previous box that for any adjoint vector <span class="math inline">V^{a\,\mu}</span>, the torsion-free covariant divergence can be written without any Christoffel symbols as <span class="math inline">\mathring D_\mu V^{a\,\mu} = \frac{1}{|e|} D^{\mathrm{int}}_\mu\big(|e|\,V^{a\,\mu}\big)</span>, where <span class="math inline">D^{\mathrm{int}}_\mu X^a = \partial_\mu X^a - f^{abc} W^b_\mu X^c</span>. Applying this twice to <span class="math inline">W^{a\,\nu\mu}</span>, the intermediate factors of <span class="math inline">|e|</span> cancel:</p>
+<p><span class="math display">
+\mathring D_\mu\mathring D_\nu W^{a\,\nu\mu} = \frac{1}{|e|} D^{\mathrm{int}}_\mu D^{\mathrm{int}}_\nu\big(|e|\,W^{a\,\nu\mu}\big) = \frac{1}{2|e|}\big[D^{\mathrm{int}}_\mu, D^{\mathrm{int}}_\nu\big]\big(|e|\,W^{a\,\nu\mu}\big) ,
+</span></p>
+<p>using the antisymmetry of <span class="math inline">W^{a\,\nu\mu}</span> in <span class="math inline">(\nu,\mu)</span>. Because <span class="math inline">D^{\mathrm{int}}_\mu</span> contains only <span class="math inline">\partial_\mu</span> and the internal generator, its commutator is purely internal: <span class="math inline">\big[D^{\mathrm{int}}_\mu, D^{\mathrm{int}}_\nu\big] X^a = -f^{abc} W^b_{\mu\nu} X^c</span>. That leaves</p>
+<p><span class="math display">
+\mathring D_\mu\mathring D_\nu W^{a\,\nu\mu} = -\frac12 f^{abc} W^b_{\mu\nu} W^{c\,\nu\mu} = \frac12 f^{abc} W^b_{\mu\nu} W^{c\,\mu\nu} = 0 ,
+</span></p>
+<p>since <span class="math inline">W^b_{\mu\nu} W^{c\,\mu\nu}</span> is symmetric under <span class="math inline">b\leftrightarrow c</span> while <span class="math inline">f^{abc}</span> is antisymmetric.</p>
+<p><em>Right-hand side (with torsion).</em> Write <span class="math inline">J^{a\,\mu}_W = e^\mu_k\,\bar\psi\gamma^k J_a\psi</span>, so that <span class="math inline">|e|\,J^{a\,\mu}_W</span> is a Lorentz scalar carrying only the adjoint <span class="math inline">\mathrm{SU}(2)</span> index <span class="math inline">a</span>. Expanding <span class="math inline">D^{\mathrm{int}}_\mu\big(|e|\,e^\mu_k\,\bar\psi\gamma^k J_a\psi\big)</span> with the full spin-and-gauge covariant derivative <span class="math inline">D_\mu</span> of <a href="../../posts/DiracEquation/index.html#eq-spin-derivative">post 14</a>, the spin connection terms cancel between <span class="math inline">e^\mu_k</span> and <span class="math inline">\bar\psi\gamma^k\psi</span>, the <span class="math inline">\mathrm{U}(1)</span> and <span class="math inline">\mathrm{SU}(3)</span> pieces cancel between <span class="math inline">\bar\psi</span> and <span class="math inline">\psi</span>, and the <span class="math inline">\mathrm{SU}(2)</span> commutator <span class="math inline">[J_b, J_a] = -if^{abc}J_c</span> reproduces the <span class="math inline">-f^{abc} W^b_\mu</span> inside <span class="math inline">D^{\mathrm{int}}_\mu</span>. Using <a href="../../posts/EinsteinEquations/index.html#sec-connection-variation">post 15’s identity</a> <span class="math inline">D_\mu(|e|\,e^\mu_k) = -|e|\,T_\mu e^\mu_k</span> and splitting <span class="math inline">-T_\mu = -\tfrac12 T_\mu - \tfrac12 T_\mu</span> across the two spinor terms gives</p>
+<p><span class="math display">
+\mathring D_\mu J^{a\,\mu}_W = \Big[\big(D_\mu\bar\psi + \tfrac12 T_\mu\bar\psi\big)\gamma^\mu\Big] J_a\psi + \bar\psi J_a \Big[\gamma^\mu\big(D_\mu - \tfrac12 T_\mu\big)\psi\Big] = 0 ,
+</span></p>
+<p>where in the second term we swapped <span class="math inline">J_a</span> past <span class="math inline">\gamma^\mu</span> (they act on different spaces and commute) so that <a href="../../posts/DiracEquation/index.html#eq-dirac-equation">post 14’s torsionful Dirac equation</a> <span class="math inline">i\gamma^\mu(D_\mu - \tfrac12 T_\mu)\psi = 0</span> and its conjugate kill both brackets identically. <span class="math inline">\blacksquare</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="observations" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="observations"><span class="header-section-number">6</span> Observations</h2>
+<p><strong>Every piece of the Cartan connection has now spoken.</strong> Across posts 14, 15 and 16, every generator of <span class="math inline">G = \mathrm{SO}(4,1)\times\mathrm{U}(1)\times\mathrm{SU}(2)\times\mathrm{SU}(3)</span> has taken its turn:</p>
+<ul>
+<li>Varying the spinor fluctuation <span class="math inline">\bar\psi</span> gave the <strong>Dirac equation</strong> (<a href="../../posts/DiracEquation/index.html#eq-dirac-equation">post 14</a>).</li>
+<li>Varying the four de Sitter translations <span class="math inline">e^i_\mu</span> paired spacetime curvature with the <strong>energy-momentum tensor</strong> <span class="math inline">T_{\mu\nu}</span>, and varying the six Lorentz rotations <span class="math inline">\omega_\mu{}^{ij}</span> paired spacetime torsion with the <strong>spin density</strong> <span class="math inline">S^\rho{}_{\mu\nu}</span> (<a href="../../posts/EinsteinEquations/index.html">post 15</a>).</li>
+<li>Varying the twelve internal gauge potentials <span class="math inline">B_\mu</span>, <span class="math inline">W^a_\mu</span> and <span class="math inline">G^A_\mu</span> paired the induced gauge field strengths with the <strong>hypercharge, weak-isospin and colour currents</strong> (<a href="#eq-yang-mills" class="quarto-xref">Equation&nbsp;4</a>).</li>
+</ul>
+<p><strong>Non-commutativity makes forces charge themselves.</strong> The entire structural difference between linear electromagnetism-like waves and non-linear Yang-Mills fields goes straight back to <a href="../../posts/ThePlayground/index.html">post 1</a>: <span class="math inline">[Q,Q]=0</span> leaves hypercharge neutral and non-interacting on its own, whereas <span class="math inline">[J_a,J_b] \neq 0</span> and <span class="math inline">[T_A,T_B] \neq 0</span> endow weak bosons and gluons with their own charge, making them source themselves even in empty space.</p>
+<p><strong>Discrete closure becomes Gauss’s law.</strong> Requiring each quantum tetrahedron to be invariant under group rotations forced the fluxes across its four faces to sum to zero in <a href="../../posts/Fields/index.html#eq-closure">post 4</a>. In the classical limit, that local gauge invariance reappears as the <span class="math inline">\mu=0</span> constraint of <a href="#eq-yang-mills" class="quarto-xref">Equation&nbsp;4</a> — Gauss’s law — together with the automatic conservation of charge <a href="#eq-current-conservation" class="quarto-xref">Equation&nbsp;6</a>, even in the presence of torsion.</p>
+</section>
+<section id="what-comes-next" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="what-comes-next"><span class="header-section-number">7</span> What comes next</h2>
+<p>Step back and compare the classical universe we have derived in posts 14–16 with the universe we actually live in. Gravity curves and twists spacetime; Dirac fermions feel minimal coupling to gravity and all three Standard Model gauge groups; gluons carry colour and self-interact via <span class="math inline">\mathrm{SU}(3)</span> Yang-Mills equations. Yet in the electroweak sector, one huge discrepancy stares right back at us.</p>
+<p>Look at <a href="#eq-yang-mills" class="quarto-xref">Equation&nbsp;4</a> for <span class="math inline">B_\mu</span> and <span class="math inline">W^a_\mu</span>: there is <strong>no mass term</strong> anywhere! All four electroweak gauge bosons propagate at the speed of light as massless, long-range <span class="math inline">1/r^2</span> forces, and back in <a href="../../posts/DiracEquation/index.html">post 14</a> we gave our example spinor’s left- and right-handed parts identical gauge charges. In the real world, only one combination of <span class="math inline">B_\mu</span> and <span class="math inline">W^3_\mu</span> — the photon of electromagnetism — stays massless, while <span class="math inline">W^\pm</span> and <span class="math inline">Z^0</span> are heavy, shrinking the weak force to sub-nuclear range, and left- and right-handed fermions carry different electroweak charges that forbid bare fermion masses too.</p>
+<p>Why did our <span class="math inline">W</span> and <span class="math inline">B</span> bosons come out massless? For the exact reason we flagged in <a href="../../posts/YangMills/index.html#eq-singlet">post 13</a>: our geometric condensate <span class="math inline">\sigma_0</span> is completely neutral under the internal groups, so the covariant derivatives in <span class="math inline">|D_\mu\sigma_0|^2</span> dropped the gauge potentials on the floor. Next time we will see what happens when an internally charged scalar fluctuation condenses <em>on top of</em> the geometric condensate — waking up those silent internal Casimir terms, picking out a direction in electroweak space, and giving the <span class="math inline">W^\pm</span>, <span class="math inline">Z^0</span> and chiral fermions their masses through the <strong>Higgs mechanism</strong>, powered by the <a href="../../posts/StartingTheAction/index.html">quintic interaction vertex we set aside in post 6</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/tangoed2whiskey\.github\.io\/group-field-theory\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

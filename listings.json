@@ -3,6 +3,7 @@
     "listing": "/index.html",
     "items": [
       "/posts/EinsteinEquations/index.html",
+      "/posts/YangMillsEquations/index.html",
       "/posts/DiracEquation/index.html",
       "/posts/YangMills/index.html",
       "/posts/EinsteinHilbert/index.html",
